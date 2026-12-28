@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piedmont vineyard atlas</title>
+<meta name="claude:search" content="An interactive atlas of every Piedmont wine appellation: all 60 DOC and DOCG areas with their legal boundaries and registered vineyards, from Barolo, Barbaresco and Roero crus to Asti, Gavi, Alta Langa, Nizza, Gattinara and Carema, drawn over shaded relief. Click any vineyard area for its planted area, height, slope, facing, soil and bedrock age, recolour by each measure, or turn the hills in 3D. A Piedmont wine map, vineyard map or terroir atlas.">
+<link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236E2746'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Futura,Jost,sans-serif' font-weight='700' font-size='17' fill='white'%3ECI%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F7F5,#0f1217);--ink:light-dark(#201B22,#e9e6df);--mute:light-dark(#5d616b,#9aa0aa);--line:light-dark(#e3e1da,#262b33);--panel:light-dark(#ECECE8,#161a21);--bar:light-dark(#7a1f2b,#d9566a);--ro:light-dark(#0b4f8a,#5fa3e0);--bb:light-dark(#9a6a00,#e0b04a);--acc:#c1121f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-block:10px 14px}
+.site{display:flex;justify-content:space-between;align-items:center;padding-block:20px 6px;font-size:15px}
+.site a{text-decoration:none;color:inherit}
+.site .mark{font:600 18px/1 Jost,sans-serif;letter-spacing:.06em;color:light-dark(#6E2746,#e8a9bf)}
+header h1{font-size:clamp(30px,3.6vw,44px);font-weight:400;letter-spacing:-.01em}
+header p{color:var(--mute);max-width:68ch;margin:10px 0 0}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:4px 24px;margin:18px 0 6px}
+.kf div{border-top:2px solid var(--ink);padding-top:6px}
+.kf b{display:block;font:600 28px/1.1 "Bodoni Moda",serif}
+.kf span{font-size:14px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 0;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:9px 12px;min-height:44px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:disabled{opacity:.4;cursor:default}
+.tools #q{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:16px;min-height:44px;background:var(--bg);width:240px}
+.tools .v{margin-left:auto;display:flex;gap:6px}
+.tools .v button,.back{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+.tools .v button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.tools .v button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;padding:16px 0 8px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;background:var(--panel);border-radius:6px;overflow:hidden;height:min(80vh,920px);touch-action:none}
+#map{width:100%;height:100%;display:block;cursor:grab}
+#map.drag{cursor:grabbing}
+#map path.u{stroke:#10131a;stroke-width:.5;stroke-opacity:.45;vector-effect:non-scaling-stroke;fill-opacity:.82;cursor:pointer}
+#map path.u:hover{stroke-width:1.6;stroke-opacity:1}
+#map path.sel{stroke:var(--acc);stroke-width:2.4;stroke-opacity:1}
+#map path.vg{fill:rgba(255,255,255,.001);stroke:#e0a100;stroke-width:1.8;vector-effect:non-scaling-stroke;cursor:pointer;paint-order:stroke}
+#map path.vg:hover{stroke-width:3}
+#map path.sz{fill:none;stroke:#6b4c9a;stroke-width:2.6;stroke-opacity:.85;stroke-dasharray:2 4;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+#map text.szl{fill:#6b4c9a;font-weight:600;font-style:italic;font-size:calc(14px * var(--k,1))}
+#map path.vg.ug{stroke:#1f7a8c;stroke-width:2.2;stroke-dasharray:6 3}
+#map path.vg.sel{stroke:var(--acc);stroke-width:3.2}
+#map.novg path.vg{display:none}
+#map path.ol{fill:transparent;stroke:var(--ink);stroke-width:.8;stroke-opacity:.28;vector-effect:non-scaling-stroke;pointer-events:none}
+#map path.ol.hot{stroke:var(--acc);stroke-width:2;stroke-opacity:.9}
+#map path.ol.on{stroke-width:1.4;stroke-dasharray:6 4;stroke-opacity:.7}
+#map.app path.ol:not(.on){stroke-opacity:.1}
+#map text{font-size:calc(12px * var(--k,1));font-family:Jost,sans-serif;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:calc(3px * var(--k,1));stroke-linejoin:round;pointer-events:none}
+#map text.h{display:none}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:20px;cursor:pointer}
+#three{position:absolute;inset:0;display:none}
+.hint{position:absolute;left:10px;bottom:10px;font-size:13px;background:var(--bg);padding:4px 8px;border-radius:6px;color:var(--mute);max-width:calc(100% - 20px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;padding:8px 0;color:var(--mute)}
+.legend .ramp{height:12px;width:180px;border-radius:2px}
+.legend .sw{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:5px;vertical-align:-2px}
+aside{background:var(--panel);border-radius:6px;padding:18px 18px 12px;align-self:start;max-height:min(80vh,920px);overflow:auto}
+#grab{display:none}
+aside h2{font-size:28px}
+aside .sub{color:var(--mute);font-size:14px;margin:4px 0 12px}
+aside dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:0;font-size:15px}
+aside dt{color:var(--mute)}aside dd{margin:0}
+.tag{display:inline-block;font:500 12px/1.6 Jost;padding:0 8px;border-radius:20px;color:#fff;margin-left:6px;vertical-align:4px}
+.tag.DOCG{background:#6E2746}.tag.DOC{background:#0b4f8a}
+.compass{display:flex;gap:12px;align-items:center;margin:10px 0 14px}
+.rank{font-size:13px;color:var(--mute)}
+.empty{color:var(--mute)}
+.list{list-style:none;margin:8px 0 0;padding:0;font-size:15px}
+.list li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;padding:7px 4px;border-top:1px solid var(--line);cursor:pointer}
+.list li button:hover,.list li button:focus-visible{background:var(--bg)}
+.list .m{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.sorts{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;margin-top:10px}
+.sorts button{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:4px 10px;cursor:pointer;min-height:32px}
+.sorts button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}.chk input{width:18px;height:18px;accent-color:#b07d00}
+.back{min-height:36px;font-size:14px;margin-bottom:10px}
+.ustats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.ustats b{display:block;font:600 22px/1.1 "Bodoni Moda",serif}.ustats span{font-size:13px;color:var(--mute)}
+.notes{padding:26px 0 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 32px;font-size:15px}
+.notes h2{font-size:22px;margin-bottom:6px}
+.notes p{margin:0 0 8px;color:var(--mute)}
+
+@media (max-width:900px){
+ .wrap{padding:0 16px}
+ header p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
+ header .kf{display:none}
+ .tools{position:static;gap:8px;padding:8px 0}
+ #modes{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ #modes::-webkit-scrollbar{display:none}
+ #modes button{white-space:nowrap;flex:none}
+ .tools #q{flex:1 1 100%;width:auto;min-width:0}
+ .tools .v{margin-left:0}
+ .chk{order:5;min-height:36px;font-size:14px}
+ .stage{padding-top:8px}
+ .mapbox{height:calc(100svh - 120px);min-height:420px;border-radius:4px}
+ .hint{display:none}
+ aside{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:16px 16px 0 0;box-shadow:0 -8px 28px rgba(20,10,20,.22);padding:22px 18px calc(14px + env(safe-area-inset-bottom));max-height:44svh;overflow:auto;overscroll-behavior:contain;transition:max-height .25s ease}
+ aside.min{max-height:118px;overflow:hidden}
+ aside.full{max-height:88svh}
+ #grab{display:block;position:sticky;top:-22px;margin:-22px -18px 6px;width:calc(100% + 36px);height:26px;border:0;background:var(--panel);cursor:pointer;z-index:2}
+ #grab::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--mute);opacity:.5;margin:9px auto 0}
+ aside h2{font-size:24px}
+ body{padding-bottom:140px}
+}
+</style>
+<div class="wrap site"><a class="mark" href="../">CELLARINTEL</a><a href="../">About this atlas</a></div>
+<header class="wrap">
+<h1>Piedmont vineyard atlas</h1>
+<p>All 60 DOC and DOCG appellations with their official crus, named areas and 583 registered "Vigna" vineyards. Pick an appellation, then a vineyard for its height, slope, facing, soil and rock.</p>
+</header>
+<div class="wrap tools" role="toolbar" aria-label="Map controls">
+<div class="seg" id="modes" aria-label="Colour by"></div>
+<label class="chk"><input type="checkbox" id="vgt" checked> Named vineyards</label><input id="q" list="names" placeholder="Find an appellation, cru or vigna…" aria-label="Find an appellation, cru or vigna" autocomplete="off"><datalist id="names"></datalist>
+<div class="v"><button id="v2" aria-pressed="true">Map</button><button id="v3" aria-pressed="false" disabled title="Pick an appellation first">3D</button></div>
+</div>
+<div class="wrap stage">
+<div>
+<div class="mapbox" id="box">
+<svg id="map" role="img" aria-label="Map of Piedmont's wine appellations over shaded relief"></svg>
+<div id="three"></div>
+<div class="zoom" id="zb"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show all Piedmont">⤢</button></div>
+<div class="hint" id="hint">Loading…</div>
+</div>
+<div class="legend" id="legend"></div>
+</div>
+<aside id="sheet"><button id="grab" aria-label="Show more" aria-expanded="false"></button><div id="card" aria-live="polite"></div></aside>
+</div>
+<section class="wrap notes">
+<div><h2>What the shapes are</h2><p>The red on the overview is every parcel registered in Piedmont's vineyard register (2023) as fit for a DOC or DOCG wine. The thin lines are each appellation's legal boundary (Regione Piemonte). Many overlap: a Barolo parcel is usually also registered for Langhe Nebbiolo and Piemonte, so the hectares per appellation add up to more than the 52,600 ha of parcels.</p><p>Barolo, Barbaresco and Roero use the official MGA boundaries from the Consorzio di Tutela's map, and Diano d'Alba its official sorì, each trimmed to parcels registered for that DOCG. Hectares are whole cadastral parcels, which run a little larger than the vines on them.</p></div>
+<div><h2>Dogliani and Gavi named areas</h2><p>Both DOCGs let a label add an official place name, each defined by a list of cadastral parcels in the rules: 55 localities for Dogliani (Allegato 1B of its disciplinare, 2018) and 7 frazioni for Gavi (Regione elenco particellare, 2021). The dashed outlines show the vineyards registered for that DOCG inside each one, so the hectares are vineyard, not the whole locality. Eight Dogliani localities have no registered Dogliani vineyards and are not drawn.</p></div>
+<div><h2>Sub-zones</h2><p>Purple dotted lines are official sub-zones: Tinella and Colli Astiani in Barbera d'Asti (legal boundaries from Regione Piemonte); Santa Vittoria d'Alba and Strevi in Asti and Moscato d'Asti; Monleale and Terre di Libarna in Colli Tortonesi. The last four are defined in their rules as lists of communes, so they are drawn as an envelope around the registered vineyards in those communes. Monleale's rules also trace a boundary line that leaves out parts of some communes, and Terre di Libarna takes only the right bank of the Scrivia in Arquata Scrivia; those details are not drawn. Each commune zone's card names its sub-zone.</p></div>
+<div><h2>Named vineyards ("Vigna")</h2><p>A wine can carry "Vigna" and a vineyard name on the label only if the plot is on the Regione's official list, which names each vineyard's cadastral parcels. The gold outlines are the 2026 list (D.D. 931 of 1 October 2026): 609 entries across 45 appellations, of which 583 match parcels in the vineyard register. About one parcel in six on the list was not in the 2023 register, usually after a renumbering, so some vineyards are drawn smaller than listed. Areas are whole parcels. The same name can appear under several appellations: a grower may use one plot for Barbera and Dolcetto.</p></div>
+<div><h2>Height, slope and facing</h2><p>From the Copernicus 30 m elevation model, worked out over each vineyard area. "Facing" is the average direction the slopes look; "south share" is how much faces between south-east and south-west. The model measures the top of the canopy, so tree-lined edges read a few metres high.</p></div>
+<div><h2>Soil and rock</h2><p>Soil from the Piedmont 1:50,000 soil map (IPLA): lime, texture, drainage and pH for the topsoil and the layer beneath; a few mountain areas fall outside it. Rock from ARPA Piemonte's GeoPiemonte map (1:250,000), which is coarse: small areas near a boundary can be misread. Where no bedrock is mapped, the glacial and river deposits on top are shown. An appellation's rock age is an area-weighted average, so one spanning old and young rock lands in between.</p></div>
+<div><h2>Sources</h2><p>Regione Piemonte open data, CC BY 4.0 (menzioni "Vigna" 2026, vineyard register "idoneità produzione vino DO" 2023, DOC/DOCG production areas, soils); Consorzio di Tutela Barolo Barbaresco Alba Langhe e Dogliani (MGA map); ARPA Piemonte (geology); Copernicus GLO-30 DEM. Sub-zones such as Nizza's former Barbera d'Asti Superiore sub-zone and Pinerolese Nebbiolo are not drawn separately. A non-commercial project by CellarIntel.</p></div>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dark=()=>document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+const lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const seq=stops=>t=>{t=Math.max(0,Math.min(1,t));const n=stops.length-1,i=Math.min(n-1,Math.floor(t*n)),f=t*n-i;return 'rgb('+lerp(stops[i],stops[i+1],f).join(',')+')'};
+const RED=seq([[250,224,214],[226,140,120],[193,18,31],[110,10,20]]),BLUE=seq([[221,233,245],[120,170,214],[11,79,138],[8,40,72]]),DIV=seq([[11,79,138],[120,170,214],[235,232,225],[226,140,120],[193,18,31]]),GOLD=seq([[245,236,206],[222,190,110],[176,128,30],[100,70,15]]);
+const TC={DOCG:'#6E2746',DOC:'#0b4f8a'},lg=v=>Math.log10(Math.max(v,.01));
+const ramp=(fn,a,b)=>`<span>${a}</span><span class="ramp" style="background:linear-gradient(90deg,${[0,.25,.5,.75,1].map(fn).join(',')})"></span><span>${b}</span>`;
+let I,A=null,U=[],paths=[],Vg=[],vpaths=[],selV=null,mode,sel=null,vb,full,three=null,cropURL=null,elr=[200,500];
+const MODES=[
+ {l:'Vineyards',f:m=>TC[A.t],leg:()=>A?`<span><span class="sw" style="background:${TC[A.t]}"></span>${esc(A.n)} (${A.t})</span><span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="currentColor" stroke-dasharray="5 4"/></svg> legal boundary</span>${SZ.length?'<span><svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke="#6b4c9a" stroke-width="2.6" stroke-dasharray="2 4" stroke-linecap="round"/></svg> official sub-zone</span>':''}${Vg.some(m=>m.kind==='uga')?'<span><span class="sw" style="background:none;border:2px dashed #1f7a8c"></span>official named area</span>':''}${Vg.some(m=>m.kind==='vigna')?'<span><span class="sw" style="background:none;border:2px solid #e0a100"></span>named vineyard (Vigna)</span>':''}`:`<span><span class="sw" style="background:#7a1f2b"></span>registered vineyard parcels</span><span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="currentColor" stroke-opacity=".5"/></svg> appellation boundaries · click inside one to open it</span>`},
+ {l:'Rock age',f:m=>m.ma==null?'#999':RED((lg(m.ma)-lg(.3))/(lg(300)-lg(.3))),leg:()=>ramp(RED,'under 1 million years','300 million years')},
+ {l:'Height',f:m=>m.el==null?'#999':BLUE((m.el-elr[0])/(elr[1]-elr[0])),leg:()=>ramp(BLUE,elr[0]+' m',elr[1]+' m')},
+ {l:'Slope',f:m=>m.sl==null?'#999':GOLD((m.sl-5)/(40-5)),leg:()=>ramp(GOLD,'gentle (5%)','steep (40%)')},
+ {l:'Facing',f:m=>m.ss==null?'#999':DIV((m.ss-m.ns+1)/2),leg:()=>ramp(DIV,'mostly north','mostly south')},
+ {l:'Lime in topsoil',f:m=>m.li==null?'#bbb':RED(m.li/4),leg:()=>ramp(RED,'none','very strong')+'<span><span class="sw" style="background:#bbb"></span>not mapped</span>'}];
+mode=MODES[0];
+$('modes').innerHTML=MODES.map((m,i)=>`<button data-i="${i}" aria-pressed="${i?'false':'true'}" ${i?'disabled':''}>${m.l}</button>`).join('');
+$('modes').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;mode=MODES[+b.dataset.i];[...$('modes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paint()};
+function paint(){paths.forEach((p,i)=>p.setAttribute('fill',mode.f(U[i])));$('legend').innerHTML=`<span>${esc(A?mode.l:'Piedmont')}:</span>`+mode.leg();if(three)three.retexture()}
+async function grab(u){const r=await fetch(u);if(!r.ok)throw Error(u);return r}
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e};
+let base,gCrop,gOl,gU,gS,gV,gT,SZ=[],ols={},towns=[];
+const fmtMa=v=>v==null?'—':v>=10?Math.round(v):v>=1?v.toFixed(1):v>=.1?v.toFixed(1):'under 0.1';
+const vslug=m=>(m.kind==='uga'?'area-':'vigna-')+appSlug(m.n+'-'+m.c);
+const sheet=$('sheet'),setSheet=st=>{if(!matchMedia('(max-width:900px)').matches)return;sheet.classList.toggle('min',st==='min');sheet.classList.toggle('full',st==='full');$('grab').setAttribute('aria-expanded',st==='full');sheet.dataset.st=st;if(st!=='full')sheet.scrollTop=0};
+$('grab').onclick=()=>setSheet({min:'half',half:'full',full:'min'}[sheet.dataset.st||'min']);
+setSheet('min');
+const appSlug=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+async function init(){
+ I=await (await grab('index.json')).json();
+ const svg=$('map');full=[0,0,I.w,I.h];vb=full.slice();svg.setAttribute('viewBox',vb.join(' '));svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+ base=el('image',{href:`relief_piemonte${dark()?'_dark':''}.webp`,width:I.w,height:I.h},svg);
+ gCrop=el('image',{},svg);gOl=el('g',{},svg);gU=el('g',{},svg);gS=el('g',{},svg);gV=el('g',{},svg);gT=el('g',{},svg);
+ $('vgt').onchange=()=>{$('map').classList.toggle('novg',!$('vgt').checked);if(three)three.retexture()};
+ [...I.apps].sort((a,b)=>(b.area||0)-(a.area||0)).forEach(a=>{if(!a.ol)return;ols[a.s]=el('path',{d:a.ol,class:'ol'},gOl)});
+ I.towns.forEach((t,i)=>{const x=el('text',{x:t.x,y:t.y,'text-anchor':'middle'},gT);x.textContent=t.n;towns.push([x,i])});
+ $('names').innerHTML=I.apps.map(a=>`<option value="${esc(a.n)}">`).join('')+I.idx.map(([n,s,v])=>`<option value="${esc(n+' ('+(v==='v'?'vigna, ':v==='u'?'area, ':'')+I.apps.find(a=>a.s===s).n+')')}">`).join('');
+ sizeText();list('ha');$('hint').textContent='Click inside any boundary to open that appellation · drag or two-finger scroll to move, pinch or double-click to zoom';
+ const h=decodeURIComponent(location.hash.slice(1)).split('/');if(h[0]&&I.apps.find(a=>a.s===h[0]))openApp(h[0],h[1])
+}
+function list(by){
+ const k={ha:(a,b)=>b.ha-a.ha,el:(a,b)=>(b.el??0)-(a.el??0),ma:(a,b)=>(b.ma??0)-(a.ma??0),n:(a,b)=>a.n.localeCompare(b.n)}[by];
+ const L=[...I.apps].sort(k);
+ $('card').innerHTML=`<h2>Piedmont</h2><p class="sub">60 appellations. Pick one here or click inside its boundary on the map.</p>
+ <div class="sorts" id="sorts">${[['ha','Largest'],['el','Highest'],['ma','Oldest rock'],['n','A–Z']].map(([v,l])=>`<button data-s="${v}" aria-pressed="${v===by}">${l}</button>`).join('')}</div>
+ <ul class="list">${L.map(a=>`<li><button data-s="${a.s}"><span>${esc(a.n)}<span class="tag ${a.t}">${a.t}</span></span><span>${a.ha.toLocaleString('en')} ha</span><span class="m">${a.el??'—'} m average · rock about ${fmtMa(a.ma)} million years${a.crus?' · official crus':''}${a.ug?' · '+a.ug+' official named areas':''}${a.vg?' · '+a.vg+' named vineyard'+(a.vg>1?'s':''):''}</span></button></li>`).join('')}</ul>`;
+ $('sorts').onclick=e=>{const b=e.target.closest('button');if(b)list(b.dataset.s)};
+ $('card').querySelector('.list').onclick=e=>{const b=e.target.closest('button');if(b)openApp(b.dataset.s)};
+}
+async function openApp(s,unit){
+ const a=I.apps.find(x=>x.s===s);if(!a)return;$('hint').textContent='Loading '+a.n+'…';
+ if(three){three.dispose();three=null;$('v2').click()}
+ const [d,img]=await Promise.all([grab(`u_${s}.json`).then(r=>r.json()),grab(`r_${s}${dark()?'_dark':''}.webp`).then(r=>r.blob())]);
+ A=a;U=d.units;Vg=d.vigne||[];SZ=d.subzones||[];sel=null;selV=null;if(cropURL)URL.revokeObjectURL(cropURL);cropURL=URL.createObjectURL(img);
+ const [cx,cy,cw,ch]=a.crop;gCrop.setAttribute('href',cropURL);Object.entries({x:cx,y:cy,width:cw,height:ch,preserveAspectRatio:'none'}).forEach(([k,v])=>gCrop.setAttribute(k,v));
+ Object.values(ols).forEach(p=>p.classList.remove('on','hot'));if(ols[s])ols[s].classList.add('on');$('map').classList.add('app');base.setAttribute('href',`relief_piemonte_plain${dark()?'_dark':''}.webp`);
+ gU.innerHTML='';paths=U.map((m,i)=>{const p=el('path',{d:m.path,class:'u','data-i':i},gU);const t=el('title',{},p);t.textContent=m.n+' · '+a.n;return p});
+ paths.forEach((p,i)=>U[i].bb=p.getBBox());
+ gS.innerHTML='';SZ.forEach(z=>{const p=el('path',{d:z.path,class:'sz'},gS);const b=p.getBBox();const t=el('text',{x:b.x+b.width/2,y:b.y+b.height/2,'text-anchor':'middle',class:'szl'},gS);t.textContent=z.n});
+ gV.innerHTML='';vpaths=Vg.map((m,i)=>{const p=el('path',{d:m.path,class:'vg'+(m.kind==='uga'?' ug':''),'data-v':i},gV);const t=el('title',{},p);t.textContent=(m.kind==='uga'?'':'Vigna ')+m.n+' · '+m.c;return p});vpaths.forEach((p,i)=>Vg[i].bb=p.getBBox());
+ const e=U.map(m=>m.el).filter(v=>v!=null).sort((x,y)=>x-y);elr=e.length?[Math.floor(e[Math.floor(e.length*.05)]/10)*10,Math.ceil(e[Math.floor(e.length*.95)]/10)*10]:[200,500];if(elr[1]-elr[0]<60)elr=[elr[0]-30,elr[1]+30];
+ [...$('modes').children].forEach(b=>b.disabled=false);$('v3').disabled=false;$('v3').title='';
+ paint();summary();setSheet('half');const [bx,by,bw,bh]=a.bb;frame(bx,by,bw,bh,1.25);
+ try{history.replaceState(null,'','#'+s)}catch(_){}
+ $('hint').textContent='Click a vineyard · drag or two-finger scroll to move, pinch or double-click to zoom';
+ if(unit){if(unit.startsWith('vigna-')||unit.startsWith('area-')){const i=Vg.findIndex(m=>vslug(m)===unit);if(i>=0)pick(i,true,1)}else{const i=U.findIndex(m=>appSlug(m.n)===unit);if(i>=0)pick(i,true)}}
+}
+function closeApp(){A=null;U=[];paths=[];Vg=[];vpaths=[];sel=null;selV=null;gU.innerHTML='';gV.innerHTML='';gS.innerHTML='';SZ=[];gCrop.removeAttribute('href');$('map').classList.remove('app');base.setAttribute('href',`relief_piemonte${dark()?'_dark':''}.webp`);Object.values(ols).forEach(p=>p.classList.remove('on','hot'));
+ if(three){three.dispose();three=null;$('v2').click()}
+ mode=MODES[0];[...$('modes').children].forEach((b,i)=>{b.disabled=!!i;b.setAttribute('aria-pressed',!i)});$('v3').disabled=true;$('v3').title='Pick an appellation first';
+ paint();list('ha');setSheet('min');set(full.slice());try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}$('hint').textContent='Click inside any boundary to open that appellation · drag or two-finger scroll to move, pinch or double-click to zoom'}
+function summary(){
+ const a=A,c=U.filter(m=>m.kind==='cru').length,z=U.length-c,nU=Vg.filter(m=>m.kind==='uga').length,nV=Vg.length-nU;
+ const vl=(k,h)=>{const it=Vg.map((m,i)=>[m,i]).filter(([m])=>m.kind===k);return it.length?`<h3 style="font:600 18px "Bodoni Moda",serif;margin:16px 0 0">${h}</h3><ul class="list">${it.map(([m,i])=>`<li><button data-v="${i}"><span>${k==='vigna'?'Vigna ':''}${esc(m.n)}</span><span>${m.ha} ha</span><span class="m">${esc(m.c)}</span></button></li>`).join('')}</ul>`:''};
+ $('card').innerHTML=`<button class="back" id="back">← All Piedmont</button><h2>${esc(a.n)}<span class="tag ${a.t}">${a.t}</span></h2>
+ <p class="sub">${c?c+' official '+(a.n==="Diano d'Alba"?'sorì':'crus'):''}${c&&z?' and ':''}${z?z+' commune zone'+(z>1?'s':''):''} · ${esc(a.colour.toLowerCase())}</p>
+ <div class="ustats"><div><b>${a.ha.toLocaleString('en')} ha</b><span>registered parcels${a.area?' inside a legal area of '+a.area.toLocaleString('en')+' ha':''}</span></div>
+ <div><b>${a.el??'—'} m</b><span>average vine height</span></div><div><b>${fmtMa(a.ma)}</b><span>million years: average rock age</span></div>
+ <div><b>${new Set(U.map(m=>m.c)).size}</b><span>communes with registered vineyards</span></div></div>
+ ${SZ.length?`<p class="sub">Official sub-zones: ${SZ.map(z=>esc(z.n)+' ('+z.ha.toLocaleString('en')+' ha'+(z.how==='vineyards'?', '+z.communes+' communes':'')+')').join(', ')}</p>`:''}
+ <p class="empty">Click a vineyard on the map${c?', or search for a cru by name':''}.${nU?` Blue dashed outlines are the ${nU} official named areas.`:''}${nV?` Gold outlines are the ${nV} registered "Vigna" names.`:''}</p>
+ <ul class="list">${[...U].map((m,i)=>[m,i]).sort((x,y)=>y[0].ha-x[0].ha).slice(0,12).map(([m,i])=>`<li><button data-i="${i}"><span>${esc(m.n)}</span><span>${m.ha} ha</span></button></li>`).join('')}</ul>${vl('uga','Official named areas')}${vl('vigna','Named vineyards')}`;
+ $('back').onclick=closeApp;$('card').querySelectorAll('.list').forEach(l=>l.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.v!=null?pick(+b.dataset.v,true,1):pick(+b.dataset.i,true)})
+}
+function pick(i,zoom,isV){
+ setSheet('half');
+ const L=isV?Vg:U,P=isV?vpaths:paths;sel=isV?null:i;selV=isV?i:null;paths.forEach((p,j)=>p.classList.toggle('sel',!isV&&j===i));vpaths.forEach((p,j)=>p.classList.toggle('sel',!!isV&&j===i));const m=L[i];P[i].parentNode.append(P[i]);
+ if(isV&&!$('vgt').checked){$('vgt').checked=true;$('vgt').onchange()}
+ try{history.replaceState(null,'','#'+A.s+'/'+(isV?vslug(m):appSlug(m.n)))}catch(_){}
+ const LL=isV?L.filter(x=>x.kind===m.kind):L,multi=LL.length>2,rk=k=>1+LL.filter(x=>x[k]!=null&&x[k]>m[k]).length;
+ const pc=v=>v==null?'':` <span class="rank">(${Math.round(v*100)}% of the area)</span>`;
+ const zone=m.kind==='commune';
+ $('card').innerHTML=`<button class="back" id="back">← ${esc(A.n)}</button><h2>${isV&&m.kind==='vigna'?'Vigna ':''}${esc(m.n)}<span class="tag ${A.t}">${esc(A.n)}</span></h2>
+ <p class="sub">${isV?(m.kind==='uga'?'Official named area of '+esc(A.n)+' in '+esc(m.c)+' (vineyards inside it)':'Registered vineyard name in '+esc(m.c)):zone?'Registered '+esc(A.n)+' vineyards in this commune':esc(m.c)} · ${m.ha} ha${m.oha?' of '+m.oha+' ha in the cru':''} · ${m.p} parcel${m.p>1?'s':''}</p>
+ ${m.al?`<div class="compass">${rose(m)}<div><b>Faces ${esc(m.al)}</b><br><span class="rank">${Math.round(m.ss*100)}% of slopes face south-east to south-west, ${Math.round(m.ns*100)}% face north</span></div></div>`:''}
+ <dl>
+ ${m.sz?`<dt>Sub-zone</dt><dd>${esc(m.sz)}</dd>`:''}
+ <dt>Height</dt><dd>${m.el??'—'} m <span class="rank">${m.el!=null?`(${m.e5}–${m.e95} m)`:''}${multi&&m.el!=null?` · #${rk('el')} highest of ${LL.length}${isV?(m.kind==='uga'?' named areas':' named vineyards'):''}`:''}</span></dd>
+ <dt>Slope</dt><dd>${m.sl??'—'}%${multi&&m.sl!=null?` <span class="rank">· #${rk('sl')} steepest</span>`:''}</dd>
+ <dt>Rock</dt><dd>${esc(m.fm||'—')}${pc(m.gs)}<br><span class="rank">${esc(m.ga||'')}${m.ma!=null?' · about '+fmtMa(m.ma)+' million years':''}</span></dd>
+ <dt>Bedrock</dt><dd>${esc(m.bd||'—')}</dd>
+ <dt>Topsoil</dt><dd>${m.tt?esc(m.tt)+', '+esc((m.lt||'').toLowerCase())+pc(m.lts):'not mapped'}</dd>
+ <dt>Below</dt><dd>${m.td?esc(m.td)+', '+esc((m.ld||'').toLowerCase()):'—'}</dd>
+ <dt>Drainage</dt><dd>${esc(m.dr||'—')}</dd>
+ <dt>pH</dt><dd>${esc(m.ph||'—')} ${m.phr?`<span class="rank">(${esc(m.phr)})</span>`:''}</dd>
+ <dt>Stones</dt><dd>${m.st?esc(m.st)+(m.st.endsWith('%')?'':'%'):'—'}</dd>
+ </dl>`;
+ $('back').onclick=()=>{sel=null;selV=null;paths.forEach(p=>p.classList.remove('sel'));vpaths.forEach(p=>p.classList.remove('sel'));summary();if(three)three.retexture();try{history.replaceState(null,'','#'+A.s)}catch(_){}};
+ if(zoom||!inView(L[i]))zoomTo(L[i]);if(three)three.retexture()
+}
+function rose(m){const a=(m.asp-90)*Math.PI/180,x=30+22*Math.cos(a),y=30+22*Math.sin(a);
+ return `<svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-opacity=".25"/><text x="30" y="11" text-anchor="middle" font-size="10" fill="currentColor">N</text><text x="30" y="56" text-anchor="middle" font-size="10" fill="currentColor">S</text><line x1="30" y1="30" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c1121f" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="30" r="3" fill="#c1121f"/></svg>`}
+function inView(m){const b=m.bb;return b.x>vb[0]&&b.y>vb[1]&&b.x+b.width<vb[0]+vb[2]&&b.y+b.height<vb[1]+vb[3]}
+function frame(x,y,w,h,k){const r=$('map').getBoundingClientRect(),asp=r.width?r.height/r.width:1,mob=matchMedia('(max-width:900px)').matches&&sheet.dataset.st!=='min';let W=Math.max(w,h/asp)*k,H=W*asp;set([x+w/2-W/2,y+h/2-H*(mob?.28:.5),W,H])}
+function zoomTo(m){const b=m.bb;frame(b.x,b.y,Math.max(b.width,6),Math.max(b.height,6),3.5)}
+function set(v){const minW=14;if(v[2]<minW){const k=minW/v[2];v=[v[0]-(v[2]*k-v[2])/2,v[1]-(v[3]*k-v[3])/2,v[2]*k,v[3]*k]}if(v[2]>full[2]*1.3&&v[3]>full[3]*1.3){const r=$('map').getBoundingClientRect(),asp=r.width?r.height/r.width:1;const W=Math.max(full[2],full[3]/asp)*1.02;v=[full[2]/2-W/2,full[3]/2-W*asp/2,W,W*asp]}vb=v;$('map').setAttribute('viewBox',vb.map(n=>n.toFixed(2)).join(' '));sizeText()}
+function sizeText(){const r=$('map').getBoundingClientRect();if(!r.width||!vb)return;const k=Math.max(vb[2]/r.width,vb[3]/r.height);$('map').style.setProperty('--k',k);
+ const n=vb[2]>1200?0:vb[2]>600?20:vb[2]>250?60:160;towns.forEach(([x,i])=>x.classList.toggle('h',i>=n))}
+function zoomAt(k,cx,cy){set([cx-(cx-vb[0])*k,cy-(cy-vb[1])*k,vb[2]*k,vb[3]*k])}
+function svgPt(e){const s=$('map'),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s.getScreenCTM().inverse())}
+function hitApp(e){const p=svgPt(e),pt=new DOMPoint(p.x,p.y);let best=null;for(const a of I.apps){const o=ols[a.s];if(!o)continue;const[x,y,w,h]=a.bb;if(o.isPointInFill(pt)&&(!best||(a.area||1e12)<(best.area||1e12)))best=a}return best}
+$('zi').onclick=()=>zoomAt(.6,vb[0]+vb[2]/2,vb[1]+vb[3]/2);$('zo').onclick=()=>zoomAt(1.6,vb[0]+vb[2]/2,vb[1]+vb[3]/2);$('zr').onclick=()=>A?frame(...A.bb,1.25):set(full.slice());
+$('map').addEventListener('wheel',e=>{e.preventDefault();const p=svgPt(e),r=$('map').getBoundingClientRect(),sc=Math.max(vb[2]/r.width,vb[3]/r.height);
+ const pad=e.deltaMode===0&&(e.deltaX!==0||!Number.isInteger(e.deltaY)||Math.abs(e.deltaY)<40);
+ if(e.ctrlKey){zoomAt(Math.exp(e.deltaY*.012),p.x,p.y)}
+ else if(pad){set([vb[0]+e.deltaX*sc,vb[1]+e.deltaY*sc,vb[2],vb[3]])}
+ else zoomAt(e.deltaY<0?.8:1.25,p.x,p.y)},{passive:false});
+$('map').addEventListener('dblclick',e=>{e.preventDefault();const p=svgPt(e);zoomAt(e.shiftKey?2:.5,p.x,p.y)});
+let gs=null;$('map').addEventListener('gesturestart',e=>{e.preventDefault();gs={vb:vb.slice(),p:svgPt(e)}});
+$('map').addEventListener('gesturechange',e=>{e.preventDefault();if(!gs)return;const k=1/e.scale,v=gs.vb,c=gs.p;set([c.x-(c.x-v[0])*k,c.y-(c.y-v[1])*k,v[2]*k,v[3]*k])});
+$('map').addEventListener('gestureend',e=>{e.preventDefault();gs=null});
+let pts=new Map(),start=null,moved=false,hot=null;
+$('map').addEventListener('pointerdown',e=>{pts.set(e.pointerId,e);moved=false;start={vb:vb.slice(),pts:new Map(pts)};$('map').classList.add('drag')});
+addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(!pts.size)$('map').classList.remove('drag');start=pts.size?{vb:vb.slice(),pts:new Map(pts)}:null});
+$('map').addEventListener('pointermove',e=>{
+ if(!A&&!pts.size&&e.pointerType==='mouse'){const a=hitApp(e);if(a!==hot){if(hot&&ols[hot.s])ols[hot.s].classList.remove('hot');hot=a;if(a&&ols[a.s]){ols[a.s].classList.add('hot');ols[a.s].parentNode.append(ols[a.s])}$('hint').textContent=a?a.n+' ('+a.t+') · click to open':'Click inside any boundary to open that appellation'}}
+ if(!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,e);const r=$('map').getBoundingClientRect(),sc=Math.max(vb[2]/r.width,vb[3]/r.height);
+ if(pts.size===1){const s=start.pts.get(e.pointerId);if(!s)return;const dx=(e.clientX-s.clientX),dy=(e.clientY-s.clientY);if(Math.abs(dx)+Math.abs(dy)>4)moved=true;const k=Math.max(start.vb[2]/r.width,start.vb[3]/r.height);set([start.vb[0]-dx*k,start.vb[1]-dy*k,start.vb[2],start.vb[3]])}
+ else if(pts.size===2){moved=true;const [a,b]=[...pts.values()],[a0,b0]=[...start.pts.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),d0=Math.hypot(a0.clientX-b0.clientX,a0.clientY-b0.clientY);const k=d0/d;const cx=start.vb[0]+((a0.clientX+b0.clientX)/2-r.left)*sc,cy=start.vb[1]+((a0.clientY+b0.clientY)/2-r.top)*sc;set([cx-(cx-start.vb[0])*k,cy-(cy-start.vb[1])*k,start.vb[2]*k,start.vb[3]*k])}});
+$('map').addEventListener('click',e=>{if(moved)return;const v=e.target.closest('path.vg');if(v){pick(+v.dataset.v,false,1);return}const p=e.target.closest('path.u');if(p){pick(+p.dataset.i);return}if(!A){const a=hitApp(e);if(a)openApp(a.s)}});
+$('q').addEventListener('change',async e=>{const v=e.target.value.trim(),lv=v.toLowerCase();if(!v)return;
+ const a=I.apps.find(x=>x.n.toLowerCase()===lv);if(a){await openApp(a.s);return}
+ const m=v.match(/^(.*) \((vigna, |area, )?(.*)\)$/);let name=(m?m[1]:v).replace(/^vigna /i,''),isv=m?!!m[2]:null,an=m?m[3]:null;
+ const hit=I.idx.find(([n,s,vv])=>n.toLowerCase()===name.toLowerCase()&&(!an||I.apps.find(x=>x.s===s).n===an)&&(isv==null||!!vv===isv))||I.idx.find(([n])=>n.toLowerCase().startsWith(name.toLowerCase()));
+ if(hit){if(!A||A.s!==hit[1])await openApp(hit[1]);const L=hit[2]?Vg:U,i=L.findIndex(u=>u.n===hit[0]);if(i>=0){pick(i,true,hit[2]?1:0);if(three)three.focus(L[i])}return}
+ if(A){const i=U.findIndex(u=>u.n.toLowerCase().startsWith(lv));if(i>=0)pick(i,true)}
+ const b=I.apps.find(x=>x.n.toLowerCase().includes(lv));if(b&&(!A||A.s!==b.s))openApp(b.s)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='+'||e.key==='=')$('zi').click();if(e.key==='-')$('zo').click();if(e.key==='Escape'&&A)closeApp()});
+new ResizeObserver(sizeText).observe($('map'));
+// ---------- 3D
+const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+$('v3').onclick=async()=>{if(!A)return;$('v3').setAttribute('aria-pressed','true');$('v2').setAttribute('aria-pressed','false');$('map').style.display='none';$('zb').style.display='none';$('three').style.display='block';
+ if(!three){$('hint').textContent='Loading 3D…';if(!window.THREE){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');await loadJs('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js')}three=await make3d()}
+ three.resume();$('hint').textContent='Drag to turn, right-drag or two fingers to move, scroll to zoom. Heights ×2.'};
+$('v2').onclick=()=>{$('v2').setAttribute('aria-pressed','true');$('v3').setAttribute('aria-pressed','false');$('map').style.display='block';$('zb').style.display='grid';$('three').style.display='none';if(three)three.pause();$('hint').textContent=A?'Click a vineyard · drag or two-finger scroll to move, pinch or double-click to zoom':'Click inside any boundary to open that appellation'};
+async function make3d(){
+ const T=window.THREE,box=$('three'),hj=await (await grab(`h_${A.s}.json`)).json(),bin=Uint8Array.from(atob(hj.b64),c=>c.charCodeAt(0)),H=new Uint16Array(bin.buffer),nx=hj.w,ny=hj.h;
+ const [ox,oy,W,Hh]=A.crop,PX=I.px;let lo=1e9;for(const v of H)if(v<lo)lo=v;
+ const r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio));box.append(r.domElement);
+ const sc=new T.Scene();sc.background=new T.Color(dark()?0x0f1217:0xf6f4ef);
+ const geo=new T.PlaneGeometry(W,Hh,nx-1,ny-1),pos=geo.attributes.position;
+ for(let k=0;k<nx*ny;k++)pos.setZ(k,(H[k]-lo)/10/PX*2);geo.computeVertexNormals();
+ const cv=document.createElement('canvas');cv.width=2048;cv.height=Math.round(2048*Hh/W);const cx=cv.getContext('2d');
+ const bmp=new Image();bmp.src=cropURL;await bmp.decode();const tex=new T.CanvasTexture(cv);tex.anisotropy=8;const P2=U.map(m=>new Path2D(m.path)),PV=Vg.map(m=>new Path2D(m.path));
+ function retexture(){cx.drawImage(bmp,0,0,cv.width,cv.height);cx.save();cx.scale(cv.width/W,cv.height/Hh);cx.translate(-ox,-oy);cx.globalAlpha=.85;U.forEach((m,i)=>{cx.fillStyle=mode.f(m);cx.fill(P2[i])});cx.globalAlpha=1;cx.lineWidth=W/cv.width*1.2;cx.strokeStyle='rgba(16,19,26,.55)';P2.forEach(p=>cx.stroke(p));if($('vgt').checked){cx.lineWidth=W/cv.width*2.4;cx.strokeStyle='#e0a100';PV.forEach((p,i)=>{cx.strokeStyle=Vg[i].kind==='uga'?'#1f7a8c':'#e0a100';cx.stroke(p)})}if(sel!=null){cx.lineWidth=W/cv.width*4;cx.strokeStyle='#c1121f';cx.stroke(P2[sel])}if(selV!=null){cx.lineWidth=W/cv.width*4;cx.strokeStyle='#c1121f';cx.stroke(PV[selV])}cx.restore();tex.needsUpdate=true}
+ retexture();
+ const mesh=new T.Mesh(geo,new T.MeshLambertMaterial({map:tex}));mesh.rotation.x=-Math.PI/2;sc.add(mesh);
+ sc.add(new T.HemisphereLight(0xffffff,0x998877,.75));const sun=new T.DirectionalLight(0xffffff,.55);sun.position.set(-600,700,-400);sc.add(sun);
+ const span=Math.max(W,Hh),cam=new T.PerspectiveCamera(40,1,span/500,span*20);cam.position.set(0,span*.6,span*.8);
+ const oc=new T.OrbitControls(cam,r.domElement);oc.enableDamping=true;oc.maxPolarAngle=Math.PI*.47;oc.minDistance=span/40;oc.maxDistance=span*2.5;
+ const ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;if(!w)return;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(box);
+ const ray=new T.Raycaster(),mv=new T.Vector2();let down=null;
+ r.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+ r.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const b=r.domElement.getBoundingClientRect();mv.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(mv,cam);const hit=ray.intersectObject(mesh)[0];if(!hit)return;const px=ox+hit.uv.x*W,py=oy+(1-hit.uv.y)*Hh;
+  const vi=$('vgt').checked?PV.findIndex(p=>cx.isPointInPath(p,px,py)):-1;if(vi>=0){pick(vi,false,1);return}const i=P2.findIndex(p=>cx.isPointInPath(p,px,py));if(i>=0)pick(i)});
+ let on=true,alive=true;(function loop(){if(!alive)return;if(on){oc.update();r.render(sc,cam)}requestAnimationFrame(loop)})();
+ return{retexture,pause:()=>on=false,resume:()=>{on=true},dispose:()=>{alive=false;ro.disconnect();r.dispose();box.innerHTML=''},focus:m=>{const b=m.bb,x=b.x+b.width/2-ox-W/2,z=b.y+b.height/2-oy-Hh/2,d=Math.max(b.width,b.height,15);oc.target.set(x,0,z);cam.position.set(x+d*.8,d*2.2,z+d*2.4);retexture()}};
+}
+init().catch(e=>{$('hint').textContent='The map could not load. Reload the page to try again.';console.error(e)});
+}
+</script>
+</body>
+</html>
