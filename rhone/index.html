@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rhône vineyard atlas</title>
-<meta name="claude:search" content="An interactive atlas of the Northern Rhône: Côte-Rôtie, Condrieu, Château-Grillet, Saint-Joseph, Hermitage, Crozes-Hermitage, Cornas and Saint-Péray, split into their 1,196 lieux-dits and drawn over shaded relief with the height, slope, facing, sun and rock beneath each one. A Rhône wine map or terroir atlas.">
+<meta name="claude:search" content="An interactive atlas of the Rhône crus, north and south: Côte-Rôtie, Condrieu, Hermitage, Cornas and Saint-Joseph to Châteauneuf-du-Pape, Gigondas, Vacqueyras, Rasteau, Cairanne, Vinsobres, Beaumes-de-Venise, Lirac and Tavel, split into 2,020 lieux-dits and drawn over shaded relief with the height, slope, facing, sun and rock beneath each one.">
 <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CellarIntel">
 <meta property="og:url" content="https://cellarintel.com/rhone/">
-<meta property="og:title" content="The Northern Rhône, lieu-dit by lieu-dit">
-<meta property="og:description" content="Côte-Rôtie to Saint-Péray: all eight Northern Rhône crus and their 1,196 lieux-dits, with the height, slope, sun and rock under each.">
+<meta property="og:title" content="The Rhône, lieu-dit by lieu-dit">
+<meta property="og:description" content="From Côte-Rôtie to Tavel: all 17 Rhône crus and their 2,020 lieux-dits, with the height, slope, sun and rock under each.">
 <meta property="og:image" content="https://cellarintel.com/rhone/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Northern Rhône, lieu-dit by lieu-dit: CellarIntel map">
+<meta property="og:image:alt" content="The Rhône, lieu-dit by lieu-dit: CellarIntel map">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -204,7 +204,7 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div class="wrap site"><a class="mark" href="../">CELLARINTEL</a><span><a class="sx" href="../piedmont/" style="margin-right:18px">Piedmont</a><a class="sx" href="../burgundy/" style="margin-right:18px">Burgundy</a><a class="sx" href="../alsace/" style="margin-right:18px">Alsace</a><a class="sy" href="../#atlases" style="margin-right:18px">Atlases</a><a href="../about/">About</a></span></div>
 <header class="wrap">
 <h1>Rhône vineyard atlas</h1>
-<p>The eight crus of the Northern Rhône, from Côte-Rôtie to Saint-Péray, split into their 1,196 lieux-dits. Pick an appellation, then a lieu-dit for its height, slope, facing, sun and rock.</p>
+<p>The 17 crus of the Rhône, from Côte-Rôtie and Hermitage in the north to Châteauneuf-du-Pape, Gigondas and Tavel in the south, split into 2,020 lieux-dits. Pick an appellation, then a lieu-dit for its height, slope, facing, sun and rock.</p>
 </header>
 <div class="wrap tools" role="toolbar" aria-label="Map controls">
 <button id="fsDone" class="pill" aria-label="Exit full screen">Done</button>
@@ -216,11 +216,11 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div class="wrap stage">
 <div>
 <div class="mapbox" id="box">
-<svg id="map" role="img" aria-label="Map of the Northern Rhône appellations over shaded relief"></svg>
+<svg id="map" role="img" aria-label="Map of the Rhône crus over shaded relief"></svg>
 <div id="three"></div>
 <div class="credit" id="aerCredit" hidden>Aerial photo: IGN BD ORTHO (Licence Ouverte)</div>
 <button id="fsBtn" class="pill" aria-label="Show the map full screen"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Full screen</button>
-<div class="zoom" id="zb"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show all the Northern Rhône">⤢</button></div>
+<div class="zoom" id="zb"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show the whole Rhône">⤢</button></div>
 <div class="hint" id="hint">Loading…</div>
 </div>
 <div class="legend" id="legend"></div>
@@ -229,12 +229,12 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <aside id="sheet"><button id="grab" aria-label="Show more" aria-expanded="false"></button><div id="card" aria-live="polite"></div></aside>
 </div>
 <section class="wrap notes">
-<div><h2>What the shapes are</h2><p>Each appellation is drawn from INAO's official parcel boundaries and split by the lieux-dits of the French land register. They show where the appellation's wine can be made, not exactly where vines stand today: Saint-Joseph, Crozes-Hermitage and Saint-Péray in particular include far more land than is planted. Hectares are those mapped areas. Where the land register names no lieu-dit, the remainder is shown by commune.</p><p>Some land belongs to two appellations, such as Condrieu and Saint-Joseph on the same slopes, and appears under each. Names such as La Mouline, La Turque or La Chapelle belong to producers' wines, not to the land register.</p></div>
+<div><h2>What the shapes are</h2><p>Each appellation is drawn from INAO's official parcel boundaries and split by the lieux-dits of the French land register. They show where the appellation's wine can be made, not exactly where vines stand today: Saint-Joseph, Crozes-Hermitage, Saint-Péray and several southern crus include far more land than is planted. The regional Côtes du Rhône and Côtes du Rhône Villages are not included. Hectares are those mapped areas. Where the land register names no lieu-dit, the remainder is shown by commune.</p><p>Some land belongs to two appellations, such as Condrieu and Saint-Joseph on the same slopes, and appears under each. Names such as La Mouline, La Turque or La Chapelle belong to producers' wines, not to the land register.</p></div>
 <div><h2>Sun</h2><p>Sun measures how much direct and diffuse sunlight each lieu-dit would receive on clear days from April to October, worked out every 10 minutes over each 20 m cell from the Copernicus elevation model, including shade cast by the surrounding hills up to 12 km away. It is shown against open flat ground at the same latitude: 100% means the same, 105% means 5% more. Clouds, fog and the mistral are not included, so the figures compare places rather than predict a season.</p></div>
 <div><h2>Aerial photo</h2><p>The "Aerial photo" switch shows IGN's BD ORTHO, about 20 cm per pixel, published under the Licence Ouverte, loaded live for the part of the map on screen. It comes straight from the publisher, so it can take a moment to appear.</p></div>
 <div><h2>Height, slope and facing</h2><p>From the Copernicus 30 m elevation model, worked out over each lieu-dit. "Facing" is the average direction the slopes look; "south share" is how much faces between south-east and south-west. On the steepest terraces the model smooths walls and steps, so slopes read as averages.</p></div>
-<div><h2>Rock</h2><p>From the BRGM's 1:50,000 geological maps (BD Charm-50) for the Rhône, Loire, Ardèche and Drôme. "Bedrock" is the main solid rock under each lieu-dit; the formation name is the BRGM's own, in French. The granites, gneisses and schists of the Massif Central's edge rarely carry a dated stage on the map, so their ages here are typical values for those rocks and only approximate. Loess, river terraces and hillwash cover many lower slopes, and "On the surface" says how much.</p></div>
-<div><h2>Sources</h2><p>INAO parcel boundaries of the Northern Rhône appellations (Licence Ouverte); lieux-dits from the French land register (Etalab cadastre, Licence Ouverte); BRGM BD Charm-50 geological maps (Licence Ouverte); Copernicus GLO-30 elevation model. A non-commercial project by CellarIntel.</p></div>
+<div><h2>Rock</h2><p>From the BRGM's 1:50,000 geological maps (BD Charm-50) for the Rhône, Loire, Ardèche, Drôme, Vaucluse and Gard. "Bedrock" is the main solid rock under each lieu-dit; the formation name is the BRGM's own, in French. The granites, gneisses and schists of the Massif Central's edge rarely carry a dated stage on the map, so their ages here are typical values for those rocks and only approximate. Loess, river terraces and hillwash cover many lower slopes, and "On the surface" says how much. In the south the famous rolled pebbles (galets) are the old high terraces of the Rhône and are shown as the rock itself.</p></div>
+<div><h2>Sources</h2><p>INAO parcel boundaries of the Rhône crus (Licence Ouverte); lieux-dits from the French land register (Etalab cadastre, Licence Ouverte); BRGM BD Charm-50 geological maps (Licence Ouverte); Copernicus GLO-30 elevation model. A non-commercial project by CellarIntel.</p></div>
 </section>
 <script>
 {
@@ -246,7 +246,7 @@ const RED=seq([[250,224,214],[226,140,120],[193,18,31],[110,10,20]]),BLUE=seq([[
 const TC={Village:'#6E2746',Regional:'#0b4f8a'},KC={gc:'#3E1226',pc:'#7A2843',vi:'#8A3A55',re:'#D9C6B8'},KN={gc:'Grand cru',pc:'Named area',vi:'Lieu-dit',re:'Regional'},lg=v=>Math.log10(Math.max(v,.01));
 const ramp=(fn,a,b)=>`<span>${a}</span><span class="ramp" style="background:linear-gradient(90deg,${[0,.25,.5,.75,1].map(fn).join(',')})"></span><span>${b}</span>`;
 let aerI,aerOn=false,aerT,aerSeq=0;
-const AER={url:'https://data.geopf.fr/wms-r',layer:'ORTHOIMAGERY.ORTHOPHOTOS',crs:'EPSG:2154',x0:829533.8,y1:6497006.987};
+const AER={url:'https://data.geopf.fr/wms-r',layer:'ORTHOIMAGERY.ORTHOPHOTOS',crs:'EPSG:2154',x0:827327.9,y1:6497006.987};
 function aerLoad(){if(!aerOn||!aerI)return;clearTimeout(aerT);aerT=setTimeout(()=>{const r=$('map').getBoundingClientRect();if(!r.width||!vb)return;const asp=r.height/r.width;let [x,y,w,h]=vb;
  if(h/w<asp){const H=w*asp;y-=(H-h)/2;h=H}else{const W=h/asp;x-=(W-w)/2;w=W}
  const d=Math.min(window.devicePixelRatio||1,2);let pw=Math.round(r.width*d),ph=Math.round(r.height*d);const mx=Math.max(pw,ph);if(mx>2048){pw=Math.round(pw*2048/mx);ph=Math.round(ph*2048/mx)}
@@ -267,7 +267,7 @@ const MODES=[
 mode=MODES[0];
 $('modes').innerHTML=MODES.map((m,i)=>`<button data-i="${i}" aria-pressed="${i?'false':'true'}" ${i?'disabled':''}>${m.l}</button>`).join('');
 $('modes').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;mode=MODES[+b.dataset.i];[...$('modes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paint()};
-function paint(){paths.forEach((p,i)=>p.setAttribute('fill',mode.f(U[i])));$('legend').innerHTML=`<span>${esc(A?mode.l:'Northern Rhône')}:</span>`+mode.leg();if(three)three.retexture()}
+function paint(){paths.forEach((p,i)=>p.setAttribute('fill',mode.f(U[i])));$('legend').innerHTML=`<span>${esc(A?mode.l:'Rhône')}:</span>`+mode.leg();if(three)three.retexture()}
 async function grab(u){const r=await fetch(u);if(!r.ok)throw Error(u);return r}
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e};
 let base,gCrop,gOl,gU,gS,gV,gT,SZ=[],ols={},towns=[];
@@ -312,7 +312,7 @@ async function init(){
 function list(by){
  const k={ha:(a,b)=>b.ha-a.ha,el:(a,b)=>(b.el??0)-(a.el??0),ma:(a,b)=>(b.ma??0)-(a.ma??0),n:(a,b)=>a.n.localeCompare(b.n)}[by];
  const L=[...I.apps].sort(k);
- $('card').innerHTML=`<h2>Northern Rhône</h2><p class="sub">${I.apps.length} appellations. Pick one here or click inside its boundary on the map.</p>
+ $('card').innerHTML=`<h2>Rhône</h2><p class="sub">${I.apps.length} crus. Pick one here or click inside its boundary on the map.</p>
  <div class="sorts" id="sorts">${[['ha','Largest'],['el','Highest'],['ma','Oldest rock'],['n','A–Z']].map(([v,l])=>`<button data-s="${v}" aria-pressed="${v===by}">${l}</button>`).join('')}</div>
  <ul class="list">${L.map(a=>`<li><button data-s="${a.s}"><span>${esc(a.n)}<span class="tag ${a.t}">${a.t}</span></span><span>${a.ha.toLocaleString('en')} ha</span><span class="m">${a.el??'—'} m average · rock about ${fmtMa(a.ma)} million years${a.gc?' · '+a.gc+' grand cru'+(a.gc>1?'s':''):''}${a.pc?' · '+a.pc+' named area'+(a.pc>1?'s':''):''}${a.ug?' · '+a.ug+' official named areas':''}${a.vg?' · '+a.vg+' named vineyard'+(a.vg>1?'s':''):''}</span></button></li>`).join('')}</ul>`;
  $('sorts').onclick=e=>{const b=e.target.closest('button');if(b)list(b.dataset.s)};
@@ -343,7 +343,7 @@ function closeApp(){A=null;U=[];paths=[];Vg=[];vpaths=[];sel=null;selV=null;gU.i
 function summary(){
  const a=A,c=U.filter(m=>m.kind==='cru').length,nU=0,nV=0,cnt=k=>U.filter(m=>m.kind===k).length;
  const vl=()=>'';
- $('card').innerHTML=`<button class="back" id="back">← All the Northern Rhône</button><h2>${esc(a.n)}<span class="tag ${a.t}">${a.t}</span></h2>
+ $('card').innerHTML=`<button class="back" id="back">← All the Rhône</button><h2>${esc(a.n)}<span class="tag ${a.t}">${a.t}</span></h2>
  <p class="sub">${['gc','pc','vi','re'].filter(k=>cnt(k)).map(k=>cnt(k)+' '+(k==='gc'?'grand cru'+(cnt(k)>1?'s':''):k==='pc'?'named area'+(cnt(k)>1?'s':''):k==='vi'?'lieu'+(cnt(k)>1?'x':'')+'-dit'+(cnt(k)>1?'s':''):'regional plot'+(cnt(k)>1?'s':''))).join(' · ')}</p>
  <div class="ustats"><div><b>${a.ha.toLocaleString('en')} ha</b><span>of vineyards${a.area?' in an AOC area of '+a.area.toLocaleString('en')+' ha':''}</span></div>
  <div><b>${a.el??'—'} m</b><span>average height</span></div><div><b>${fmtMa(a.ma)}</b><span>million years: typical rock age</span></div>
