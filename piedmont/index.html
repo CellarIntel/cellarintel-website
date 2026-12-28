@@ -70,6 +70,14 @@ header p{color:var(--mute);max-width:68ch;margin:10px 0 0}
 #map text.h{display:none}
 .zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
 .zoom button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:20px;cursor:pointer}
+#map.aer path.u{fill-opacity:.3;stroke:#fff;stroke-opacity:.85;stroke-width:1}
+#map.aer path.u:hover{fill-opacity:.12;stroke-width:2}
+#map.aer path.sel{stroke:#ffd23f;stroke-width:2.6;fill-opacity:.12}
+#map.aer path.ol{stroke:#fff}
+#map image.aerial{transition:opacity .25s}
+.credit{position:absolute;right:10px;bottom:10px;z-index:2;font-size:11px;line-height:1.3;background:rgba(247,247,245,.88);color:#3a3540;padding:3px 7px;border-radius:5px;max-width:calc(100% - 20px);pointer-events:none}
+.credit.busy::after{content:" · loading…"}
+body.fs .credit{bottom:calc(56px + env(safe-area-inset-bottom))}
 #three{position:absolute;inset:0;display:none}
 .hint{position:absolute;left:10px;bottom:10px;font-size:13px;background:var(--bg);padding:4px 8px;border-radius:6px;color:var(--mute);max-width:calc(100% - 20px)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;padding:8px 0;color:var(--mute)}
@@ -184,7 +192,7 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div class="wrap tools" role="toolbar" aria-label="Map controls">
 <button id="fsDone" class="pill" aria-label="Exit full screen">Done</button>
 <div class="seg" id="modes" aria-label="Colour by"></div>
-<label class="chk"><input type="checkbox" id="vgt" checked> Named vineyards</label><input id="q" list="names" placeholder="Find an appellation, cru or vigna…" aria-label="Find an appellation, cru or vigna" autocomplete="off"><datalist id="names"></datalist>
+<label class="chk"><input type="checkbox" id="vgt" checked> Named vineyards</label><label class="chk"><input type="checkbox" id="aer"> Aerial photo</label><input id="q" list="names" placeholder="Find an appellation, cru or vigna…" aria-label="Find an appellation, cru or vigna" autocomplete="off"><datalist id="names"></datalist>
 <button id="fsLayers" class="pill" aria-expanded="false">Layers</button>
 <div class="v"><button id="v2" aria-pressed="true">Map</button><button id="v3" aria-pressed="false" disabled title="Pick an appellation first">3D</button></div>
 </div>
@@ -193,6 +201,7 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div class="mapbox" id="box">
 <svg id="map" role="img" aria-label="Map of Piedmont's wine appellations over shaded relief"></svg>
 <div id="three"></div>
+<div class="credit" id="aerCredit" hidden>Aerial photo: AGEA 2024 (CC BY 4.0), served by Regione Piemonte</div>
 <button id="fsBtn" class="pill" aria-label="Show the map full screen"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Full screen</button>
 <div class="zoom" id="zb"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show all Piedmont">⤢</button></div>
 <div class="hint" id="hint">Loading…</div>
@@ -207,6 +216,8 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div><h2>Dogliani and Gavi named areas</h2><p>Both DOCGs let a label add an official place name, each defined by a list of cadastral parcels in the rules: 55 localities for Dogliani (Allegato 1B of its disciplinare, 2018) and 7 frazioni for Gavi (Regione elenco particellare, 2021). The dashed outlines show the vineyards registered for that DOCG inside each one, so the hectares are vineyard, not the whole locality. Eight Dogliani localities have no registered Dogliani vineyards and are not drawn.</p></div>
 <div><h2>Sub-zones</h2><p>Purple dotted lines are official sub-zones: Tinella and Colli Astiani in Barbera d'Asti (legal boundaries from Regione Piemonte); Santa Vittoria d'Alba and Strevi in Asti and Moscato d'Asti; Monleale and Terre di Libarna in Colli Tortonesi. The last four are defined in their rules as lists of communes, so they are drawn as an envelope around the registered vineyards in those communes. Monleale's rules also trace a boundary line that leaves out parts of some communes, and Terre di Libarna takes only the right bank of the Scrivia in Arquata Scrivia; those details are not drawn. Each commune zone's card names its sub-zone.</p></div>
 <div><h2>Named vineyards ("Vigna")</h2><p>A wine can carry "Vigna" and a vineyard name on the label only if the plot is on the Regione's official list, which names each vineyard's cadastral parcels. The gold outlines are the 2026 list (D.D. 931 of 1 October 2026): 609 entries across 45 appellations, of which 583 match parcels in the vineyard register. About one parcel in six on the list was not in the 2023 register, usually after a renumbering, so some vineyards are drawn smaller than listed. Areas are whole parcels. The same name can appear under several appellations: a grower may use one plot for Barbera and Dolcetto.</p></div>
+<div><h2>Sun</h2><p>Sun measures how much direct and diffuse sunlight each vineyard area would receive on clear days from April to October, worked out every 10 minutes over each 20 m cell from the Copernicus elevation model, including shade cast by the surrounding hills up to 12 km away. It is shown against open flat ground at the same latitude: 100% means the same, 105% means 5% more. Clouds and fog are not included, so the figures compare places rather than predict a season.</p></div>
+<div><h2>Aerial photo</h2><p>The "Aerial photo" switch shows the 2024 AGEA flight over Piedmont, about 20–30 cm per pixel, published under CC BY 4.0 and served by the Regione Piemonte, loaded live for the part of the map on screen. It comes straight from the publisher, so it can take a moment to appear.</p></div>
 <div><h2>Height, slope and facing</h2><p>From the Copernicus 30 m elevation model, worked out over each vineyard area. "Facing" is the average direction the slopes look; "south share" is how much faces between south-east and south-west. The model measures the top of the canopy, so tree-lined edges read a few metres high.</p></div>
 <div><h2>Soil and rock</h2><p>Soil from the Piedmont 1:50,000 soil map (IPLA): lime, texture, drainage and pH for the topsoil and the layer beneath; a few mountain areas fall outside it. Rock from ARPA Piemonte's GeoPiemonte map (1:250,000), which is coarse: small areas near a boundary can be misread. Where no bedrock is mapped, the glacial and river deposits on top are shown. An appellation's rock age is an area-weighted average, so one spanning old and young rock lands in between.</p></div>
 <div><h2>Sources</h2><p>Regione Piemonte open data, CC BY 4.0 (menzioni "Vigna" 2026, vineyard register "idoneità produzione vino DO" 2023, DOC/DOCG production areas, soils); Consorzio di Tutela Barolo Barbaresco Alba Langhe e Dogliani (MGA map); ARPA Piemonte (geology); Copernicus GLO-30 DEM. Sub-zones such as Nizza's former Barbera d'Asti Superiore sub-zone and Pinerolese Nebbiolo are not drawn separately. A non-commercial project by CellarIntel.</p></div>
@@ -217,9 +228,20 @@ const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',esc=s=>Str
 const dark=()=>document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
 const lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 const seq=stops=>t=>{t=Math.max(0,Math.min(1,t));const n=stops.length-1,i=Math.min(n-1,Math.floor(t*n)),f=t*n-i;return 'rgb('+lerp(stops[i],stops[i+1],f).join(',')+')'};
-const RED=seq([[250,224,214],[226,140,120],[193,18,31],[110,10,20]]),BLUE=seq([[221,233,245],[120,170,214],[11,79,138],[8,40,72]]),DIV=seq([[11,79,138],[120,170,214],[235,232,225],[226,140,120],[193,18,31]]),GOLD=seq([[245,236,206],[222,190,110],[176,128,30],[100,70,15]]);
+const RED=seq([[250,224,214],[226,140,120],[193,18,31],[110,10,20]]),BLUE=seq([[221,233,245],[120,170,214],[11,79,138],[8,40,72]]),DIV=seq([[11,79,138],[120,170,214],[235,232,225],[226,140,120],[193,18,31]]),SUN=seq([[250,243,226],[248,205,120],[233,138,38],[150,62,8]]),GOLD=seq([[245,236,206],[222,190,110],[176,128,30],[100,70,15]]);
 const TC={DOCG:'#6E2746',DOC:'#0b4f8a'},lg=v=>Math.log10(Math.max(v,.01));
 const ramp=(fn,a,b)=>`<span>${a}</span><span class="ramp" style="background:linear-gradient(90deg,${[0,.25,.5,.75,1].map(fn).join(',')})"></span><span>${b}</span>`;
+let aerI,aerOn=false,aerT,aerSeq=0;
+const AER={url:'https://opengis.csi.it/mp/regp_agea_2024',layer:'regp_agea_2024',crs:'EPSG:32632',x0:332613.91330548486,y1:5122441.817525102};
+function aerLoad(){if(!aerOn||!aerI)return;clearTimeout(aerT);aerT=setTimeout(()=>{const r=$('map').getBoundingClientRect();if(!r.width||!vb)return;const asp=r.height/r.width;let [x,y,w,h]=vb;
+ if(h/w<asp){const H=w*asp;y-=(H-h)/2;h=H}else{const W=h/asp;x-=(W-w)/2;w=W}
+ const d=Math.min(window.devicePixelRatio||1,2);let pw=Math.round(r.width*d),ph=Math.round(r.height*d);const mx=Math.max(pw,ph);if(mx>2048){pw=Math.round(pw*2048/mx);ph=Math.round(ph*2048/mx)}
+ const bb=[AER.x0+x*100,AER.y1-(y+h)*100,AER.x0+(x+w)*100,AER.y1-y*100].map(v=>v.toFixed(1)).join(',');
+ const u=`${AER.url}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=${AER.layer}&STYLES=&CRS=${AER.crs}&BBOX=${bb}&WIDTH=${pw}&HEIGHT=${ph}&FORMAT=image/jpeg`;
+ const n=++aerSeq,im=new Image(),cr=$('aerCredit');cr.classList.add('busy');
+ im.onload=()=>{if(n!==aerSeq||!aerOn)return;aerI.setAttribute('href',u);[['x',x],['y',y],['width',w],['height',h]].forEach(([k,v])=>aerI.setAttribute(k,v));aerI.style.opacity=1;cr.classList.remove('busy')};
+ im.onerror=()=>{if(n===aerSeq)cr.classList.remove('busy')};im.src=u},250)}
+function aerToggle(){aerOn=$('aer').checked;$('map').classList.toggle('aer',aerOn);$('aerCredit').hidden=!aerOn;if(aerOn)aerLoad();else{aerSeq++;aerI.removeAttribute('href');$('aerCredit').classList.remove('busy')}}
 let I,A=null,U=[],paths=[],Vg=[],vpaths=[],selV=null,mode,sel=null,vb,full,three=null,cropURL=null,elr=[200,500];
 const MODES=[
  {l:'Vineyards',f:m=>TC[A.t],leg:()=>A?`<span><span class="sw" style="background:${TC[A.t]}"></span>${esc(A.n)} (${A.t})</span><span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="currentColor" stroke-dasharray="5 4"/></svg> legal boundary</span>${SZ.length?'<span><svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke="#6b4c9a" stroke-width="2.6" stroke-dasharray="2 4" stroke-linecap="round"/></svg> official sub-zone</span>':''}${Vg.some(m=>m.kind==='uga')?'<span><span class="sw" style="background:none;border:2px dashed #1f7a8c"></span>official named area</span>':''}${Vg.some(m=>m.kind==='vigna')?'<span><span class="sw" style="background:none;border:2px solid #e0a100"></span>named vineyard (Vigna)</span>':''}`:`<span><span class="sw" style="background:#7a1f2b"></span>registered vineyard parcels</span><span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="currentColor" stroke-opacity=".5"/></svg> appellation boundaries · click inside one to open it</span>`},
@@ -227,6 +249,7 @@ const MODES=[
  {l:'Height',f:m=>m.el==null?'#999':BLUE((m.el-elr[0])/(elr[1]-elr[0])),leg:()=>ramp(BLUE,elr[0]+' m',elr[1]+' m')},
  {l:'Slope',f:m=>m.sl==null?'#999':GOLD((m.sl-5)/(40-5)),leg:()=>ramp(GOLD,'gentle (5%)','steep (40%)')},
  {l:'Facing',f:m=>m.ss==null?'#999':DIV((m.ss-m.ns+1)/2),leg:()=>ramp(DIV,'mostly north','mostly south')},
+ {l:'Sun',f:m=>m.sr==null?'#999':SUN((m.sr-85)/(110-85)),leg:()=>ramp(SUN,'less sun (85% of flat ground)','more (110%)')},
  {l:'Lime in topsoil',f:m=>m.li==null?'#bbb':RED(m.li/4),leg:()=>ramp(RED,'none','very strong')+'<span><span class="sw" style="background:#bbb"></span>not mapped</span>'}];
 mode=MODES[0];
 $('modes').innerHTML=MODES.map((m,i)=>`<button data-i="${i}" aria-pressed="${i?'false':'true'}" ${i?'disabled':''}>${m.l}</button>`).join('');
@@ -265,8 +288,8 @@ async function init(){
  I=await (await grab('index.json')).json();
  const svg=$('map');full=[0,0,I.w,I.h];vb=full.slice();svg.setAttribute('viewBox',vb.join(' '));svg.setAttribute('preserveAspectRatio','xMidYMid meet');
  base=el('image',{href:`relief_piemonte${dark()?'_dark':''}.webp`,width:I.w,height:I.h},svg);
- gCrop=el('image',{},svg);gOl=el('g',{},svg);gU=el('g',{},svg);gS=el('g',{},svg);gV=el('g',{},svg);gT=el('g',{},svg);
- $('vgt').onchange=()=>{$('map').classList.toggle('novg',!$('vgt').checked);if(three)three.retexture()};
+ gCrop=el('image',{},svg);aerI=el('image',{preserveAspectRatio:'none',class:'aerial'},svg);gOl=el('g',{},svg);gU=el('g',{},svg);gS=el('g',{},svg);gV=el('g',{},svg);gT=el('g',{},svg);
+ $('aer').onchange=aerToggle;$('vgt').onchange=()=>{$('map').classList.toggle('novg',!$('vgt').checked);if(three)three.retexture()};
  [...I.apps].sort((a,b)=>(b.area||0)-(a.area||0)).forEach(a=>{if(!a.ol)return;ols[a.s]=el('path',{d:a.ol,class:'ol'},gOl)});
  I.towns.forEach((t,i)=>{const x=el('text',{x:t.x,y:t.y,'text-anchor':'middle'},gT);x.textContent=t.n;towns.push([x,i])});
  $('names').innerHTML=I.apps.map(a=>`<option value="${esc(a.n)}">`).join('')+I.idx.map(([n,s,v])=>`<option value="${esc(n+' ('+(v==='v'?'vigna, ':v==='u'?'area, ':'')+I.apps.find(a=>a.s===s).n+')')}">`).join('');
@@ -332,6 +355,7 @@ function pick(i,zoom,isV){
  ${m.sz?`<dt>Sub-zone</dt><dd>${esc(m.sz)}</dd>`:''}
  <dt>Height</dt><dd>${m.el??'—'} m <span class="rank">${m.el!=null?`(${m.e5}–${m.e95} m)`:''}${multi&&m.el!=null?` · #${rk('el')} highest of ${LL.length}${isV?(m.kind==='uga'?' named areas':' named vineyards'):''}`:''}</span></dd>
  <dt>Slope</dt><dd>${m.sl??'—'}%${multi&&m.sl!=null?` <span class="rank">· #${rk('sl')} steepest</span>`:''}</dd>
+ <dt>Sun</dt><dd>${m.sr!=null?m.sr+'% of flat ground':'—'}${multi&&m.sr!=null?` <span class="rank">· #${rk('sr')} sunniest</span>`:''}<br><span class="rank">${m.su!=null?'April–October, clear days':''}</span></dd>
  <dt>Rock</dt><dd>${esc(m.fm||'—')}${pc(m.gs)}<br><span class="rank">${esc(m.ga||'')}${m.ma!=null?' · about '+fmtMa(m.ma)+' million years':''}</span></dd>
  <dt>Bedrock</dt><dd>${esc(m.bd||'—')}</dd>
  <dt>Topsoil</dt><dd>${m.tt?esc(m.tt)+', '+esc((m.lt||'').toLowerCase())+pc(m.lts):'not mapped'}</dd>
@@ -348,7 +372,7 @@ function rose(m){const a=(m.asp-90)*Math.PI/180,x=30+22*Math.cos(a),y=30+22*Math
 function inView(m){const b=m.bb;return b.x>vb[0]&&b.y>vb[1]&&b.x+b.width<vb[0]+vb[2]&&b.y+b.height<vb[1]+vb[3]}
 function frame(x,y,w,h,k){const r=$('map').getBoundingClientRect(),asp=r.width?r.height/r.width:1,mob=MQ.matches&&!['min','hidden'].includes(sheet.dataset.st);let W=Math.max(w,h/asp)*k,H=W*asp;set([x+w/2-W/2,y+h/2-H*(mob?.28:.5),W,H])}
 function zoomTo(m){const b=m.bb;frame(b.x,b.y,Math.max(b.width,6),Math.max(b.height,6),3.5)}
-function set(v){const minW=14;if(v[2]<minW){const k=minW/v[2];v=[v[0]-(v[2]*k-v[2])/2,v[1]-(v[3]*k-v[3])/2,v[2]*k,v[3]*k]}if(v[2]>full[2]*1.3&&v[3]>full[3]*1.3){const r=$('map').getBoundingClientRect(),asp=r.width?r.height/r.width:1;const W=Math.max(full[2],full[3]/asp)*1.02;v=[full[2]/2-W/2,full[3]/2-W*asp/2,W,W*asp]}vb=v;$('map').setAttribute('viewBox',vb.map(n=>n.toFixed(2)).join(' '));sizeText()}
+function set(v){const minW=14;if(v[2]<minW){const k=minW/v[2];v=[v[0]-(v[2]*k-v[2])/2,v[1]-(v[3]*k-v[3])/2,v[2]*k,v[3]*k]}if(v[2]>full[2]*1.3&&v[3]>full[3]*1.3){const r=$('map').getBoundingClientRect(),asp=r.width?r.height/r.width:1;const W=Math.max(full[2],full[3]/asp)*1.02;v=[full[2]/2-W/2,full[3]/2-W*asp/2,W,W*asp]}vb=v;$('map').setAttribute('viewBox',vb.map(n=>n.toFixed(2)).join(' '));sizeText();aerLoad()}
 function sizeText(){const r=$('map').getBoundingClientRect();if(!r.width||!vb)return;const k=Math.max(vb[2]/r.width,vb[3]/r.height);$('map').style.setProperty('--k',k);
  const n=vb[2]>1200?0:vb[2]>600?20:vb[2]>250?60:160;towns.forEach(([x,i])=>x.classList.toggle('h',i>=n))}
 function zoomAt(k,cx,cy){set([cx-(cx-vb[0])*k,cy-(cy-vb[1])*k,vb[2]*k,vb[3]*k])}
@@ -381,7 +405,7 @@ $('q').addEventListener('change',async e=>{const v=e.target.value.trim(),lv=v.to
  if(A){const i=U.findIndex(u=>u.n.toLowerCase().startsWith(lv));if(i>=0)pick(i,true)}
  const b=I.apps.find(x=>x.n.toLowerCase().includes(lv));if(b&&(!A||A.s!==b.s))openApp(b.s)});
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='+'||e.key==='=')$('zi').click();if(e.key==='-')$('zo').click();if(e.key==='Escape'&&A)closeApp()});
-new ResizeObserver(sizeText).observe($('map'));
+new ResizeObserver(()=>{sizeText();aerLoad()}).observe($('map'));
 // ---------- 3D
 const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
 $('v3').onclick=async()=>{if(!A)return;$('v3').setAttribute('aria-pressed','true');$('v2').setAttribute('aria-pressed','false');$('map').style.display='none';$('zb').style.display='none';$('three').style.display='block';
