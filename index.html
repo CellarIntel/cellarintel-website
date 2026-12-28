@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CellarIntel: wine atlases, vineyard by vineyard</title>
-<meta name="description" content="Free atlases of wine regions, vineyard by vineyard: every appellation, cru and climat in Piedmont and Burgundy, with the height, slope, facing and rock under each one.">
+<meta name="description" content="Free atlases of wine regions, vineyard by vineyard: every appellation, cru and climat in Piedmont, Burgundy and Alsace, with the height, slope, facing and rock under each one.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CellarIntel">
 <meta property="og:url" content="https://cellarintel.com/">
 <meta property="og:title" content="CellarIntel: wine regions, vineyard by vineyard">
-<meta property="og:description" content="Free atlases of Piedmont and Burgundy, with the height, slope, sun and rock under every vineyard.">
+<meta property="og:description" content="Free atlases of Piedmont, Burgundy and Alsace, with the height, slope, sun and rock under every vineyard.">
 <meta property="og:image" content="https://cellarintel.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -53,9 +53,11 @@ h1{font:400 clamp(52px,7.4vw,112px)/.98 "Bodoni Moda",serif;font-optical-sizing:
 .ghost{font-size:17px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 
 /* atlases */
-.atlases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
-.region{padding:34px 40px 56px 0;display:grid;grid-template-rows:auto 1fr auto;gap:22px}
-.region+.region{padding:34px 0 56px 40px;border-left:1px solid var(--line)}
+.atlases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.region{padding:34px 30px 56px;display:grid;grid-template-rows:auto 1fr auto;gap:22px}
+.region:first-child{padding-left:0}.region:last-child{padding-right:0}
+.region+.region{border-left:1px solid var(--line)}
+.map img{max-height:600px;object-fit:contain}
 .rh{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .rh h2 a{text-decoration:none}.rh h2 a:hover{color:var(--grape)}
 .country{font-size:15px;color:var(--mute)}
@@ -97,7 +99,7 @@ footer a{color:var(--ink)}
  .hero,.inside,.next .wrap{grid-template-columns:minmax(0,1fr)}
  .hero{gap:22px;padding-block:18px 40px}
  .atlases{grid-template-columns:minmax(0,1fr)}
- .region,.region+.region{padding:30px 0 48px;border-left:0}
+ .region,.region+.region,.region:first-child,.region:last-child{padding:30px 0 48px;border-left:0}
  .region+.region{border-top:1px solid var(--line)}
  .map{max-width:440px}
  .inside{padding-block:56px;gap:24px}
@@ -120,7 +122,7 @@ footer a{color:var(--ink)}
 <body>
 <header class="wrap top">
  <a class="mark" href="/" aria-label="CellarIntel home">CELLARINTEL<small>FROM DATA TO DECANTER</small></a>
- <nav aria-label="Main"><a href="/piedmont/">Piedmont</a><a href="/burgundy/">Burgundy</a><a href="/about/">About</a></nav>
+ <nav aria-label="Main"><a class="x" href="/piedmont/">Piedmont</a><a class="x" href="/burgundy/">Burgundy</a><a class="x" href="/alsace/">Alsace</a><a class="y" href="/#atlases">Atlases</a><a href="/about/">About</a></nav>
 </header>
 
 <main>
@@ -129,7 +131,7 @@ footer a{color:var(--ink)}
  <p class="lede">Free atlases drawn from the official records that define each appellation, with the height, slope, facing and rock under every vineyard.</p>
 </section>
 
-<section class="wrap atlases" aria-label="Atlases">
+<section class="wrap atlases" id="atlases" aria-label="Atlases">
  <article class="region">
   <div class="rh"><h2><a href="/piedmont/">Piedmont</a></h2><span class="country">Italy</span></div>
   <figure class="map">
@@ -155,9 +157,7 @@ footer a{color:var(--ink)}
    <img src="hero_burgundy.webp" width="1347" height="1991" loading="lazy" alt="Shaded relief map of Burgundy's appellations, with classified climats in deep red from Chablis in the north-west down the Côte d'Or to the Mâconnais">
    <a class="pin" style="left:29.7%;top:10.8%" href="/burgundy/#chablis">Chablis</a>
    <a class="pin s" style="left:21.7%;top:17.3%" href="/burgundy/#irancy">Irancy</a>
-   <a class="pin l s" style="left:95.7%;top:43.7%" href="/burgundy/#gevrey-chambertin">Gevrey-Chambertin</a>
    <a class="pin l" style="left:94.5%;top:47.6%" href="/burgundy/#vosne-romanee">Vosne-Romanée</a>
-   <a class="pin l s" style="left:87.3%;top:54.2%" href="/burgundy/#beaune">Beaune</a>
    <a class="pin l" style="left:84.4%;top:57.9%" href="/burgundy/#meursault">Meursault</a>
    <a class="pin l" style="left:82%;top:65.5%" href="/burgundy/#mercurey">Mercurey</a>
    <a class="pin l" style="left:84%;top:96%" href="/burgundy/#pouilly-fuisse">Pouilly-Fuissé</a>
@@ -168,6 +168,26 @@ footer a{color:var(--ink)}
    <div class="cta"><a class="btn" href="/burgundy/">Open Burgundy</a><a class="ghost" href="/burgundy/#vosne-romanee">Start with Vosne-Romanée</a></div>
   </div>
  </article>
+<article class="region">
+  <div class="rh"><h2><a href="/alsace/">Alsace</a></h2><span class="country">France</span></div>
+  <figure class="map" style="max-width:250px">
+   <img src="hero_alsace.webp" width="613" height="1490" loading="lazy" alt="Shaded relief map of the Alsace vineyard, a narrow band along the foot of the Vosges from Wissembourg in the north to Thann in the south, with grands crus in deep red">
+   <a class="pin l s" style="left:92.8%;top:2.4%" href="/alsace/#wissembourg">Wissembourg</a>
+   <a class="pin" style="left:44.9%;top:35.1%" href="/alsace/#marlenheim">Marlenheim</a>
+   <a class="pin" style="left:42.7%;top:51.6%" href="/alsace/#barr">Barr</a>
+   <a class="pin" style="left:28.9%;top:67.9%" href="/alsace/#ribeauville">Ribeauvillé</a>
+   <a class="pin s" style="left:24.7%;top:71.8%" href="/alsace/#kaysersberg-vignoble">Kaysersberg</a>
+   <a class="pin" style="left:26.9%;top:79.3%" href="/alsace/#eguisheim">Eguisheim</a>
+   <a class="pin" style="left:19.2%;top:88.8%" href="/alsace/#guebwiller">Guebwiller</a>
+   <a class="pin" style="left:6.7%;top:97.2%" href="/alsace/#thann">Thann</a>
+  </figure>
+  <div class="rd">
+   <p>All 51 grands crus and the lieux-dits around them, from Wissembourg to Thann. Granite, schist, sandstone, limestone and volcanic rock often lie within a few kilometres of each other here.</p>
+   <ul class="facts"><li><b>51</b>grands crus</li><li><b>13</b>named areas</li><li><b>3,546</b>lieux-dits</li></ul>
+   <div class="cta"><a class="btn" href="/alsace/">Open Alsace</a><a class="ghost" href="/alsace/#thann/rangen">Start with the Rangen</a></div>
+  </div>
+ </article>
+
 </section>
 
 <section class="rock">
@@ -194,7 +214,7 @@ footer a{color:var(--ink)}
  <div class="wrap">
   <h2>In the works</h2>
   <div>
-   <p>More regions, starting with Alsace's 51 grands crus, Champagne and the single vineyards of Germany.</p>
+   <p>More regions, starting with the Northern Rhône, Champagne and the single vineyards of Germany.</p>
    <p>Producer lists for each Barolo and Barbaresco cru, drawn from the wineries' own published labels.</p>
    <p>Vintage forecasts for Bordeaux and Burgundy, built from daily weather, soil moisture and critics' scores, with an honest range around every number.</p>
   </div>
