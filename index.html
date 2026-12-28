@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CellarIntel: wine atlases, vineyard by vineyard</title>
-<meta name="description" content="Free atlases of wine regions, vineyard by vineyard: every appellation, cru and climat in Piedmont, Burgundy and Alsace, with the height, slope, facing and rock under each one.">
+<meta name="description" content="Free atlases of wine regions, vineyard by vineyard: every appellation, cru and climat in Piedmont, Burgundy, Alsace and the Northern Rhône, with the height, slope, facing and rock under each one.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CellarIntel">
 <meta property="og:url" content="https://cellarintel.com/">
 <meta property="og:title" content="CellarIntel: wine regions, vineyard by vineyard">
-<meta property="og:description" content="Free atlases of Piedmont, Burgundy and Alsace, with the height, slope, sun and rock under every vineyard.">
+<meta property="og:description" content="Free atlases of Piedmont, Burgundy, Alsace and the Northern Rhône, with the height, slope, sun and rock under every vineyard.">
 <meta property="og:image" content="https://cellarintel.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -53,10 +53,10 @@ h1{font:400 clamp(52px,7.4vw,112px)/.98 "Bodoni Moda",serif;font-optical-sizing:
 .ghost{font-size:17px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 
 /* atlases */
-.atlases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto auto auto;border-top:1px solid var(--ink)}
+.atlases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink)}
 .region{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;padding:34px clamp(20px,2.6vw,34px) 60px}
-.region:first-child{padding-left:0}.region:last-child{padding-right:0}
-.region+.region{border-left:1px solid var(--line)}
+.region:nth-child(odd){padding-left:0}.region:nth-child(even){padding-right:0;border-left:1px solid var(--line)}
+.region:nth-child(n+3){border-top:1px solid var(--line)}
 .rh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px}
 .rh h2 a{text-decoration:none}.rh h2 a:hover{color:var(--grape)}
 .country{font-size:15px;color:var(--mute)}
@@ -104,7 +104,7 @@ footer a{color:var(--ink)}
  .map{height:auto;max-height:none}
  .map .inner{max-width:440px}
  .map img{max-height:520px}
- .region,.region+.region,.region:first-child,.region:last-child{padding:30px 0 48px;border-left:0}
+ .region,.region:nth-child(odd),.region:nth-child(even){padding:30px 0 48px;border-left:0}
  .region+.region{border-top:1px solid var(--line)}
  .map{max-width:440px}
  .inside{padding-block:56px;gap:24px}
@@ -127,7 +127,7 @@ footer a{color:var(--ink)}
 <body>
 <header class="wrap top">
  <a class="mark" href="/" aria-label="CellarIntel home">CELLARINTEL<small>FROM DATA TO DECANTER</small></a>
- <nav aria-label="Main"><a class="x" href="/piedmont/">Piedmont</a><a class="x" href="/burgundy/">Burgundy</a><a class="x" href="/alsace/">Alsace</a><a class="y" href="/#atlases">Atlases</a><a href="/about/">About</a></nav>
+ <nav aria-label="Main"><a class="x" href="/piedmont/">Piedmont</a><a class="x" href="/burgundy/">Burgundy</a><a class="x" href="/alsace/">Alsace</a><a class="x" href="/rhone/">Rhône</a><a class="y" href="/#atlases">Atlases</a><a href="/about/">About</a></nav>
 </header>
 
 <main>
@@ -193,6 +193,23 @@ footer a{color:var(--ink)}
    <div class="cta"><a class="btn" href="/alsace/">Open Alsace</a><a class="ghost" href="/alsace/#thann/rangen">Start with the Rangen</a></div>
  </article>
 
+ <article class="region">
+  <div class="rh"><h2><a href="/rhone/">Northern Rhône</a></h2><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_rhone.webp" width="757" height="2333" loading="lazy" alt="Shaded relief map of the Northern Rhône appellations, a thin band of steep slopes along the river from Côte-Rôtie in the north to Saint-Péray in the south">
+   <a class="pin" style="left:34.9%;top:7.3%" href="/rhone/#cote-rotie">Côte-Rôtie</a>
+   <a class="pin" style="left:12%;top:19%" href="/rhone/#condrieu">Condrieu</a>
+   <a class="pin l" style="left:35.4%;top:45.7%" href="/rhone/#saint-joseph">Saint-Joseph</a>
+   <a class="pin" style="left:60.5%;top:73%" href="/rhone/#hermitage">Hermitage</a>
+   <a class="pin l" style="left:55.2%;top:89.5%" href="/rhone/#cornas">Cornas</a>
+   <a class="pin" style="left:44.1%;top:95%" href="/rhone/#saint-peray">Saint-Péray</a>
+  </div>
+  </figure>
+  <p class="desc">All eight crus from Côte-Rôtie to Saint-Péray, split into their lieux-dits, on the granite, gneiss and schist of the river's steep western bank and the clays and terraces around Hermitage.</p>
+  <ul class="facts"><li><b>8</b>appellations</li><li><b>1,196</b>lieux-dits</li><li><b>75</b>in Côte-Rôtie</li></ul>
+  <div class="cta"><a class="btn" href="/rhone/">Open the Rhône</a><a class="ghost" href="/rhone/#hermitage">Start with Hermitage</a></div>
+ </article>
 </section>
 
 <section class="rock">
@@ -219,7 +236,7 @@ footer a{color:var(--ink)}
  <div class="wrap">
   <h2>In the works</h2>
   <div>
-   <p>More regions, starting with the Northern Rhône, Champagne and the single vineyards of Germany.</p>
+   <p>More regions, starting with Champagne, the Southern Rhône and the single vineyards of Germany.</p>
    <p>Producer lists for each Barolo and Barbaresco cru, drawn from the wineries' own published labels.</p>
    <p>Vintage forecasts for Bordeaux and Burgundy, built from daily weather, soil moisture and critics' scores, with an honest range around every number.</p>
   </div>
