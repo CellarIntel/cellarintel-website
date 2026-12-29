@@ -160,25 +160,38 @@ footer a{color:var(--ink)}
 
 
 
-<style id="hpcss">
-.atlases-wrap{border-top:1px solid var(--ink)}
-.cbar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line);margin:0 calc(-1*clamp(20px,4vw,48px))}
-.cbar .wrap{display:flex;gap:6px 30px;overflow-x:auto;scrollbar-width:none;padding-top:12px;padding-bottom:12px}
-.cbar .wrap::-webkit-scrollbar{display:none}
-.cbar a{font:italic 400 21px/1.2 "Bodoni Moda",serif;text-decoration:none;color:var(--mute);white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent}
-.cbar a small{font:500 12px/1 Jost,sans-serif;font-style:normal;margin-left:6px;vertical-align:3px}
-.cbar a:hover,.cbar a.on{color:var(--ink);border-color:currentColor}
-.cgroup{scroll-margin-top:64px;padding-top:34px}
-.cgroup+.cgroup{border-top:1px solid var(--ink);margin-top:8px}
-.ch{font:italic 400 clamp(40px,5vw,64px)/1 "Bodoni Moda",serif;margin:0 0 6px}
-.ch small{font:500 14px/1 Jost,sans-serif;font-style:normal;color:var(--mute);margin-left:14px;vertical-align:middle}
-.cgroup .atlases{border-top:0}
-.rh h3{font:400 clamp(34px,3.6vw,48px)/1.08 "Bodoni Moda",serif;margin:0}
-.rh h3 a{text-decoration:none}.rh h3 a:hover{color:var(--grape)}
-.cgroup .country{display:none}
-@media (max-width:560px){.cbar a{font-size:19px}.cbar .wrap{gap:6px 22px}.ch small{display:block;margin:8px 0 0}}
-</style>
 
+
+
+
+
+<style id="eucss">
+.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:48px}
+.hero h1{font-size:clamp(48px,5.6vw,88px)}
+.hero .lede{margin-top:22px}
+.hcount{margin:22px 0 0;font-size:17px}.hcount a{color:var(--grape);text-underline-offset:5px;text-decoration-thickness:1px}
+.eufig{margin:0}
+.ctabs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px}
+.ctab{font:inherit;font-size:16px;background:none;border:0;padding:4px 0;color:var(--mute);cursor:pointer;border-bottom:1px solid transparent}
+.ctab span{font-size:12px;margin-left:2px}
+.ctab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.ctab:focus-visible{outline:2px solid var(--grape);outline-offset:3px}
+.eumap.hl .fp text,.eumap.hl .fp line{opacity:0;transition:opacity .12s}
+.eumap.hl .fp:hover text,.eumap.hl .fp:hover line,.eumap.hl .fp:focus-visible text,.eumap.hl .fp:focus-visible line{opacity:1}
+.eumap{display:block;width:100%;height:auto}
+.eumap .c{fill:#ECEBE6;stroke:#CFCCC4;stroke-width:.7}.eumap .c.o{fill:#F2F1ED}
+.eumap .fp path{fill:var(--grape);fill-opacity:.82;stroke:var(--grape);stroke-width:.6;transition:fill .12s}
+.eumap .fp line{stroke:#8E8993;stroke-width:.7}
+.eumap .fp text{font:500 17px/1 Jost,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.eumap{border-radius:6px}
+.eumap .fp:hover path,.eumap .fp:focus-visible path{fill:#3E1226;fill-opacity:1}
+.eumap .fp:hover text,.eumap .fp:focus-visible text{fill:var(--grape);font-weight:600}
+.eumap .fp:focus-visible{outline:none}
+.eufig figcaption{font-size:14px;color:var(--mute);margin-top:6px;text-align:right}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:18px}.eufig figcaption{text-align:left}}
+@media (max-width:560px){.eumap .fp text,.eumap .fp line{display:none}.eufig figcaption{display:none}}
+@media (prefers-reduced-motion:reduce){.eumap .fp path{transition:none}}
+</style>
 
 
 <style id="navcss">
@@ -226,32 +239,23 @@ footer a{color:var(--ink)}
 @media (max-width:640px){.sx-box{margin:0;border-radius:0;border-left:0;border-right:0;max-width:none}.sx-res{max-height:calc(100dvh - 70px)}.sx-btn span{display:none}}
 @media (prefers-reduced-motion:reduce){.am>summary svg{transition:none}}
 </style>
-<style id="eucss">
-.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:48px}
-.hero h1{font-size:clamp(48px,5.6vw,88px)}
-.hero .lede{margin-top:22px}
-.hcount{margin:22px 0 0;font-size:17px}.hcount a{color:var(--grape);text-underline-offset:5px;text-decoration-thickness:1px}
-.eufig{margin:0}
-.ctabs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px}
-.ctab{font:inherit;font-size:16px;background:none;border:0;padding:4px 0;color:var(--mute);cursor:pointer;border-bottom:1px solid transparent}
-.ctab span{font-size:12px;margin-left:2px}
-.ctab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
-.ctab:focus-visible{outline:2px solid var(--grape);outline-offset:3px}
-.eumap.hl .fp text,.eumap.hl .fp line{opacity:0;transition:opacity .12s}
-.eumap.hl .fp:hover text,.eumap.hl .fp:hover line,.eumap.hl .fp:focus-visible text,.eumap.hl .fp:focus-visible line{opacity:1}
-.eumap{display:block;width:100%;height:auto}
-.eumap .c{fill:#ECEBE6;stroke:#CFCCC4;stroke-width:.7}.eumap .c.o{fill:#F2F1ED}
-.eumap .fp path{fill:var(--grape);fill-opacity:.82;stroke:var(--grape);stroke-width:.6;transition:fill .12s}
-.eumap .fp line{stroke:#8E8993;stroke-width:.7}
-.eumap .fp text{font:500 17px/1 Jost,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
-.eumap{border-radius:6px}
-.eumap .fp:hover path,.eumap .fp:focus-visible path{fill:#3E1226;fill-opacity:1}
-.eumap .fp:hover text,.eumap .fp:focus-visible text{fill:var(--grape);font-weight:600}
-.eumap .fp:focus-visible{outline:none}
-.eufig figcaption{font-size:14px;color:var(--mute);margin-top:6px;text-align:right}
-@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:18px}.eufig figcaption{text-align:left}}
-@media (max-width:560px){.eumap .fp text,.eumap .fp line{display:none}.eufig figcaption{display:none}}
-@media (prefers-reduced-motion:reduce){.eumap .fp path{transition:none}}
+<style id="hpcss">
+.atlases-wrap{border-top:1px solid var(--ink)}
+.cbar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line);margin:0 calc(-1*clamp(20px,4vw,48px))}
+.cbar .wrap{display:flex;gap:6px 30px;overflow-x:auto;scrollbar-width:none;padding-top:12px;padding-bottom:12px}
+.cbar .wrap::-webkit-scrollbar{display:none}
+.cbar a{font:italic 400 21px/1.2 "Bodoni Moda",serif;text-decoration:none;color:var(--mute);white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent}
+.cbar a small{font:500 12px/1 Jost,sans-serif;font-style:normal;margin-left:6px;vertical-align:3px}
+.cbar a:hover,.cbar a.on{color:var(--ink);border-color:currentColor}
+.cgroup{scroll-margin-top:64px;padding-top:34px}
+.cgroup+.cgroup{border-top:1px solid var(--ink);margin-top:8px}
+.ch{font:italic 400 clamp(40px,5vw,64px)/1 "Bodoni Moda",serif;margin:0 0 6px}
+.ch small{font:500 14px/1 Jost,sans-serif;font-style:normal;color:var(--mute);margin-left:14px;vertical-align:middle}
+.cgroup .atlases{border-top:0}
+.rh h3{font:400 clamp(34px,3.6vw,48px)/1.08 "Bodoni Moda",serif;margin:0}
+.rh h3 a{text-decoration:none}.rh h3 a:hover{color:var(--grape)}
+.cgroup .country{display:none}
+@media (max-width:560px){.cbar a{font-size:19px}.cbar .wrap{gap:6px 22px}.ch small{display:block;margin:8px 0 0}}
 </style>
 </head>
 <body>
@@ -784,8 +788,8 @@ footer a{color:var(--ink)}
 
 
 
-<script id="hpjs">(()=>{const L=[...document.querySelectorAll('.cbar a')],S=L.map(a=>document.querySelector(a.getAttribute('href')));
-const f=()=>{let k=0;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});L.forEach((a,i)=>a.classList.toggle('on',i===k))};addEventListener('scroll',f,{passive:true});f()})()</script>
+
+
 
 
 <script id="navjs">
@@ -817,5 +821,7 @@ inp.addEventListener('keydown',e=>{const L=res.querySelectorAll('a');if(e.key===
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();L[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:L.length-1))%L.length;L[sel].classList.add('on');L[sel].scrollIntoView({block:'nearest'})}
  if(e.key==='Enter'){e.preventDefault();L[sel].click();location.href=L[sel].href}})})();
 </script>
+<script id="hpjs">(()=>{const L=[...document.querySelectorAll('.cbar a')],S=L.map(a=>document.querySelector(a.getAttribute('href')));
+const f=()=>{let k=0;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});L.forEach((a,i)=>a.classList.toggle('on',i===k))};addEventListener('scroll',f,{passive:true});f()})()</script>
 </body>
 </html>

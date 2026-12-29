@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rioja vineyard atlas</title>
-<meta name="claude:search" content="An interactive atlas of Rioja: the vineyards of all three zones, Rioja Alta, Rioja Alavesa and Rioja Oriental, municipality by municipality, with the 167 viñedos singulares, drawn over shaded relief with the height, slope, facing and sun of each one.">
+<meta name="claude:search" content="An interactive atlas of Rioja: the vineyards of all three zones, Rioja Alta, Rioja Alavesa and Rioja Oriental, municipality by municipality, with the 167 viñedos singulares, drawn over shaded relief with the height, slope, facing, sun and rock beneath each one.">
 <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CellarIntel">
 <meta property="og:url" content="https://cellarintel.com/rioja/">
 <meta property="og:title" content="Rioja, vineyard by vineyard">
-<meta property="og:description" content="Every vineyard of Rioja's three zones by municipality, and the 167 viñedos singulares, with the height, slope, facing and sun of each.">
+<meta property="og:description" content="Every vineyard of Rioja's three zones by municipality, and the 167 viñedos singulares, with the height, slope, facing, sun and rock of each.">
 <meta property="og:image" content="https://cellarintel.com/rioja/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -70,6 +70,8 @@ button,input,select{font:inherit;color:inherit}
 
 
 <style id="wncss">.wnote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,18,22,.78);color:#fff;font:500 16px/1.3 Jost,sans-serif;padding:12px 18px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:6;text-align:center;max-width:80%}.wnote.on{opacity:1}@media (prefers-reduced-motion:reduce){.wnote{transition:none}}</style>
+
+
 
 
 
@@ -315,7 +317,7 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div class="wrap site"><a class="mark" href="../">CELLARINTEL</a><!--nav--><span class="amn"><button class="sx-btn" type="button" aria-label="Search all atlases" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 10.6l4 4" stroke="currentColor" stroke-width="1.5"/></svg><span>Search</span></button><details class="am"><summary>Atlases<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary><div class="amp"><div class="c1"><h3>France</h3><ul class="two"><li><a href="/alsace/">Alsace</a></li><li><a href="/beaujolais/">Beaujolais</a></li><li><a href="/bordeaux/">Bordeaux</a></li><li><a href="/burgundy/">Burgundy</a></li><li><a href="/champagne/">Champagne</a></li><li><a href="/corsica/">Corsica</a></li><li><a href="/jura/">Jura</a></li><li><a href="/loire/">Loire</a></li><li><a href="/rhone/">Rhône</a></li><li><a href="/savoie/">Savoie and Bugey</a></li><li><a href="/south/">South of France</a></li><li><a href="/southwest/">South-West France</a></li></ul></div><div class="c2"><h3>Italy</h3><ul><li><a href="/alto-adige/">Alto Adige</a></li><li><a href="/veneto/">Veneto</a></li><li><a href="/piedmont/">Piedmont</a></li><li><a href="/tuscany/">Tuscany</a></li></ul><h3>Austria</h3><ul><li><a href="/austria/">Austria</a></li></ul></div><div class="c3"><h3>Germany</h3><ul><li><a href="/ahr/">Ahr</a></li><li><a href="/bergstrasse/">Hessische Bergstraße</a></li><li><a href="/mittelrhein/">Mittelrhein</a></li><li><a href="/mosel/">Mosel</a></li><li><a href="/nahe/">Nahe</a></li><li><a href="/pfalz/">Pfalz</a></li><li><a href="/rheingau/">Rheingau</a></li><li><a href="/rheinhessen/">Rheinhessen</a></li></ul><h3>Spain</h3><ul><li><a href="/rioja/" aria-current="page">Rioja</a></li></ul></div><a class="all" href="/#atlases">All atlases on the home page</a></div></details><a href="/about/">About</a></span><!--/nav--></div>
 <header class="wrap">
 <h1>Rioja vineyard atlas</h1>
-<p>The vineyards of Rioja Alta, Rioja Alavesa and Rioja Oriental, municipality by municipality, with the viñedos singulares, the single vineyards whose names may appear on the label. Pick a zone, then a municipality or vineyard for its height, slope, facing and sun.</p>
+<p>The vineyards of Rioja Alta, Rioja Alavesa and Rioja Oriental, municipality by municipality, with the viñedos singulares, the single vineyards whose names may appear on the label. Pick a zone, then a municipality or vineyard for its height, slope, facing, sun and rock.</p>
 </header>
 <div class="wrap tools" role="toolbar" aria-label="Map controls">
 <button id="fsDone" class="pill" aria-label="Exit full screen">Done</button>
@@ -344,8 +346,8 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div><h2>Sun</h2><p>Sun measures how much direct and diffuse sunlight each site would receive on clear days from April to October, worked out every 10 minutes over each 20 m cell from the Copernicus elevation model, including shade cast by the surrounding hills up to 12 km away. It is shown against open flat ground at the same latitude: 100% means the same, 105% means 5% more. Clouds and valley fog are not included, so the figures compare places rather than predict a season.</p></div>
 <div><h2>Aerial photo</h2><p>The "Aerial photo" switch shows the latest aerial photography of Spain's national orthophoto programme (PNOA, Instituto Geográfico Nacional), loaded live for the part of the map on screen.</p></div>
 <div><h2>Height, slope and facing</h2><p>From the Copernicus 30 m elevation model, worked out over each site. "Facing" is the average direction the slopes look; "south share" is how much faces between south-east and south-west. On the steepest terraces the model smooths walls and steps, so slopes read as averages.</p></div>
-<div><h2>Rock</h2><p>Rock is not shown yet. The detailed geological map that would supply it, the Geological Survey of Spain's 1:50,000 MAGNA series, could not be reached while this atlas was built; it will be added when it can. In broad terms, Rioja Alavesa and much of Rioja Alta lie on Tertiary clay-limestone and sandstone at the foot of the Sierra de Cantabria, with river terraces of gravel along the Ebro and its tributaries; Rioja Oriental is warmer, lower and more alluvial, with ferrous clays toward the Sierra de Yerga.</p></div>
-<div><h2>Sources</h2><p>Vineyards: Fondo Español de Garantía Agraria (FEGA), SIGPAC farm-plot register, 2026. Viñedos singulares: Ministerio de Agricultura, Pesca y Alimentación, orders published in the Boletín Oficial del Estado, 2019–2026. Zones and permitted grapes: pliego de condiciones of the DOCa Rioja. Municipalities: Instituto Nacional de Estadística. Aerial photo: PNOA, Instituto Geográfico Nacional. Elevation: Copernicus GLO-30. A non-commercial project by CellarIntel.</p></div>
+<div><h2>Rock</h2><p>From the Geological Survey of Spain's continuous digital geological map at 1:50,000 (IGME, GEODE), which joins the MAGNA map sheets into one map by geological zone: the Ebro Basin for almost all the vineyards, the Iberian Range and the Basque-Cantabrian zone at the edges. Each panel gives the main bedrock under the vineyards and, separately, the share covered by younger surface deposits such as river terraces and glacis, the gravel aprons that spread from the foot of the hills. Unit descriptions are IGME's own, in Spanish, with an English rendering; ages come from the stages named on the map.</p><p>Most of Rioja's vines grow on the Miocene sandstone and mudstone that filled the Ebro Basin some 15 to 20 million years ago, which weather into the calcareous clay soils that growers call arcillo-calcáreo, often under terrace gravels and glacis near the rivers. Gypsum and limestone appear in places, mostly in Rioja Oriental.</p></div>
+<div><h2>Sources</h2><p>Vineyards: Fondo Español de Garantía Agraria (FEGA), SIGPAC farm-plot register, 2026. Viñedos singulares: Ministerio de Agricultura, Pesca y Alimentación, orders published in the Boletín Oficial del Estado, 2019–2026. Zones and permitted grapes: pliego de condiciones of the DOCa Rioja. Geology: Instituto Geológico y Minero de España (IGME), GEODE continuous digital geological map at 1:50,000. Municipalities: Instituto Nacional de Estadística. Aerial photo: PNOA, Instituto Geográfico Nacional. Elevation: Copernicus GLO-30. A non-commercial project by CellarIntel.</p></div>
 </section>
 <footer class="wrap afoot"><p class="near"><span class="lab">Nearby atlases</span><a href="/bordeaux/">Bordeaux</a><a href="/southwest/">South-West France</a><a href="/south/">South of France</a></p><p><a href="/rioja/crus/">A page for every viñedo singular</a></p><p><a href="/#atlases">All atlases</a><a href="/about/">About CellarIntel</a><a href="/#contact">Contact</a></p><p>A non-commercial project. Boundaries, rock and elevation come from the official sources listed above.</p></footer>
 <script id="appjs">(()=>{const Q=matchMedia('(max-width:640px)');if(!Q.matches)return;
@@ -386,13 +388,13 @@ function aerToggle(){aerOn=$('aer').checked;$('map').classList.toggle('aer',aerO
 let I,A=null,U=[],paths=[],Vg=[],vpaths=[],selV=null,mode,sel=null,vb,full,three=null,cropURL=null,elr=[200,500];
 const MODES=[
  {l:'Classification',f:m=>KC[m.kind],leg:()=>A?Object.keys(KN).filter(k=>U.some(m=>m.kind===k)).map(k=>`<span><span class="sw" style="background:${KC[k]}"></span>${KN[k]}</span>`).join('')+'<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="currentColor" stroke-dasharray="5 4"/></svg> legal boundary</span>':`<span><span class="sw" style="background:#6E2746"></span>vineyards</span><span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="currentColor" stroke-opacity=".5"/></svg> appellation boundaries · click inside one to open it</span>`},
- {x:1,l:'Rock age',f:m=>m.ma==null?'#bbb':m.ma<1?'#d8d3c4':RED((lg(m.ma)-lg(2))/(lg(500)-lg(2))),leg:()=>ramp(RED,'2 million years','500 million years')+'<span><span class="sw" style="background:#d8d3c4"></span>young deposits</span><span><span class="sw" style="background:#bbb"></span>no bedrock mapped</span>'},
+ {l:'Rock age',f:m=>m.ma==null?'#bbb':m.ma<1?'#d8d3c4':RED((lg(m.ma)-lg(2))/(lg(500)-lg(2))),leg:()=>ramp(RED,'2 million years','500 million years')+'<span><span class="sw" style="background:#d8d3c4"></span>young deposits</span><span><span class="sw" style="background:#bbb"></span>no bedrock mapped</span>'},
  {l:'Height',f:m=>m.el==null?'#999':BLUE((m.el-elr[0])/(elr[1]-elr[0])),leg:()=>ramp(BLUE,elr[0]+' m',elr[1]+' m')},
  {l:'Slope',f:m=>m.sl==null?'#999':GOLD((m.sl-3)/(55-3)),leg:()=>ramp(GOLD,'gentle (3%)','steep (55%)')},
  {l:'Facing',f:m=>m.ss==null?'#999':DIV((m.ss-m.ns+1)/2),leg:()=>ramp(DIV,'mostly north','mostly south')},
  {l:'Sun',f:m=>m.sr==null?'#999':SUN((m.sr-85)/(110-85)),leg:()=>ramp(SUN,'less sun (85% of flat ground)','more (110%)')}];
 mode=MODES[0];
-MODES.splice(MODES.findIndex(m=>m.x),1);$('modes').innerHTML=MODES.map((m,i)=>`<button data-i="${i}" aria-pressed="${i?'false':'true'}" ${i?'disabled':''}>${m.l}</button>`).join('');
+$('modes').innerHTML=MODES.map((m,i)=>`<button data-i="${i}" aria-pressed="${i?'false':'true'}" ${i?'disabled':''}>${m.l}</button>`).join('');
 $('modes').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;mode=MODES[+b.dataset.i];[...$('modes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));paint()};
 function paint(){paths.forEach((p,i)=>p.setAttribute('fill',mode.f(U[i])));$('legend').innerHTML=`<span>${esc(A?mode.l:'Rioja')}:</span>`+mode.leg();if(three)three.retexture()}
 async function grab(u){const r=await fetch(u);if(!r.ok)throw Error(u);return r}
@@ -440,8 +442,8 @@ function list(by){
  const k={ha:(a,b)=>b.ha-a.ha,el:(a,b)=>(b.el??0)-(a.el??0),ma:(a,b)=>(b.ma??0)-(a.ma??0),n:(a,b)=>a.n.localeCompare(b.n)}[by];
  const L=[...I.apps].sort(k);
  $('card').innerHTML=`<h2>Rioja</h2><p class="sub">${I.apps.length} zones. Pick one here or click inside its boundary on the map.</p>
- <div class="sorts" id="sorts">${[['ha','Largest'],['el','Highest'],['n','A–Z']].map(([v,l])=>`<button data-s="${v}" aria-pressed="${v===by}">${l}</button>`).join('')}</div>
- <ul class="list">${L.map(a=>`<li><button data-s="${a.s}"><span>${esc(a.n)}<span class="tag ${a.t}">${a.t}</span></span><span>${a.ha.toLocaleString('en')} ha</span><span class="m">${a.el??'—'} m average${a.gc?' · '+a.gc+' grand cru'+(a.gc>1?'s':''):''}${a.pc?' · '+a.pc+' named area'+(a.pc>1?'s':''):''}${a.ug?' · '+a.ug+' official named areas':''}${a.vg?' · '+a.vg+' viñedo'+(a.vg>1?'s':'')+' singular'+(a.vg>1?'es':''):''}</span></button></li>`).join('')}</ul>`;
+ <div class="sorts" id="sorts">${[['ha','Largest'],['el','Highest'],['ma','Oldest rock'],['n','A–Z']].map(([v,l])=>`<button data-s="${v}" aria-pressed="${v===by}">${l}</button>`).join('')}</div>
+ <ul class="list">${L.map(a=>`<li><button data-s="${a.s}"><span>${esc(a.n)}<span class="tag ${a.t}">${a.t}</span></span><span>${a.ha.toLocaleString('en')} ha</span><span class="m">${a.el??'—'} m average · rock about ${fmtMa(a.ma)} million years${a.gc?' · '+a.gc+' grand cru'+(a.gc>1?'s':''):''}${a.pc?' · '+a.pc+' named area'+(a.pc>1?'s':''):''}${a.ug?' · '+a.ug+' official named areas':''}${a.vg?' · '+a.vg+' viñedo'+(a.vg>1?'s':'')+' singular'+(a.vg>1?'es':''):''}</span></button></li>`).join('')}</ul>`;
  $('sorts').onclick=e=>{const b=e.target.closest('button');if(b)list(b.dataset.s)};
  $('card').querySelector('.list').onclick=e=>{const b=e.target.closest('button');if(b)openApp(b.dataset.s)};
 }
@@ -474,7 +476,7 @@ function summary(){
  $('card').innerHTML=`<button class="back" id="back">← All of Rioja</button><h2>${esc(a.n)}<span class="tag ${a.t}">${a.t}</span></h2>
  <p class="sub">${['gc','pc','vi','re'].filter(k=>cnt(k)).map(k=>cnt(k)+' '+(k==='gc'?'grand cru'+(cnt(k)>1?'s':''):k==='pc'?'named area'+(cnt(k)>1?'s':''):k==='vi'?(cnt(k)>1?'municipalities':'municipality'):'regional plot'+(cnt(k)>1?'s':''))).join(' · ')}</p>
  <div class="ustats"><div><b>${a.ha.toLocaleString('en')} ha</b><span>of vineyards${a.area?' in an AOC area of '+a.area.toLocaleString('en')+' ha':''}</span></div>
- <div><b>${a.el??'—'} m</b><span>average height</span></div>
+ <div><b>${a.el??'—'} m</b><span>average height</span></div><div><b>${fmtMa(a.ma)}</b><span>million years: typical rock age</span></div>
  <div><b>${U.length.toLocaleString('en')}</b><span>vineyards</span></div></div>
  ${SZ.length?`<p class="sub">Official sub-zones: ${SZ.map(z=>esc(z.n)+' ('+z.ha.toLocaleString('en')+' ha'+(z.how==='vineyards'?', '+z.communes+' communes':'')+')').join(', ')}</p>`:''}
  ${pgH(a)}
@@ -497,8 +499,11 @@ function pick(i,zoom,isV){
  <dt>Height</dt><dd>${m.el??'—'} m <span class="rank">${m.el!=null?`(${m.e5}–${m.e95} m)`:''}${multi&&m.el!=null?` · #${rk('el')} highest of ${LL.length}`:''}</span></dd>
  <dt>Slope</dt><dd>${m.sl??'—'}%${multi&&m.sl!=null?` <span class="rank">· #${rk('sl')} steepest</span>`:''}</dd>
  <dt>Sun</dt><dd>${m.sr!=null?m.sr+'% of flat ground':'—'}${multi&&m.sr!=null?` <span class="rank">· #${rk('sr')} sunniest</span>`:''}<br><span class="rank">${m.su!=null?'April–October, clear days':''}</span></dd>
- <dt>Rock</dt><dd>not yet mapped <span class="rank">(see Rock, below the map)</span></dd>
-</dl>`;
+ <dt>Bedrock</dt><dd>${m.bd?esc(m.bd):m.tr?'hidden under the surface deposits':'not mapped'}${m.gs>=.3?pc(m.gs):m.bd?' <span class="rank">(under the surface deposits)</span>':''}<br><span class="rank">${esc(m.ga||'')}${m.ma!=null?' · about '+fmtMa(m.ma)+' million years':''}</span></dd>
+ <dt>Formation</dt><dd lang="es">${esc(m.fm||'—')}${m.gsrc?`<br><span class="rank">${m.gsrc==='overview'?'from the overview map':'geological map at '+m.gsrc}</span>`:''}</dd>
+ <dt>On the surface</dt><dd>${m.sup>0.05?`${esc((m.tr&&m.sup>.5?m.tr:'River terraces, glacis or alluvium'))} over ${Math.round(m.sup*100)}% of it`:'Bedrock close to the surface'}</dd>
+ 
+ </dl>`;
  $('back').onclick=()=>{sel=null;selV=null;paths.forEach(p=>p.classList.remove('sel'));vpaths.forEach(p=>p.classList.remove('sel'));summary();if(three)three.retexture();try{history.replaceState(null,'','#'+A.s)}catch(_){}};
  if(zoom||!inView(L[i]))zoomTo(L[i]);if(three)three.retexture()
 }
@@ -603,6 +608,8 @@ init().then(()=>{if(document.body.classList.contains('app'))setFS(true)}).catch(
 const chk=()=>{if(p.classList.contains('open'))return;b.classList.toggle('on',p.scrollHeight>p.clientHeight+2)};
 b.onclick=()=>{const o=p.classList.toggle('open');b.textContent=o?'Less':'More';b.setAttribute('aria-expanded',o);if(!o)chk()};
 chk();addEventListener('resize',chk)})()</script>
+
+
 
 
 
