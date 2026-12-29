@@ -49,6 +49,7 @@ button,input,select{font:inherit;color:inherit}
 
 
 
+
 <style id="navcss">
 .am{position:relative}
 .am>summary{list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
@@ -233,7 +234,7 @@ aside dt{color:var(--mute)}aside dd{margin:0}
  #peek{bottom:64px}
 }
 </style>
-<div class="wrap site"><a class="mark" href="../">CELLARINTEL</a><!--nav--><span class="amn"><details class="am"><summary>Atlases<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary><div class="amp"><div><h3>France</h3><ul><li><a href="/alsace/">Alsace</a></li><li><a href="/beaujolais/">Beaujolais</a></li><li><a href="/bordeaux/">Bordeaux</a></li><li><a href="/burgundy/">Burgundy</a></li><li><a href="/champagne/">Champagne</a></li><li><a href="/jura/">Jura</a></li><li><a href="/loire/">Loire</a></li><li><a href="/rhone/">Rhône</a></li><li><a href="/south/">South of France</a></li><li><a href="/southwest/">South-West France</a></li></ul></div><div><h3>Italy</h3><ul><li><a href="/piedmont/">Piedmont</a></li><li><a href="/tuscany/">Tuscany</a></li></ul></div><div><h3>Germany</h3><ul><li><a href="/mosel/" aria-current="page">Mosel</a></li></ul></div><a class="all" href="/#atlases">All atlases on the home page</a></div></details><a href="/about/">About</a></span><!--/nav--></div>
+<div class="wrap site"><a class="mark" href="../">CELLARINTEL</a><!--nav--><span class="amn"><details class="am"><summary>Atlases<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary><div class="amp"><div><h3>France</h3><ul><li><a href="/alsace/">Alsace</a></li><li><a href="/beaujolais/">Beaujolais</a></li><li><a href="/bordeaux/">Bordeaux</a></li><li><a href="/burgundy/">Burgundy</a></li><li><a href="/champagne/">Champagne</a></li><li><a href="/jura/">Jura</a></li><li><a href="/loire/">Loire</a></li><li><a href="/rhone/">Rhône</a></li><li><a href="/south/">South of France</a></li><li><a href="/southwest/">South-West France</a></li></ul></div><div><h3>Italy</h3><ul><li><a href="/piedmont/">Piedmont</a></li><li><a href="/tuscany/">Tuscany</a></li></ul></div><div><h3>Germany</h3><ul><li><a href="/mosel/" aria-current="page">Mosel</a></li><li><a href="/nahe/">Nahe</a></li><li><a href="/pfalz/">Pfalz</a></li><li><a href="/rheinhessen/">Rheinhessen</a></li></ul></div><a class="all" href="/#atlases">All atlases on the home page</a></div></details><a href="/about/">About</a></span><!--/nav--></div>
 <header class="wrap">
 <h1>Mosel vineyard atlas</h1>
 <p>All 462 official single vineyards (Einzellagen) of the Mosel, Saar and Ruwer, from the Terrassenmosel near Koblenz to the Obermosel on the Luxembourg border. Pick an area, then an Einzellage for its height, slope, facing, sun and rock.</p>
@@ -328,7 +329,7 @@ function setFS(on){document.body.classList.toggle('fs',on);$('box').querySelecto
 $('fsBtn').onclick=()=>setFS(true);$('fsDone').onclick=()=>setFS(false);
 $('fsLayers').onclick=()=>{const t=document.querySelector('.tools'),o=!t.classList.contains('open');t.classList.toggle('open',o);$('fsLayers').setAttribute('aria-expanded',o)};
 setSheet('min');
-const appSlug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),oldSlug=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const appSlug=s=>s.toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),oldSlug=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const uslug=m=>m.cm&&U.filter(x=>x.n===m.n).length>1?appSlug(m.n+' '+m.cm):appSlug(m.n);
 async function init(){
  I=await (await grab('index.json')).json();
  const svg=$('map');full=[0,0,I.w,I.h];vb=full.slice();svg.setAttribute('viewBox',vb.join(' '));svg.setAttribute('preserveAspectRatio','xMidYMid meet');
@@ -366,7 +367,7 @@ async function openApp(s,unit){
  paint();summary();setSheet('half');const [bx,by,bw,bh]=a.bb;frame(bx,by,bw,bh,1.25);
  try{history.replaceState(null,'','#'+s)}catch(_){}
  $('hint').textContent='Click a vineyard · drag or two-finger scroll to move, pinch or double-click to zoom';
- if(unit){if(unit.startsWith('vigna-')||unit.startsWith('area-')){const i=Vg.findIndex(m=>vslug(m)===unit);if(i>=0)pick(i,true,1)}else{const i=U.findIndex(m=>appSlug(m.n)===unit||oldSlug(m.n)===unit);if(i>=0)pick(i,true)}}
+ if(unit){if(unit.startsWith('vigna-')||unit.startsWith('area-')){const i=Vg.findIndex(m=>vslug(m)===unit);if(i>=0)pick(i,true,1)}else{let i=U.findIndex(m=>uslug(m)===unit);if(i<0)i=U.findIndex(m=>appSlug(m.n)===unit||oldSlug(m.n)===unit);if(i>=0)pick(i,true)}}
 }
 function closeApp(){A=null;U=[];paths=[];Vg=[];vpaths=[];sel=null;selV=null;gU.innerHTML='';gV.innerHTML='';gS.innerHTML='';SZ=[];gCrop.removeAttribute('href');$('map').classList.remove('app');base.setAttribute('href',`relief_mosel${dark()?'_dark':''}.webp`);Object.values(ols).forEach(p=>p.classList.remove('on','hot'));
  if(three){three.dispose();three=null;$('v2').click()}
@@ -389,7 +390,7 @@ function pick(i,zoom,isV){
  setSheet('half');
  const L=isV?Vg:U,P=isV?vpaths:paths;sel=isV?null:i;selV=isV?i:null;paths.forEach((p,j)=>p.classList.toggle('sel',!isV&&j===i));vpaths.forEach((p,j)=>p.classList.toggle('sel',!!isV&&j===i));const m=L[i];P[i].parentNode.append(P[i]);
  if(isV&&!$('vgt').checked){$('vgt').checked=true;$('vgt').onchange()}
- try{history.replaceState(null,'','#'+A.s+'/'+(isV?vslug(m):appSlug(m.n)))}catch(_){}
+ try{history.replaceState(null,'','#'+A.s+'/'+(isV?vslug(m):uslug(m)))}catch(_){}
  const LL=isV?L.filter(x=>x.kind===m.kind):L,multi=LL.length>2,rk=k=>1+LL.filter(x=>x[k]!=null&&x[k]>m[k]).length;
  const pc=v=>v==null?'':` <span class="rank">(${Math.round(v*100)}% of the area)</span>`;
  const zone=m.kind==='commune';
@@ -480,6 +481,7 @@ async function make3d(){
 init().catch(e=>{$('hint').textContent='The map could not load. Reload the page to try again.';console.error(e)});
 }
 </script>
+
 
 
 
