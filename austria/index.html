@@ -82,7 +82,7 @@ button,input,select{font:inherit;color:inherit}
 @media (max-width:640px){.amn{gap:20px}.amp{position:fixed;left:12px;right:12px;top:auto;min-width:0;margin-top:8px;grid-template-columns:1fr 1fr;gap:6px 20px}.amp>div:first-child{grid-row:span 2}}
 @media (prefers-reduced-motion:reduce){.am>summary svg{transition:none}}
 </style>
-</head>
+<style id="rmcss">header p.open{display:block;-webkit-line-clamp:unset;overflow:visible}.rmore{display:none;background:none;border:0;padding:6px 0 0;font:500 15px/1.4 Jost,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.rmore.on{display:inline-block}</style></head>
 <body>
 <style>
 header{padding-block:10px 14px}
@@ -529,5 +529,9 @@ document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=fa
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
 if(innerWidth<=640){const p=d.querySelector('.amp');d.addEventListener('toggle',()=>{if(d.open){const r=d.querySelector('summary').getBoundingClientRect();p.style.top=(r.bottom+8)+'px'}})}})();
 </script>
+<script id="rmjs">(()=>{const p=document.querySelector('header p');if(!p)return;const b=document.createElement('button');b.className='rmore';b.type='button';b.textContent='More';b.setAttribute('aria-expanded','false');p.after(b);
+const chk=()=>{if(p.classList.contains('open'))return;b.classList.toggle('on',p.scrollHeight>p.clientHeight+2)};
+b.onclick=()=>{const o=p.classList.toggle('open');b.textContent=o?'Less':'More';b.setAttribute('aria-expanded',o);if(!o)chk()};
+chk();addEventListener('resize',chk)})()</script>
 </body>
 </html>
