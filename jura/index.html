@@ -126,7 +126,7 @@ footer.afoot{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;p
 @media (max-width:640px){.sx-box{margin:0;border-radius:0;border-left:0;border-right:0;max-width:none}.sx-res{max-height:calc(100dvh - 70px)}.sx-btn span{display:none}}
 @media (prefers-reduced-motion:reduce){.am>summary svg{transition:none}}
 </style>
-</head>
+<style id="wncss">.wnote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,18,22,.78);color:#fff;font:500 16px/1.3 Jost,sans-serif;padding:12px 18px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:6;text-align:center;max-width:80%}.wnote.on{opacity:1}@media (prefers-reduced-motion:reduce){.wnote{transition:none}}</style></head>
 <body>
 <style>
 header{padding-block:10px 14px}
@@ -393,7 +393,7 @@ async function init(){
  [...I.apps].sort((a,b)=>(b.area||0)-(a.area||0)).forEach(a=>{if(!a.ol)return;ols[a.s]=el('path',{d:a.ol,class:'ol'},gOl)});
  I.towns.forEach((t,i)=>{const x=el('text',{x:t.x,y:t.y,'text-anchor':'middle'},gT);x.textContent=t.n;towns.push([x,i])});
  $('names').innerHTML=I.apps.map(a=>`<option value="${esc(a.n)}">`).join('')+I.idx.map(([n,s,v])=>`<option value="${esc(n+' ('+(v==='v'?'vigna, ':v==='u'?'area, ':'')+I.apps.find(a=>a.s===s).n+')')}">`).join('');
- sizeText();list('ha');$('hint').textContent='Click inside any boundary to open that appellation · drag or two-finger scroll to move, pinch or double-click to zoom';
+ sizeText();list('ha');$('hint').textContent='Click inside any boundary to open that appellation · drag to move, pinch or double-click to zoom';
  const h=decodeURIComponent(location.hash.slice(1)).split('/');if(h[0]&&I.apps.find(a=>a.s===h[0]))openApp(h[0],h[1])
 }
 function list(by){
@@ -420,13 +420,13 @@ async function openApp(s,unit){
  [...$('modes').children].forEach(b=>b.disabled=false);$('v3').disabled=false;$('v3').title='';
  paint();summary();setSheet('half');const [bx,by,bw,bh]=a.bb;frame(bx,by,bw,bh,1.25);
  try{history.replaceState(null,'','#'+s)}catch(_){}
- $('hint').textContent='Click a vineyard · drag or two-finger scroll to move, pinch or double-click to zoom';
+ $('hint').textContent='Click a vineyard · drag to move, pinch or double-click to zoom';
  if(unit){if(unit.startsWith('vigna-')||unit.startsWith('area-')){const i=Vg.findIndex(m=>vslug(m)===unit);if(i>=0)pick(i,true,1)}else{const i=U.findIndex(m=>appSlug(m.n)===unit||oldSlug(m.n)===unit);if(i>=0)pick(i,true)}}
 }
 function closeApp(){A=null;U=[];paths=[];Vg=[];vpaths=[];sel=null;selV=null;gU.innerHTML='';gV.innerHTML='';gS.innerHTML='';SZ=[];gCrop.removeAttribute('href');$('map').classList.remove('app');base.setAttribute('href',`relief_jura${dark()?'_dark':''}.webp`);Object.values(ols).forEach(p=>p.classList.remove('on','hot'));
  if(three){three.dispose();three=null;$('v2').click()}
  mode=MODES[0];[...$('modes').children].forEach((b,i)=>{b.disabled=!!i;b.setAttribute('aria-pressed',!i)});$('v3').disabled=true;$('v3').title='Pick an appellation first';
- paint();list('ha');setSheet(isFS()?'hidden':'min');set(full.slice());try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}$('hint').textContent='Click inside any boundary to open that appellation · drag or two-finger scroll to move, pinch or double-click to zoom'}
+ paint();list('ha');setSheet(isFS()?'hidden':'min');set(full.slice());try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}$('hint').textContent='Click inside any boundary to open that appellation · drag to move, pinch or double-click to zoom'}
 function pgH(a){if(!a.pg)return'';return`<div class="pg"><h3>Permitted grapes</h3><dl>${a.pg.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}${r[2]?`<i>Minor share allowed: ${esc(r[2])}</i>`:''}</dd>`).join('')}</dl><p>From the official production rules (cahier des charges). Minor grapes are limited to a small share of the vineyard or blend.</p></div>`}
 function summary(){
  const a=A,c=U.filter(m=>m.kind==='cru').length,nU=0,nV=0,cnt=k=>U.filter(m=>m.kind===k).length;
@@ -476,11 +476,7 @@ function zoomAt(k,cx,cy){set([cx-(cx-vb[0])*k,cy-(cy-vb[1])*k,vb[2]*k,vb[3]*k])}
 function svgPt(e){const s=$('map'),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s.getScreenCTM().inverse())}
 function hitApp(e){const p=svgPt(e),pt=new DOMPoint(p.x,p.y);let best=null;for(const a of I.apps){const o=ols[a.s];if(!o)continue;const[x,y,w,h]=a.bb;if(o.isPointInFill(pt)&&(!best||(a.area||1e12)<(best.area||1e12)))best=a}return best}
 $('zi').onclick=()=>zoomAt(.6,vb[0]+vb[2]/2,vb[1]+vb[3]/2);$('zo').onclick=()=>zoomAt(1.6,vb[0]+vb[2]/2,vb[1]+vb[3]/2);$('zr').onclick=()=>A?frame(...A.bb,1.25):set(full.slice());
-$('map').addEventListener('wheel',e=>{e.preventDefault();const p=svgPt(e),r=$('map').getBoundingClientRect(),sc=Math.max(vb[2]/r.width,vb[3]/r.height);
- const pad=e.deltaMode===0&&(e.deltaX!==0||!Number.isInteger(e.deltaY)||Math.abs(e.deltaY)<40);
- if(e.ctrlKey){zoomAt(Math.exp(e.deltaY*.012),p.x,p.y)}
- else if(pad){set([vb[0]+e.deltaX*sc,vb[1]+e.deltaY*sc,vb[2],vb[3]])}
- else zoomAt(e.deltaY<0?.8:1.25,p.x,p.y)},{passive:false});
+const wheelNote=(()=>{const n=document.createElement('div');n.className='wnote';n.setAttribute('aria-hidden','true');n.textContent=(/Mac|iPhone|iPad/.test(navigator.platform)?'Pinch, or hold ⌘ and scroll, to zoom the map':'Hold Ctrl and scroll to zoom the map');$('box').appendChild(n);let t,c=0;return()=>{if(c>=3&&!n.classList.contains('on'))return;if(!n.classList.contains('on'))c++;n.classList.add('on');clearTimeout(t);t=setTimeout(()=>n.classList.remove('on'),1400)}})();$('map').addEventListener('wheel',e=>{const fs=document.body.classList.contains('fs');if(!fs&&!e.ctrlKey&&!e.metaKey){if(Math.abs(e.deltaY)>Math.abs(e.deltaX))wheelNote();return}e.preventDefault();const p=svgPt(e),r=$('map').getBoundingClientRect(),sc=Math.max(vb[2]/r.width,vb[3]/r.height);  const pad=e.deltaMode===0&&(e.deltaX!==0||!Number.isInteger(e.deltaY)||Math.abs(e.deltaY)<40);  if(e.ctrlKey||(e.metaKey&&pad)){zoomAt(Math.exp(e.deltaY*.012),p.x,p.y)}  else if(pad&&fs){set([vb[0]+e.deltaX*sc,vb[1]+e.deltaY*sc,vb[2],vb[3]])}  else zoomAt(e.deltaY<0?.8:1.25,p.x,p.y)},{passive:false});
 $('map').addEventListener('dblclick',e=>{e.preventDefault();const p=svgPt(e);zoomAt(e.shiftKey?2:.5,p.x,p.y)});
 let gs=null;$('map').addEventListener('gesturestart',e=>{e.preventDefault();gs={vb:vb.slice(),p:svgPt(e)}});
 $('map').addEventListener('gesturechange',e=>{e.preventDefault();if(!gs||pts.size>1)return;const k=1/e.scale,v=gs.vb,c=gs.p;set([c.x-(c.x-v[0])*k,c.y-(c.y-v[1])*k,v[2]*k,v[3]*k])});
@@ -508,7 +504,7 @@ const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script')
 $('v3').onclick=async()=>{if(!A)return;$('v3').setAttribute('aria-pressed','true');$('v2').setAttribute('aria-pressed','false');$('map').style.display='none';$('zb').style.display='none';$('three').style.display='block';
  if(!three){$('hint').textContent='Loading 3D…';if(!window.THREE){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');await loadJs('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js')}three=await make3d()}
  three.resume();$('hint').textContent='Drag to turn, right-drag or two fingers to move, scroll to zoom. Heights ×2.'};
-$('v2').onclick=()=>{$('v2').setAttribute('aria-pressed','true');$('v3').setAttribute('aria-pressed','false');$('map').style.display='block';$('zb').style.display='grid';$('three').style.display='none';if(three)three.pause();$('hint').textContent=A?'Click a vineyard · drag or two-finger scroll to move, pinch or double-click to zoom':'Click inside any boundary to open that appellation'};
+$('v2').onclick=()=>{$('v2').setAttribute('aria-pressed','true');$('v3').setAttribute('aria-pressed','false');$('map').style.display='block';$('zb').style.display='grid';$('three').style.display='none';if(three)three.pause();$('hint').textContent=A?'Click a vineyard · drag to move, pinch or double-click to zoom':'Click inside any boundary to open that appellation'};
 async function make3d(){
  const T=window.THREE,box=$('three'),hj=await (await grab(`h_${A.s}.json`)).json(),bin=Uint8Array.from(atob(hj.b64),c=>c.charCodeAt(0)),H=new Uint16Array(bin.buffer),nx=hj.w,ny=hj.h;
  const [ox,oy,W,Hh]=A.crop,PX=I.px;let lo=1e9;for(const v of H)if(v<lo)lo=v;
