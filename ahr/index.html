@@ -507,7 +507,7 @@ function svgPt(e){const s=$('map'),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clie
 function hitApp(e){const p=svgPt(e),pt=new DOMPoint(p.x,p.y);let best=null;for(const a of I.apps){const o=ols[a.s];if(!o)continue;const[x,y,w,h]=a.bb;if(o.isPointInFill(pt)&&(!best||(a.area||1e12)<(best.area||1e12)))best=a}return best}
 $('zi').onclick=()=>zoomAt(.6,vb[0]+vb[2]/2,vb[1]+vb[3]/2);$('zo').onclick=()=>zoomAt(1.6,vb[0]+vb[2]/2,vb[1]+vb[3]/2);$('zr').onclick=()=>A?frame(...A.bb,1.25):set(full.slice());
 const wheelNote=(()=>{const n=document.createElement('div');n.className='wnote';n.setAttribute('aria-hidden','true');n.textContent=(/Mac|iPhone|iPad/.test(navigator.platform)?'Pinch, or hold ⌘ and scroll, to zoom the map':'Hold Ctrl and scroll to zoom the map');$('box').appendChild(n);let t,c=0;return()=>{if(c>=3&&!n.classList.contains('on'))return;if(!n.classList.contains('on'))c++;n.classList.add('on');clearTimeout(t);t=setTimeout(()=>n.classList.remove('on'),1400)}})();$('map').addEventListener('wheel',e=>{const fs=document.body.classList.contains('fs');if(!fs&&!e.ctrlKey&&!e.metaKey){if(Math.abs(e.deltaY)>Math.abs(e.deltaX))wheelNote();return}e.preventDefault();const p=svgPt(e),r=$('map').getBoundingClientRect(),sc=Math.max(vb[2]/r.width,vb[3]/r.height);  const pad=e.deltaMode===0&&(e.deltaX!==0||!Number.isInteger(e.deltaY)||Math.abs(e.deltaY)<40);  if(e.ctrlKey||(e.metaKey&&pad)){zoomAt(Math.exp(e.deltaY*.012),p.x,p.y)}  else if(pad&&fs){set([vb[0]+e.deltaX*sc,vb[1]+e.deltaY*sc,vb[2],vb[3]])}  else zoomAt(e.deltaY<0?.8:1.25,p.x,p.y)},{passive:false});
-$('map').addEventListener('dblclick',e=>{e.preventDefault();const p=svgPt(e);zoomAt(e.shiftKey?2:.5,p.x,p.y)});
+$('map').addEventListener('dblclick',e=>{e.preventDefault();if(performance.now()-(window.__dt||0)<700)return;const p=svgPt(e);zoomAt(e.shiftKey?2:.5,p.x,p.y)});
 let gs=null;$('map').addEventListener('gesturestart',e=>{e.preventDefault();gs={vb:vb.slice(),p:svgPt(e)}});
 $('map').addEventListener('gesturechange',e=>{e.preventDefault();if(!gs||pts.size>1)return;const k=1/e.scale,v=gs.vb,c=gs.p;set([c.x-(c.x-v[0])*k,c.y-(c.y-v[1])*k,v[2]*k,v[3]*k])});
 $('map').addEventListener('gestureend',e=>{e.preventDefault();gs=null});
@@ -519,6 +519,16 @@ $('map').addEventListener('pointermove',e=>{
  if(!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,e);const r=$('map').getBoundingClientRect(),sc=Math.max(vb[2]/r.width,vb[3]/r.height);
  if(pts.size===1){const s=start.pts.get(e.pointerId);if(!s)return;const dx=(e.clientX-s.clientX),dy=(e.clientY-s.clientY);if(Math.abs(dx)+Math.abs(dy)>4)moved=true;const k=Math.max(start.vb[2]/r.width,start.vb[3]/r.height);set([start.vb[0]-dx*k,start.vb[1]-dy*k,start.vb[2],start.vb[3]])}
  else if(pts.size===2){moved=true;const [a,b]=[...pts.values()],[a0,b0]=[...start.pts.values()];if(!a0||!b0)return;const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),d0=Math.hypot(a0.clientX-b0.clientX,a0.clientY-b0.clientY);if(!d||!d0)return;const k=d0/d,V=start.vb,s0=Math.max(V[2]/r.width,V[3]/r.height),ox=(r.width-V[2]/s0)/2,oy=(r.height-V[3]/s0)/2,px=(a0.clientX+b0.clientX)/2-r.left-ox,py=(a0.clientY+b0.clientY)/2-r.top-oy,mx=V[0]+px*s0,my=V[1]+py*s0,qx=(a.clientX+b.clientX)/2-r.left-ox,qy=(a.clientY+b.clientY)/2-r.top-oy,s1=s0*k;set([mx-qx*s1,my-qy*s1,V[2]*k,V[3]*k])}});
+/*glide*/{let H=[],raf=0,taps=null;const RM=matchMedia('(prefers-reduced-motion:reduce)'),stop=()=>{cancelAnimationFrame(raf);raf=0};
+$('map').addEventListener('pointerdown',()=>{stop();H=[]},true);$('map').addEventListener('wheel',stop,{passive:true});
+$('map').addEventListener('pointermove',()=>{if(pts.size===1&&moved){const t=performance.now();H.push([t,vb[0],vb[1]]);while(H.length&&t-H[0][0]>90)H.shift()}});
+addEventListener('pointerup',e=>{
+ if(e.pointerType==='touch'&&!moved&&!pts.size&&e.target.closest&&e.target.closest('#map')){const t=performance.now();if(taps&&t-taps[0]<320&&Math.hypot(e.clientX-taps[1],e.clientY-taps[2])<30){const q=svgPt(e);zoomAt(.5,q.x,q.y);taps=null;window.__dt=t}else taps=[t,e.clientX,e.clientY]}
+ if(pts.size||!moved||RM.matches||H.length<2){H=[];return}
+ const a=H[0],b=H[H.length-1],dt=b[0]-a[0];H=[];if(dt<8||performance.now()-b[0]>60)return;
+ let vx=(b[1]-a[1])/dt,vy=(b[2]-a[2])/dt,last=performance.now();const sp=Math.hypot(vx,vy),mx=1.5*vb[2]/1000;if(sp>mx){vx*=mx/sp;vy*=mx/sp}
+ const step=t=>{const d=Math.min(40,t-last);last=t;set([vb[0]+vx*d,vb[1]+vy*d,vb[2],vb[3]]);const f=Math.pow(.9,d/16);vx*=f;vy*=f;raf=Math.hypot(vx,vy)*1000/vb[2]>.03?requestAnimationFrame(step):0};
+ raf=requestAnimationFrame(step)})}
 $('map').addEventListener('click',e=>{if(moved)return;const v=e.target.closest('path.vg');if(v){pick(+v.dataset.v,false,1);return}const p=e.target.closest('path.u');if(p){pick(+p.dataset.i);return}if(!A){const a=hitApp(e);if(a)openApp(a.s)}});
 $('q').addEventListener('change',async e=>{const v=e.target.value.trim(),lv=v.toLowerCase();if(!v)return;
  const a=I.apps.find(x=>x.n.toLowerCase()===lv);if(a){await openApp(a.s);return}
