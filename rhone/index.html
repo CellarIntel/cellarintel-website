@@ -394,7 +394,7 @@ $('map').addEventListener('wheel',e=>{e.preventDefault();const p=svgPt(e),r=$('m
  else zoomAt(e.deltaY<0?.8:1.25,p.x,p.y)},{passive:false});
 $('map').addEventListener('dblclick',e=>{e.preventDefault();const p=svgPt(e);zoomAt(e.shiftKey?2:.5,p.x,p.y)});
 let gs=null;$('map').addEventListener('gesturestart',e=>{e.preventDefault();gs={vb:vb.slice(),p:svgPt(e)}});
-$('map').addEventListener('gesturechange',e=>{e.preventDefault();if(!gs)return;const k=1/e.scale,v=gs.vb,c=gs.p;set([c.x-(c.x-v[0])*k,c.y-(c.y-v[1])*k,v[2]*k,v[3]*k])});
+$('map').addEventListener('gesturechange',e=>{e.preventDefault();if(!gs||pts.size>1)return;const k=1/e.scale,v=gs.vb,c=gs.p;set([c.x-(c.x-v[0])*k,c.y-(c.y-v[1])*k,v[2]*k,v[3]*k])});
 $('map').addEventListener('gestureend',e=>{e.preventDefault();gs=null});
 let pts=new Map(),start=null,moved=false,hot=null;
 $('map').addEventListener('pointerdown',e=>{pts.set(e.pointerId,e);moved=false;start={vb:vb.slice(),pts:new Map(pts)};$('map').classList.add('drag')});
@@ -403,7 +403,7 @@ $('map').addEventListener('pointermove',e=>{
  if(!A&&!pts.size&&e.pointerType==='mouse'){const a=hitApp(e);if(a!==hot){if(hot&&ols[hot.s])ols[hot.s].classList.remove('hot');hot=a;if(a&&ols[a.s]){ols[a.s].classList.add('hot');ols[a.s].parentNode.append(ols[a.s])}$('hint').textContent=a?a.n+' ('+a.t+') · click to open':'Click inside any boundary to open that appellation'}}
  if(!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,e);const r=$('map').getBoundingClientRect(),sc=Math.max(vb[2]/r.width,vb[3]/r.height);
  if(pts.size===1){const s=start.pts.get(e.pointerId);if(!s)return;const dx=(e.clientX-s.clientX),dy=(e.clientY-s.clientY);if(Math.abs(dx)+Math.abs(dy)>4)moved=true;const k=Math.max(start.vb[2]/r.width,start.vb[3]/r.height);set([start.vb[0]-dx*k,start.vb[1]-dy*k,start.vb[2],start.vb[3]])}
- else if(pts.size===2){moved=true;const [a,b]=[...pts.values()],[a0,b0]=[...start.pts.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),d0=Math.hypot(a0.clientX-b0.clientX,a0.clientY-b0.clientY);const k=d0/d;const cx=start.vb[0]+((a0.clientX+b0.clientX)/2-r.left)*sc,cy=start.vb[1]+((a0.clientY+b0.clientY)/2-r.top)*sc;set([cx-(cx-start.vb[0])*k,cy-(cy-start.vb[1])*k,start.vb[2]*k,start.vb[3]*k])}});
+ else if(pts.size===2){moved=true;const [a,b]=[...pts.values()],[a0,b0]=[...start.pts.values()];if(!a0||!b0)return;const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),d0=Math.hypot(a0.clientX-b0.clientX,a0.clientY-b0.clientY);if(!d||!d0)return;const k=d0/d,V=start.vb,s0=Math.max(V[2]/r.width,V[3]/r.height),ox=(r.width-V[2]/s0)/2,oy=(r.height-V[3]/s0)/2,px=(a0.clientX+b0.clientX)/2-r.left-ox,py=(a0.clientY+b0.clientY)/2-r.top-oy,mx=V[0]+px*s0,my=V[1]+py*s0,qx=(a.clientX+b.clientX)/2-r.left-ox,qy=(a.clientY+b.clientY)/2-r.top-oy,s1=s0*k;set([mx-qx*s1,my-qy*s1,V[2]*k,V[3]*k])}});
 $('map').addEventListener('click',e=>{if(moved)return;const v=e.target.closest('path.vg');if(v){pick(+v.dataset.v,false,1);return}const p=e.target.closest('path.u');if(p){pick(+p.dataset.i);return}if(!A){const a=hitApp(e);if(a)openApp(a.s)}});
 $('q').addEventListener('change',async e=>{const v=e.target.value.trim(),lv=v.toLowerCase();if(!v)return;
  const a=I.apps.find(x=>x.n.toLowerCase()===lv);if(a){await openApp(a.s);return}
