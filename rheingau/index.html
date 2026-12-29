@@ -64,23 +64,29 @@ button,input,select{font:inherit;color:inherit}
 
 
 
-<style id="xcss">
-footer.afoot{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;padding-bottom:40px;font-size:15px;color:var(--mute)}
-@media (max-width:640px){footer.afoot{padding-bottom:150px}}
-.afoot p{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
-.afoot .lab{font:italic 400 17px/1.2 "Bodoni Moda",Georgia,serif;margin-right:4px}
-.afoot a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
-.afoot .near a{font-size:17px}
-.notes a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
-.ulx{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 4px;font-size:15px}
-.ulx a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px;font-weight:500}
-.ulx button{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:34px}
-.ulx button:hover{border-color:var(--ink)}
-@media (max-width:640px){#modes.fade{-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}}
-</style>
 
 
-<style id="navcss">
+
+
+<style id="wncss">.wnote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,18,22,.78);color:#fff;font:500 16px/1.3 Jost,sans-serif;padding:12px 18px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:6;text-align:center;max-width:80%}.wnote.on{opacity:1}@media (prefers-reduced-motion:reduce){.wnote{transition:none}}</style>
+<style id="appcss">
+@media (max-width:640px){
+ body.app #fsDone{font-weight:600;gap:8px}
+ body.app #fsDone::before{content:"";width:16px;height:12px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat}
+ #info{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .25s ease;visibility:hidden}
+ #info.open{transform:none;visibility:visible}
+ #info .ibar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+ #info .ibar b{font:400 22px/1.1 "Bodoni Moda",serif}
+ #info .ibar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:22px;min-height:40px;padding:0 16px;font:600 15px Jost,sans-serif}
+ #info .site,#info header{display:block!important}
+ #info .site{display:flex!important}
+ #info header p{display:block;-webkit-line-clamp:unset;overflow:visible}
+ #info .rmore{display:none!important}
+ #info .imap{display:block;width:calc(100% - 40px);margin:18px 20px 28px;min-height:48px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font:600 16px Jost,sans-serif}
+ body.app .afoot{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){#info{transition:none}}
+</style><style id="navcss">
 .am{position:relative}
 .am>summary{list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
 .am>summary::-webkit-details-marker{display:none}
@@ -125,23 +131,19 @@ footer.afoot{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;p
 @media (max-width:640px){.sx-box{margin:0;border-radius:0;border-left:0;border-right:0;max-width:none}.sx-res{max-height:calc(100dvh - 70px)}.sx-btn span{display:none}}
 @media (prefers-reduced-motion:reduce){.am>summary svg{transition:none}}
 </style>
-<style id="wncss">.wnote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,18,22,.78);color:#fff;font:500 16px/1.3 Jost,sans-serif;padding:12px 18px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:6;text-align:center;max-width:80%}.wnote.on{opacity:1}@media (prefers-reduced-motion:reduce){.wnote{transition:none}}</style><style id="appcss">
-@media (max-width:640px){
- body.app #fsDone{font-weight:600;gap:8px}
- body.app #fsDone::before{content:"";width:16px;height:12px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat}
- #info{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .25s ease;visibility:hidden}
- #info.open{transform:none;visibility:visible}
- #info .ibar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
- #info .ibar b{font:400 22px/1.1 "Bodoni Moda",serif}
- #info .ibar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:22px;min-height:40px;padding:0 16px;font:600 15px Jost,sans-serif}
- #info .site,#info header{display:block!important}
- #info .site{display:flex!important}
- #info header p{display:block;-webkit-line-clamp:unset;overflow:visible}
- #info .rmore{display:none!important}
- #info .imap{display:block;width:calc(100% - 40px);margin:18px 20px 28px;min-height:48px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font:600 16px Jost,sans-serif}
- body.app .afoot{padding-bottom:40px}
-}
-@media (prefers-reduced-motion:reduce){#info{transition:none}}
+<style id="xcss">
+footer.afoot{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;padding-bottom:40px;font-size:15px;color:var(--mute)}
+@media (max-width:640px){footer.afoot{padding-bottom:150px}}
+.afoot p{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.afoot .lab{font:italic 400 17px/1.2 "Bodoni Moda",Georgia,serif;margin-right:4px}
+.afoot a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+.afoot .near a{font-size:17px}
+.notes a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+.ulx{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 4px;font-size:15px}
+.ulx a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px;font-weight:500}
+.ulx button{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:34px}
+.ulx button:hover{border-color:var(--ink)}
+@media (max-width:640px){#modes.fade{-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}}
 </style></head>
 <body>
 <style>
@@ -303,7 +305,7 @@ aside dt{color:var(--mute)}aside dd{margin:0}
  #peek{bottom:64px}
 }
 </style>
-<div class="wrap site"><a class="mark" href="../">CELLARINTEL</a><!--nav--><span class="amn"><button class="sx-btn" type="button" aria-label="Search all atlases" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 10.6l4 4" stroke="currentColor" stroke-width="1.5"/></svg><span>Search</span></button><details class="am"><summary>Atlases<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary><div class="amp"><div class="c1"><h3>France</h3><ul class="two"><li><a href="/alsace/">Alsace</a></li><li><a href="/beaujolais/">Beaujolais</a></li><li><a href="/bordeaux/">Bordeaux</a></li><li><a href="/burgundy/">Burgundy</a></li><li><a href="/champagne/">Champagne</a></li><li><a href="/corsica/">Corsica</a></li><li><a href="/jura/">Jura</a></li><li><a href="/loire/">Loire</a></li><li><a href="/rhone/">Rhône</a></li><li><a href="/savoie/">Savoie and Bugey</a></li><li><a href="/south/">South of France</a></li><li><a href="/southwest/">South-West France</a></li></ul></div><div class="c2"><h3>Italy</h3><ul><li><a href="/alto-adige/">Alto Adige</a></li><li><a href="/piedmont/">Piedmont</a></li><li><a href="/tuscany/">Tuscany</a></li></ul><h3>Austria</h3><ul><li><a href="/austria/">Austria</a></li></ul></div><div class="c3"><h3>Germany</h3><ul><li><a href="/ahr/">Ahr</a></li><li><a href="/bergstrasse/">Hessische Bergstraße</a></li><li><a href="/mittelrhein/">Mittelrhein</a></li><li><a href="/mosel/">Mosel</a></li><li><a href="/nahe/">Nahe</a></li><li><a href="/pfalz/">Pfalz</a></li><li><a href="/rheingau/" aria-current="page">Rheingau</a></li><li><a href="/rheinhessen/">Rheinhessen</a></li></ul></div><a class="all" href="/#atlases">All atlases on the home page</a></div></details><a href="/about/">About</a></span><!--/nav--></div>
+<div class="wrap site"><a class="mark" href="../">CELLARINTEL</a><!--nav--><span class="amn"><button class="sx-btn" type="button" aria-label="Search all atlases" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 10.6l4 4" stroke="currentColor" stroke-width="1.5"/></svg><span>Search</span></button><details class="am"><summary>Atlases<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary><div class="amp"><div class="c1"><h3>France</h3><ul class="two"><li><a href="/alsace/">Alsace</a></li><li><a href="/beaujolais/">Beaujolais</a></li><li><a href="/bordeaux/">Bordeaux</a></li><li><a href="/burgundy/">Burgundy</a></li><li><a href="/champagne/">Champagne</a></li><li><a href="/corsica/">Corsica</a></li><li><a href="/jura/">Jura</a></li><li><a href="/loire/">Loire</a></li><li><a href="/rhone/">Rhône</a></li><li><a href="/savoie/">Savoie and Bugey</a></li><li><a href="/south/">South of France</a></li><li><a href="/southwest/">South-West France</a></li></ul></div><div class="c2"><h3>Italy</h3><ul><li><a href="/alto-adige/">Alto Adige</a></li><li><a href="/veneto/">Veneto</a></li><li><a href="/piedmont/">Piedmont</a></li><li><a href="/tuscany/">Tuscany</a></li></ul><h3>Austria</h3><ul><li><a href="/austria/">Austria</a></li></ul></div><div class="c3"><h3>Germany</h3><ul><li><a href="/ahr/">Ahr</a></li><li><a href="/bergstrasse/">Hessische Bergstraße</a></li><li><a href="/mittelrhein/">Mittelrhein</a></li><li><a href="/mosel/">Mosel</a></li><li><a href="/nahe/">Nahe</a></li><li><a href="/pfalz/">Pfalz</a></li><li><a href="/rheingau/" aria-current="page">Rheingau</a></li><li><a href="/rheinhessen/">Rheinhessen</a></li></ul></div><a class="all" href="/#atlases">All atlases on the home page</a></div></details><a href="/about/">About</a></span><!--/nav--></div>
 <header class="wrap">
 <h1>Rheingau vineyard atlas</h1>
 <p>All 120 single vineyards (Einzellagen) of the Rheingau, plus the Steinberg and Schloss Johannisberg, from Lorchhausen at the edge of the Mittelrhein to Hochheim on the Main. Pick a village, then an Einzellage for its grapes, height, slope, facing, sun and rock.</p>
@@ -601,18 +603,8 @@ chk();addEventListener('resize',chk)})()</script>
 
 
 
-<script id="xjs">(()=>{const R=location.pathname.split('/')[1],W="Einzellage";let M=null;
-if(W)fetch('crus.json').then(r=>r.ok?r.json():null).then(j=>{M=j;add()}).catch(()=>{});
-const card=document.getElementById('card');
-function add(){if(!card)return;const h=location.hash.slice(1);const sel=h.includes('/');const ex=card.querySelector('.ulx');
- if(!sel){if(ex)ex.remove();return}if(ex&&ex.dataset.h===h)return;if(ex)ex.remove();
- const h2=card.querySelector('h2');if(!h2||!card.querySelector('.back'))return;
- const d=document.createElement('div');d.className='ulx';d.dataset.h=h;const pg=M&&M[decodeURIComponent(h)];
- if(pg){const a=document.createElement('a');a.href=pg;a.textContent='Page for this '+W;d.appendChild(a)}
- const b=document.createElement('button');b.type='button';b.textContent='Copy link';b.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied'}catch(_){prompt('Copy this link:',location.href)}setTimeout(()=>b.textContent='Copy link',1800)};d.appendChild(b);
- const after=h2.nextElementSibling&&h2.nextElementSibling.matches('p.sub,.sub')?h2.nextElementSibling:h2;after.after(d)}
-if(card)new MutationObserver(()=>add()).observe(card,{childList:true});
-const m=document.getElementById('modes');if(m){const f=()=>m.classList.toggle('fade',m.scrollLeft+m.clientWidth<m.scrollWidth-4);m.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setTimeout(f,300);new MutationObserver(f).observe(m,{childList:true})}})()</script>
+
+
 
 
 
@@ -645,5 +637,17 @@ inp.addEventListener('keydown',e=>{const L=res.querySelectorAll('a');if(e.key===
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();L[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:L.length-1))%L.length;L[sel].classList.add('on');L[sel].scrollIntoView({block:'nearest'})}
  if(e.key==='Enter'){e.preventDefault();L[sel].click();location.href=L[sel].href}})})();
 </script>
+<script id="xjs">(()=>{const R=location.pathname.split('/')[1],W="Einzellage";let M=null;
+if(W)fetch('crus.json').then(r=>r.ok?r.json():null).then(j=>{M=j;add()}).catch(()=>{});
+const card=document.getElementById('card');
+function add(){if(!card)return;const h=location.hash.slice(1);const sel=h.includes('/');const ex=card.querySelector('.ulx');
+ if(!sel){if(ex)ex.remove();return}if(ex&&ex.dataset.h===h)return;if(ex)ex.remove();
+ const h2=card.querySelector('h2');if(!h2||!card.querySelector('.back'))return;
+ const d=document.createElement('div');d.className='ulx';d.dataset.h=h;const pg=M&&M[decodeURIComponent(h)];
+ if(pg){const a=document.createElement('a');a.href=pg;a.textContent='Page for this '+W;d.appendChild(a)}
+ const b=document.createElement('button');b.type='button';b.textContent='Copy link';b.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied'}catch(_){prompt('Copy this link:',location.href)}setTimeout(()=>b.textContent='Copy link',1800)};d.appendChild(b);
+ const after=h2.nextElementSibling&&h2.nextElementSibling.matches('p.sub,.sub')?h2.nextElementSibling:h2;after.after(d)}
+if(card)new MutationObserver(()=>add()).observe(card,{childList:true});
+const m=document.getElementById('modes');if(m){const f=()=>m.classList.toggle('fade',m.scrollLeft+m.clientWidth<m.scrollWidth-4);m.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setTimeout(f,300);new MutationObserver(f).observe(m,{childList:true})}})()</script>
 </body>
 </html>
