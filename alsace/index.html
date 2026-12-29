@@ -34,6 +34,7 @@ button,input,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sy{display:none}
 @media (max-width:560px){.sx{display:none}.sy{display:inline}}
+.pg{margin:14px 0 6px;padding:12px 0 2px;border-top:1px solid var(--line)}.pg h3{font:600 15px/1.2 inherit;margin:0 0 8px}.pg dl{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:6px 14px;margin:0 0 6px;font-size:14px;line-height:1.4}.pg dt{color:var(--mute)}.pg dd{margin:0}.pg dd i{display:block;font-style:normal;color:var(--mute);font-size:13px}.pg p{font-size:12px;color:var(--mute);margin:4px 0 0}
 </style>
 <script data-goatcounter="https://cellarintel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
@@ -377,6 +378,7 @@ function closeApp(){A=null;U=[];paths=[];Vg=[];vpaths=[];sel=null;selV=null;gU.i
  if(three){three.dispose();three=null;$('v2').click()}
  mode=MODES[0];[...$('modes').children].forEach((b,i)=>{b.disabled=!!i;b.setAttribute('aria-pressed',!i)});$('v3').disabled=true;$('v3').title='Pick an appellation first';
  paint();list('ha');setSheet(isFS()?'hidden':'min');set(full.slice());try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}$('hint').textContent='Click inside any boundary to open that appellation · drag or two-finger scroll to move, pinch or double-click to zoom'}
+function pgH(a){if(!a.pg)return'';return`<div class="pg"><h3>Permitted grapes</h3><dl>${a.pg.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}${r[2]?`<i>Minor share allowed: ${esc(r[2])}</i>`:''}</dd>`).join('')}</dl><p>From the official production rules (cahier des charges). Minor grapes are limited to a small share of the vineyard or blend.</p></div>`}
 function summary(){
  const a=A,c=U.filter(m=>m.kind==='cru').length,nU=0,nV=0,cnt=k=>U.filter(m=>m.kind===k).length;
  const vl=()=>'';
@@ -386,6 +388,7 @@ function summary(){
  <div><b>${a.el??'—'} m</b><span>average height</span></div><div><b>${fmtMa(a.ma)}</b><span>million years: typical rock age</span></div>
  <div><b>${U.length.toLocaleString('en')}</b><span>vineyards</span></div></div>
  ${SZ.length?`<p class="sub">Official sub-zones: ${SZ.map(z=>esc(z.n)+' ('+z.ha.toLocaleString('en')+' ha'+(z.how==='vineyards'?', '+z.communes+' communes':'')+')').join(', ')}</p>`:''}
+ ${pgH(a)}
  <p class="empty">Click a vineyard on the map, or search for one by name.</p>
  <ul class="list">${[...U].map((m,i)=>[m,i]).sort((x,y)=>(x[0].kind>y[0].kind)-(x[0].kind<y[0].kind)||y[0].ha-x[0].ha).filter(([m])=>U.length<60||m.kind!=='re').slice(0,U.length<60?60:40).map(([m,i])=>`<li><button data-i="${i}"><span>${esc(m.n)}<span class="tag ${m.kind}">${KN[m.kind]}</span></span><span>${m.ha} ha</span></button></li>`).join('')}</ul>`;
  $('back').onclick=closeApp;$('card').querySelectorAll('.list').forEach(l=>l.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.v!=null?pick(+b.dataset.v,true,1):pick(+b.dataset.i,true)})

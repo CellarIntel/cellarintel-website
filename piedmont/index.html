@@ -34,6 +34,7 @@ button,input,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sy{display:none}
 @media (max-width:560px){.sx{display:none}.sy{display:inline}}
+.pg{margin:14px 0 6px;padding:12px 0 2px;border-top:1px solid var(--line)}.pg h3{font:600 15px/1.2 inherit;margin:0 0 8px}.pg dl{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:6px 14px;margin:0 0 6px;font-size:14px;line-height:1.4}.pg dt{color:var(--mute)}.pg dd{margin:0}.pg dd i{display:block;font-style:normal;color:var(--mute);font-size:13px}.pg p{font-size:12px;color:var(--mute);margin:4px 0 0}
 </style>
 <script data-goatcounter="https://cellarintel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
@@ -381,6 +382,7 @@ function closeApp(){A=null;U=[];paths=[];Vg=[];vpaths=[];sel=null;selV=null;gU.i
  if(three){three.dispose();three=null;$('v2').click()}
  mode=MODES[0];[...$('modes').children].forEach((b,i)=>{b.disabled=!!i;b.setAttribute('aria-pressed',!i)});$('v3').disabled=true;$('v3').title='Pick an appellation first';
  paint();list('ha');setSheet(isFS()?'hidden':'min');set(full.slice());try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}$('hint').textContent='Click inside any boundary to open that appellation · drag or two-finger scroll to move, pinch or double-click to zoom'}
+function pgH(a){if(!a.pg)return'';return`<div class="pg"><h3>Permitted grapes</h3><dl>${a.pg.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}${r[2]?`<i>Also allowed: ${esc(r[2])}</i>`:''}</dd>`).join('')}</dl><p>From the official production rules (disciplinare di produzione).</p></div>`}
 function summary(){
  const a=A,c=U.filter(m=>m.kind==='cru').length,z=U.length-c,nU=Vg.filter(m=>m.kind==='uga').length,nV=Vg.length-nU;
  const vl=(k,h)=>{const it=Vg.map((m,i)=>[m,i]).filter(([m])=>m.kind===k);return it.length?`<h3 class="lh">${h}</h3><ul class="list">${it.map(([m,i])=>`<li><button data-v="${i}"><span>${k==='vigna'?'Vigna ':''}${esc(m.n)}</span><span>${m.ha} ha</span><span class="m">${esc(m.c)}</span></button></li>`).join('')}</ul>`:''};
@@ -390,6 +392,7 @@ function summary(){
  <div><b>${a.el??'—'} m</b><span>average vine height</span></div><div><b>${fmtMa(a.ma)}</b><span>million years: average rock age</span></div>
  <div><b>${new Set(U.map(m=>m.c)).size}</b><span>communes with registered vineyards</span></div></div>
  ${SZ.length?`<p class="sub">Official sub-zones: ${SZ.map(z=>esc(z.n)+' ('+z.ha.toLocaleString('en')+' ha'+(z.how==='vineyards'?', '+z.communes+' communes':'')+')').join(', ')}</p>`:''}
+ ${pgH(a)}
  <p class="empty">Click a vineyard on the map${c?', or search for a cru by name':''}.${nU?` Blue dashed outlines are the ${nU} official named areas.`:''}${nV?` Gold outlines are the ${nV} registered "Vigna" names.`:''}</p>
  <ul class="list">${[...U].map((m,i)=>[m,i]).sort((x,y)=>y[0].ha-x[0].ha).slice(0,12).map(([m,i])=>`<li><button data-i="${i}"><span>${esc(m.n)}</span><span>${m.ha} ha</span></button></li>`).join('')}</ul>${vl('uga','Official named areas')}${vl('vigna','Named vineyards')}`;
  $('back').onclick=closeApp;$('card').querySelectorAll('.list').forEach(l=>l.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.v!=null?pick(+b.dataset.v,true,1):pick(+b.dataset.i,true)})
