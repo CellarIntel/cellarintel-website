@@ -61,7 +61,8 @@ button,input,select{font:inherit;color:inherit}
 
 
 
-<style id="rmcss">header p.open{display:block;-webkit-line-clamp:unset;overflow:visible}.rmore{display:none;background:none;border:0;padding:6px 0 0;font:500 15px/1.4 Jost,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.rmore.on{display:inline-block}</style><style id="navcss">
+<style id="rmcss">header p.open{display:block;-webkit-line-clamp:unset;overflow:visible}.rmore{display:none;background:none;border:0;padding:6px 0 0;font:500 15px/1.4 Jost,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.rmore.on{display:inline-block}</style>
+<style id="navcss">
 .am{position:relative}
 .am>summary{list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
 .am>summary::-webkit-details-marker{display:none}
@@ -91,7 +92,20 @@ button,input,select{font:inherit;color:inherit}
  .amp h3{font-size:16px}.amp ul+h3,.amp .c3{margin-top:14px}}
 @media (prefers-reduced-motion:reduce){.am>summary svg{transition:none}}
 </style>
-</head>
+<style id="xcss">
+footer.afoot{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;padding-bottom:40px;font-size:15px;color:var(--mute)}
+@media (max-width:640px){footer.afoot{padding-bottom:150px}}
+.afoot p{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.afoot .lab{font:italic 400 17px/1.2 "Bodoni Moda",Georgia,serif;margin-right:4px}
+.afoot a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+.afoot .near a{font-size:17px}
+.notes a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+.ulx{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 4px;font-size:15px}
+.ulx a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px;font-weight:500}
+.ulx button{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:34px}
+.ulx button:hover{border-color:var(--ink)}
+@media (max-width:640px){#modes.fade{-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}}
+</style></head>
 <body>
 <style>
 header{padding-block:10px 14px}
@@ -287,6 +301,7 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div><h2>Rock</h2><p>From the BRGM's 1:50,000 geological map (BD Charm-50) for the Gironde. "Bedrock" is the main mapped formation under each lieu-dit; the formation name is the BRGM's own, in French. On the left bank the vines grow on the graves: gravel terraces laid down by the Garonne and Dordogne over the last two million years, shown here as the rock itself. On the right bank Saint-Émilion's plateau is the calcaire à Astéries, a limestone about 30 million years old, over the sandy clays of the Fronsadais molasse; Pomerol sits on gravel and clay terraces. Hillwash covers many slopes, and "On the surface" says how much.</p></div>
 <div><h2>Sources</h2><p>INAO parcel boundaries of the Bordeaux appellations (Licence Ouverte); lieux-dits from the French land register (Etalab cadastre, Licence Ouverte); BRGM BD Charm-50 geological maps (Licence Ouverte); Copernicus GLO-30 elevation model. A non-commercial project by CellarIntel.</p></div>
 </section>
+<footer class="wrap afoot"><p class="near"><span class="lab">Nearby atlases</span><a href="/southwest/">South-West France</a><a href="/loire/">Loire</a><a href="/south/">South of France</a></p><p><a href="/#atlases">All atlases</a><a href="/about/">About CellarIntel</a><a href="/#contact">Contact</a></p><p>A non-commercial project. Boundaries, rock and elevation come from the official sources listed above.</p></footer>
 <script>
 {
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -523,11 +538,24 @@ init().catch(e=>{$('hint').textContent='The map could not load. Reload the page 
 const chk=()=>{if(p.classList.contains('open'))return;b.classList.toggle('on',p.scrollHeight>p.clientHeight+2)};
 b.onclick=()=>{const o=p.classList.toggle('open');b.textContent=o?'Less':'More';b.setAttribute('aria-expanded',o);if(!o)chk()};
 chk();addEventListener('resize',chk)})()</script>
+
 <script id="navjs">
 (()=>{const d=document.querySelector('details.am');if(!d)return;
 document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
 if(innerWidth<=640){const p=d.querySelector('.amp');d.addEventListener('toggle',()=>{if(d.open){const r=d.querySelector('summary').getBoundingClientRect();p.style.top=(r.bottom+8)+'px'}})}})();
 </script>
+<script id="xjs">(()=>{const R=location.pathname.split('/')[1],W=null;let M=null;
+if(W)fetch('crus.json').then(r=>r.ok?r.json():null).then(j=>{M=j;add()}).catch(()=>{});
+const card=document.getElementById('card');
+function add(){if(!card)return;const h=location.hash.slice(1);const sel=h.includes('/');const ex=card.querySelector('.ulx');
+ if(!sel){if(ex)ex.remove();return}if(ex&&ex.dataset.h===h)return;if(ex)ex.remove();
+ const h2=card.querySelector('h2');if(!h2||!card.querySelector('.back'))return;
+ const d=document.createElement('div');d.className='ulx';d.dataset.h=h;const pg=M&&M[decodeURIComponent(h)];
+ if(pg){const a=document.createElement('a');a.href=pg;a.textContent='Page for this '+W;d.appendChild(a)}
+ const b=document.createElement('button');b.type='button';b.textContent='Copy link';b.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied'}catch(_){prompt('Copy this link:',location.href)}setTimeout(()=>b.textContent='Copy link',1800)};d.appendChild(b);
+ const after=h2.nextElementSibling&&h2.nextElementSibling.matches('p.sub,.sub')?h2.nextElementSibling:h2;after.after(d)}
+if(card)new MutationObserver(()=>add()).observe(card,{childList:true});
+const m=document.getElementById('modes');if(m){const f=()=>m.classList.toggle('fade',m.scrollLeft+m.clientWidth<m.scrollWidth-4);m.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setTimeout(f,300);new MutationObserver(f).observe(m,{childList:true})}})()</script>
 </body>
 </html>
