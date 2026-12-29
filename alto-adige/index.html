@@ -125,7 +125,24 @@ footer.afoot{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;p
 @media (max-width:640px){.sx-box{margin:0;border-radius:0;border-left:0;border-right:0;max-width:none}.sx-res{max-height:calc(100dvh - 70px)}.sx-btn span{display:none}}
 @media (prefers-reduced-motion:reduce){.am>summary svg{transition:none}}
 </style>
-<style id="wncss">.wnote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,18,22,.78);color:#fff;font:500 16px/1.3 Jost,sans-serif;padding:12px 18px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:6;text-align:center;max-width:80%}.wnote.on{opacity:1}@media (prefers-reduced-motion:reduce){.wnote{transition:none}}</style></head>
+<style id="wncss">.wnote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,18,22,.78);color:#fff;font:500 16px/1.3 Jost,sans-serif;padding:12px 18px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:6;text-align:center;max-width:80%}.wnote.on{opacity:1}@media (prefers-reduced-motion:reduce){.wnote{transition:none}}</style><style id="appcss">
+@media (max-width:640px){
+ body.app #fsDone{font-weight:600;gap:8px}
+ body.app #fsDone::before{content:"";width:16px;height:12px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat}
+ #info{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .25s ease;visibility:hidden}
+ #info.open{transform:none;visibility:visible}
+ #info .ibar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+ #info .ibar b{font:400 22px/1.1 "Bodoni Moda",serif}
+ #info .ibar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:22px;min-height:40px;padding:0 16px;font:600 15px Jost,sans-serif}
+ #info .site,#info header{display:block!important}
+ #info .site{display:flex!important}
+ #info header p{display:block;-webkit-line-clamp:unset;overflow:visible}
+ #info .rmore{display:none!important}
+ #info .imap{display:block;width:calc(100% - 40px);margin:18px 20px 28px;min-height:48px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font:600 16px Jost,sans-serif}
+ body.app .afoot{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){#info{transition:none}}
+</style></head>
 <body>
 <style>
 header{padding-block:10px 14px}
@@ -322,6 +339,21 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div><h2>Sources</h2><p>Vineyard sites (UGA), registered vineyards (Vigna) and DOC sub-zones: Autonomous Province of Bolzano – South Tyrol, Office for Fruit and Viticulture, geodata catalogue (open data). Site names and communes: Alto Adige DOC production rules (2024). Geology: Autonomous Province of Bolzano, Office for Geology and Building Materials Testing, geological map and overview map (CC0). Aerial photos: Autonomous Province of Bolzano, orthophoto 2022. Elevation: Copernicus GLO-30. A non-commercial project by CellarIntel.</p></div>
 </section>
 <footer class="wrap afoot"><p class="near"><span class="lab">Nearby atlases</span><a href="/austria/">Austria</a><a href="/piedmont/">Piedmont</a></p><p><a href="/alto-adige/crus/">A page for every vineyard site</a></p><p><a href="/#atlases">All atlases</a><a href="/about/">About CellarIntel</a><a href="/#contact">Contact</a></p><p>A non-commercial project. Boundaries, rock and elevation come from the official sources listed above.</p></footer>
+<script id="appjs">(()=>{const Q=matchMedia('(max-width:640px)');if(!Q.matches)return;
+const info=document.createElement('div');info.id='info';info.setAttribute('role','dialog');info.setAttribute('aria-modal','true');info.setAttribute('aria-label','About this atlas');
+const ttl=(document.querySelector('header h1')||{}).textContent||'';
+info.innerHTML='<div class="ibar"><b></b><button type="button">Back to map</button></div>';info.querySelector('b').textContent=ttl.replace(/ vineyard atlas$/,'');
+const move=['.site','header','section.notes','footer.afoot'].map(q=>document.querySelector(q)).filter(Boolean);
+move.forEach(n=>info.appendChild(n));
+const back=document.createElement('button');back.className='imap';back.type='button';back.textContent='Back to the map';info.insertBefore(back,info.children[3]||null);
+document.body.appendChild(info);
+const open=()=>{info.classList.add('open');info.scrollTop=0;info.querySelector('.ibar button').focus()},close=()=>{info.classList.remove('open');document.getElementById('fsDone').focus()};
+info.querySelector('.ibar button').onclick=close;back.onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&info.classList.contains('open'))close()});
+const d=document.getElementById('fsDone');d.textContent='Menu';d.setAttribute('aria-label','Menu, notes and sources');d.setAttribute('aria-haspopup','dialog');
+document.body.classList.add('app');window.__appOpen=open;
+const q=document.getElementById('q');if(q){q.dataset.ph=q.placeholder;q.placeholder='Search this map'}
+Q.addEventListener('change',()=>location.reload())})()</script>
 <script>
 {
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -360,7 +392,7 @@ let base,gCrop,gOl,gU,gS,gV,gT,SZ=[],ols={},towns=[];
 const fmtMa=v=>v==null?'—':v>=10?Math.round(v):v>=1?v.toFixed(1):v>=.1?v.toFixed(1):'under 0.1';
 const vslug=m=>(m.kind==='uga'?'area-':'vigna-')+appSlug(m.n+'-'+m.c);
 const sheet=$('sheet'),MQ=matchMedia('(max-width:900px) and (min-height:521px)'),LQ=matchMedia('(orientation:landscape) and (max-height:520px)'),SH=()=>({min:118,half:Math.round(innerHeight*.46),full:Math.round(innerHeight*.88)}),isFS=()=>document.body.classList.contains('fs');
-function setSheet(st){if(st==='hidden'&&!isFS()&&MQ.matches)st='min';sheet.dataset.st=st;const hid=st==='hidden';
+function setSheet(st){if(st==='hidden'&&(!isFS()||document.body.classList.contains('app'))&&MQ.matches)st='min';sheet.dataset.st=st;const hid=st==='hidden';
  sheet.classList.toggle('hid',hid&&(MQ.matches||(LQ.matches&&isFS())));document.body.classList.toggle('hasSel',A!=null);$('peek').classList.toggle('on',hid&&A!=null&&isFS());
  if(!MQ.matches){sheet.style.height='';sheet.classList.remove('full');return}
  if(!hid)sheet.style.height=SH()[st]+'px';sheet.classList.toggle('full',st==='full');$('grab').setAttribute('aria-expanded',st==='full');$('grab').setAttribute('aria-label',st==='full'?'Show less':'Show more');if(st!=='full')sheet.scrollTop=0}
@@ -379,7 +411,7 @@ MQ.addEventListener('change',()=>setSheet(sheet.dataset.st||'min'));addEventList
   setSheet(st);setTimeout(()=>delete sheet.dataset.moved,50);drag=false});}
 function setFS(on){document.body.classList.toggle('fs',on);$('box').querySelector('#fsBtn');if(!on){$('fsLayers').setAttribute('aria-expanded','false');document.querySelector('.tools').classList.remove('open')}
  setSheet(on?(sel!=null||selV!=null?'half':A?'min':'hidden'):(A?'half':'min'));requestAnimationFrame(()=>{sizeText();if(!on)$('box').scrollIntoView({block:'start'})})}
-$('fsBtn').onclick=()=>setFS(true);$('fsDone').onclick=()=>setFS(false);
+$('fsBtn').onclick=()=>setFS(true);$('fsDone').onclick=()=>document.body.classList.contains('app')&&window.__appOpen?window.__appOpen():setFS(false);
 $('fsLayers').onclick=()=>{const t=document.querySelector('.tools'),o=!t.classList.contains('open');t.classList.toggle('open',o);$('fsLayers').setAttribute('aria-expanded',o)};
 setSheet('min');
 const appSlug=s=>s.toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),oldSlug=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const uslug=m=>m.cm&&U.filter(x=>x.n===m.n).length>1?appSlug(m.n+' '+m.cm):appSlug(m.n);
@@ -526,7 +558,7 @@ async function make3d(){
  let on=true,alive=true;(function loop(){if(!alive)return;if(on){oc.update();r.render(sc,cam)}requestAnimationFrame(loop)})();
  return{retexture,pause:()=>on=false,resume:()=>{on=true},dispose:()=>{alive=false;ro.disconnect();r.dispose();box.innerHTML=''},focus:m=>{const b=m.bb,x=b.x+b.width/2-ox-W/2,z=b.y+b.height/2-oy-Hh/2,d=Math.max(b.width,b.height,15);oc.target.set(x,0,z);cam.position.set(x+d*.8,d*2.2,z+d*2.4);retexture()}};
 }
-init().catch(e=>{$('hint').textContent='The map could not load. Reload the page to try again.';console.error(e)});
+init().then(()=>{if(document.body.classList.contains('app'))setFS(true)}).catch(e=>{$('hint').textContent='The map could not load. Reload the page to try again.';console.error(e)});
 }
 </script>
 
