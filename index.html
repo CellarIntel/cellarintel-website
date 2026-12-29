@@ -143,6 +143,9 @@ footer a{color:var(--ink)}
 
 
 
+
+
+
 <style id="navcss">
 .am{position:relative}
 .am>summary{list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
@@ -173,6 +176,25 @@ footer a{color:var(--ink)}
  .amp h3{font-size:16px}.amp ul+h3,.amp .c3{margin-top:14px}}
 @media (prefers-reduced-motion:reduce){.am>summary svg{transition:none}}
 </style>
+
+<style id="hpcss">
+.atlases-wrap{border-top:1px solid var(--ink)}
+.cbar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line);margin:0 calc(-1*clamp(20px,4vw,48px))}
+.cbar .wrap{display:flex;gap:6px 30px;overflow-x:auto;scrollbar-width:none;padding-top:12px;padding-bottom:12px}
+.cbar .wrap::-webkit-scrollbar{display:none}
+.cbar a{font:italic 400 21px/1.2 "Bodoni Moda",serif;text-decoration:none;color:var(--mute);white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent}
+.cbar a small{font:500 12px/1 Jost,sans-serif;font-style:normal;margin-left:6px;vertical-align:3px}
+.cbar a:hover,.cbar a.on{color:var(--ink);border-color:currentColor}
+.cgroup{scroll-margin-top:64px;padding-top:34px}
+.cgroup+.cgroup{border-top:1px solid var(--ink);margin-top:8px}
+.ch{font:italic 400 clamp(40px,5vw,64px)/1 "Bodoni Moda",serif;margin:0 0 6px}
+.ch small{font:500 14px/1 Jost,sans-serif;font-style:normal;color:var(--mute);margin-left:14px;vertical-align:middle}
+.cgroup .atlases{border-top:0}
+.rh h3{font:400 clamp(34px,3.6vw,48px)/1.08 "Bodoni Moda",serif;margin:0}
+.rh h3 a{text-decoration:none}.rh h3 a:hover{color:var(--grape)}
+.cgroup .country{display:none}
+@media (max-width:560px){.cbar a{font-size:19px}.cbar .wrap{gap:6px 22px}.ch small{display:block;margin:8px 0 0}}
+</style>
 </head>
 <body>
 <header class="wrap top">
@@ -186,9 +208,212 @@ footer a{color:var(--ink)}
  <p class="lede">Free atlases drawn from the official records that define each appellation, with the height, slope, facing and rock under every vineyard.</p>
 </section>
 
-<section class="wrap atlases" id="atlases" aria-label="Atlases">
+<section class="wrap atlases-wrap" id="atlases" aria-label="Atlases">
+<nav class="cbar" aria-label="Atlases by country"><div class="wrap"><a href="#atlases-france">France<small>12</small></a><a href="#atlases-italy">Italy<small>3</small></a><a href="#atlases-germany">Germany<small>8</small></a><a href="#atlases-austria">Austria<small>1</small></a></div></nav>
+<div class="cgroups">
+<section class="cgroup" id="atlases-france" aria-labelledby="atlases-france-h">
+ <h2 class="ch" id="atlases-france-h">France<small>12 atlases</small></h2>
+ <div class="atlases">
  <article class="region">
-  <div class="rh"><h2><a href="/piedmont/">Piedmont</a></h2><span class="country">Italy</span></div>
+  <div class="rh"><h3><a href="/burgundy/">Burgundy</a></h3><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_burgundy.webp" width="1347" height="1991" loading="lazy" alt="Shaded relief map of Burgundy's appellations, with classified climats in deep red from Chablis in the north-west down the Côte d'Or to the Mâconnais">
+   <a class="pin" style="left:29.7%;top:10.8%" href="/burgundy/#chablis">Chablis</a>
+   <a class="pin s" style="left:21.7%;top:17.3%" href="/burgundy/#irancy">Irancy</a>
+   <a class="pin l" style="left:94.5%;top:47.6%" href="/burgundy/#vosne-romanee">Vosne-Romanée</a>
+   <a class="pin l" style="left:84.4%;top:57.9%" href="/burgundy/#meursault">Meursault</a>
+   <a class="pin l" style="left:82%;top:65.5%" href="/burgundy/#mercurey">Mercurey</a>
+   <a class="pin l" style="left:84%;top:96%" href="/burgundy/#pouilly-fuisse">Pouilly-Fuissé</a>
+  </div>
+  </figure>
+   <p class="desc">Every climat from Chablis down the Côte d'Or to the Mâconnais, from the grands crus to the village plots around them, with the rock beneath each.</p>
+   <ul class="facts"><li><b>54</b>appellations</li><li><b>33</b>grands crus</li><li><b>644</b>premiers crus</li></ul>
+   <div class="cta"><a class="btn" href="/burgundy/">Open Burgundy</a><a class="ghost" href="/burgundy/#vosne-romanee">Start with Vosne-Romanée</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/bordeaux/">Bordeaux</a></h3><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_bordeaux.webp" width="1083" height="1520" loading="lazy" alt="Shaded relief map of Bordeaux's great appellations: the Médoc communes along the Gironde, Pessac-Léognan and Sauternes to the south, and Saint-Émilion, Pomerol and Fronsac on the right bank, vineyards in deep red">
+   <a class="pin" style="left:12.4%;top:10.7%" href="/bordeaux/#pauillac">Pauillac</a>
+   <a class="pin" style="left:24.1%;top:33.7%" href="/bordeaux/#margaux">Margaux</a>
+   <a class="pin" style="left:38%;top:71.9%" href="/bordeaux/#pessac-leognan">Pessac-Léognan</a>
+   <a class="pin" style="left:60.4%;top:87.5%" href="/bordeaux/#sauternes">Sauternes</a>
+   <a class="pin l" style="left:80.6%;top:47.3%" href="/bordeaux/#pomerol">Pomerol</a>
+   <a class="pin l" style="left:92.2%;top:53%" href="/bordeaux/#saint-emilion">Saint-Émilion</a>
+  </div>
+  </figure>
+  <p class="desc">Fourteen appellations from Saint-Estèphe to Sauternes and Pomerol, split into lieux-dits: the gravel terraces of the left bank, and the limestone plateau and clays of the right.</p>
+  <ul class="facts"><li><b>14</b>appellations</li><li><b>3,300</b>lieux-dits</li><li><b>7,100 ha</b>Saint-Émilion</li></ul>
+  <div class="cta"><a class="btn" href="/bordeaux/">Open Bordeaux</a><a class="ghost" href="/bordeaux/#pauillac">Start with Pauillac</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/champagne/">Champagne</a></h3><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_champagne.webp" width="1029" height="1631" loading="lazy" alt="Shaded relief map of the Champagne vineyards, clustered around Reims and Épernay in the north with the Côte des Bar in the south-east, vines in deep red">
+   <a class="pin" style="left:44.9%;top:15.1%" href="/champagne/#verzenay">Verzenay</a>
+   <a class="pin" style="left:44.3%;top:20.9%" href="/champagne/#bouzy">Bouzy</a>
+   <a class="pin l" style="left:34.9%;top:22.3%" href="/champagne/#ay">Aÿ</a>
+   <a class="pin l" style="left:37.3%;top:30.8%" href="/champagne/#le-mesnil-sur-oger">Le Mesnil</a>
+   <a class="pin" style="left:63.1%;top:95.1%" href="/champagne/#les-riceys">Les Riceys</a>
+  </div>
+  </figure>
+  <p class="desc">Every wine village from the Montagne de Reims and the Côte des Blancs to the Côte des Bar, split into lieux-dits, on chalk in the Marne and Kimmeridgian marl in the Aube.</p>
+  <ul class="facts"><li><b>17</b>grand cru villages</li><li><b>42</b>premier cru</li><li><b>7,268</b>lieux-dits</li></ul>
+  <div class="cta"><a class="btn" href="/champagne/">Open Champagne</a><a class="ghost" href="/champagne/#le-mesnil-sur-oger">Start with Le Mesnil-sur-Oger</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/alsace/">Alsace</a></h3><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_alsace.webp" width="613" height="1490" loading="lazy" alt="Shaded relief map of the Alsace vineyard, a narrow band along the foot of the Vosges from Wissembourg in the north to Thann in the south, with grands crus in deep red">
+   <a class="pin l s" style="left:92.8%;top:2.4%" href="/alsace/#wissembourg">Wissembourg</a>
+   <a class="pin" style="left:44.9%;top:35.1%" href="/alsace/#marlenheim">Marlenheim</a>
+   <a class="pin" style="left:42.7%;top:51.6%" href="/alsace/#barr">Barr</a>
+   <a class="pin" style="left:28.9%;top:67.9%" href="/alsace/#ribeauville">Ribeauvillé</a>
+   <a class="pin s" style="left:24.7%;top:71.8%" href="/alsace/#kaysersberg-vignoble">Kaysersberg</a>
+   <a class="pin" style="left:26.9%;top:79.3%" href="/alsace/#eguisheim">Eguisheim</a>
+   <a class="pin" style="left:19.2%;top:88.8%" href="/alsace/#guebwiller">Guebwiller</a>
+   <a class="pin" style="left:6.7%;top:97.2%" href="/alsace/#thann">Thann</a>
+  </div>
+  </figure>
+   <p class="desc">All 51 grands crus and the lieux-dits around them, from Wissembourg to Thann, on granite, schist, sandstone, limestone and volcanic rock.</p>
+   <ul class="facts"><li><b>51</b>grands crus</li><li><b>13</b>named areas</li><li><b>3,546</b>lieux-dits</li></ul>
+   <div class="cta"><a class="btn" href="/alsace/">Open Alsace</a><a class="ghost" href="/alsace/#thann/rangen">Start with the Rangen</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/rhone/">Rhône</a></h3><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_rhone.webp" width="639" height="2887" loading="lazy" alt="Shaded relief map of the Rhône crus: a thin band of steep slopes along the river in the north, and a cluster of crus around Châteauneuf-du-Pape, Gigondas and Tavel in the south">
+   <a class="pin" style="left:26.8%;top:3%" href="/rhone/#cote-rotie">Côte-Rôtie</a>
+   <a class="pin" style="left:42%;top:29.6%" href="/rhone/#hermitage">Hermitage</a>
+   <a class="pin s" style="left:38.8%;top:36.6%" href="/rhone/#cornas">Cornas</a>
+   <a class="pin" style="left:90.8%;top:76.2%" href="/rhone/#vinsobres">Vinsobres</a>
+   <a class="pin" style="left:82.7%;top:86.7%" href="/rhone/#gigondas">Gigondas</a>
+   <a class="pin" style="left:52.9%;top:94.6%" href="/rhone/#chateauneuf-du-pape">Châteauneuf</a>
+   <a class="pin l" style="left:11.5%;top:98%" href="/rhone/#tavel">Tavel</a>
+  </div>
+  </figure>
+  <p class="desc">All 17 crus, from the granite and schist terraces of Côte-Rôtie and Hermitage to the rolled pebbles of Châteauneuf-du-Pape and the limestone of Gigondas, split into their lieux-dits.</p>
+  <ul class="facts"><li><b>17</b>crus</li><li><b>2,020</b>lieux-dits</li><li><b>155</b>in Châteauneuf</li></ul>
+  <div class="cta"><a class="btn" href="/rhone/">Open the Rhône</a><a class="ghost" href="/rhone/#hermitage">Start with Hermitage</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/beaujolais/">Beaujolais</a></h3><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_beaujolais.webp" width="1011" height="1647" loading="lazy" alt="Shaded relief map of Beaujolais, with the ten crus in deep red on the hills between Saint-Amour and Brouilly and Beaujolais-Villages in pale pink around them">
+   <a class="pin" style="left:82.2%;top:13.5%" href="/beaujolais/#saint-amour">Saint-Amour</a>
+   <a class="pin l" style="left:75.5%;top:17.5%" href="/beaujolais/#julienas">Juliénas</a>
+   <a class="pin" style="left:77.5%;top:31%" href="/beaujolais/#moulin-a-vent">Moulin-à-Vent</a>
+   <a class="pin l" style="left:58.3%;top:28.5%" href="/beaujolais/#fleurie">Fleurie</a>
+   <a class="pin" style="left:66%;top:49.2%" href="/beaujolais/#morgon">Morgon</a>
+   <a class="pin l" style="left:51.9%;top:57%" href="/beaujolais/#cote-de-brouilly">Côte de Brouilly</a>
+  </div>
+  </figure>
+  <p class="desc">All ten crus, from Saint-Amour to Brouilly, split into their lieux-dits, with Beaujolais-Villages around them. Most sit on pink granite; Mont Brouilly and the Côte du Py are hard blue stone.</p>
+  <ul class="facts"><li><b>10</b>crus</li><li><b>596</b>lieux-dits</li><li><b>70%</b>on granite</li></ul>
+  <div class="cta"><a class="btn" href="/beaujolais/">Open Beaujolais</a><a class="ghost" href="/beaujolais/#morgon">Start with Morgon</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/loire/">Loire</a></h3><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_loire.webp" width="2492" height="782" loading="lazy" alt="Shaded relief map of the Loire appellations, from Savennières and the Layon in the west through Chinon and Vouvray to Sancerre and Pouilly in the east, vineyards in deep red">
+   <a class="pin" style="left:5.3%;top:46.5%" href="/loire/#savennieres">Savennières</a>
+   <a class="pin" style="left:30.7%;top:80.7%" href="/loire/#chinon">Chinon</a>
+   <a class="pin" style="left:42.8%;top:47.6%" href="/loire/#vouvray">Vouvray</a>
+   <a class="pin l" style="left:92%;top:57.3%" href="/loire/#sancerre">Sancerre</a>
+  </div>
+  </figure>
+  <p class="desc">Eighteen appellations from Sancerre to Savennières, split into lieux-dits: Kimmeridgian marl and flint upstream, tuffeau in Touraine and Saumur, and the old schists of Anjou.</p>
+  <ul class="facts"><li><b>18</b>appellations</li><li><b>5,100</b>lieux-dits</li><li><b>1</b>grand cru</li></ul>
+  <div class="cta"><a class="btn" href="/loire/">Open the Loire</a><a class="ghost" href="/loire/#sancerre">Start with Sancerre</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/jura/">Jura</a></h3><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_jura.webp" width="897" height="1531" loading="lazy" alt="Shaded relief map of the Jura vineyards, a long band at the foot of the mountains from Arbois in the north to the southern Côtes du Jura, vines in deep red">
+   <a class="pin" style="left:69%;top:26.4%" href="/jura/#arbois">Arbois</a>
+   <a class="pin" style="left:50%;top:43.2%" href="/jura/#chateau-chalon">Château-Chalon</a>
+   <a class="pin l" style="left:36.8%;top:50.8%" href="/jura/#l-etoile">L'Étoile</a>
+  </div>
+  </figure>
+  <p class="desc">Arbois, Château-Chalon, L'Étoile and the Côtes du Jura, split into lieux-dits along the foot of the mountains, mostly on Lias and Keuper marls below limestone cliffs.</p>
+  <ul class="facts"><li><b>5</b>appellations</li><li><b>2,690</b>lieux-dits</li><li><b>94 ha</b>Château-Chalon</li></ul>
+  <div class="cta"><a class="btn" href="/jura/">Open the Jura</a><a class="ghost" href="/jura/#chateau-chalon">Start with Château-Chalon</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/savoie/">Savoie and Bugey</a></h3><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_savoie.webp" width="1603" height="1832" loading="lazy" alt="Shaded relief map of Savoie and Bugey, vines in deep red in patches from the shores of Lake Geneva down to the valleys around Chambéry and the hills of the Ain">
+   <a class="pin" style="left:55.9%;top:93.5%" href="/savoie/#apremont">Apremont</a>
+   <a class="pin l" style="left:45.4%;top:54.7%" href="/savoie/#chautagne">Chautagne</a>
+   <a class="pin l" style="left:81.9%;top:11.8%" href="/savoie/#crepy">Crépy</a>
+  </div>
+  </figure>
+  <p class="desc">Vin de Savoie and its crus, from Apremont and Chignin-Bergeron to Crépy, plus Seyssel and Bugey, split into lieux-dits on Alpine limestone, molasse and glacial moraine.</p>
+  <ul class="facts"><li><b>27</b>appellations and crus</li><li><b>3,582</b>lieux-dits</li><li><b>16</b>Vin de Savoie crus</li></ul>
+  <div class="cta"><a class="btn" href="/savoie/">Open Savoie and Bugey</a><a class="ghost" href="/savoie/#chignin-bergeron">Start with Chignin-Bergeron</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/corsica/">Corsica</a></h3><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_corsica.webp" width="1078" height="2240" loading="lazy" alt="Shaded relief map of Corsica, the appellations in deep red around the coast from the Cap Corse and Patrimonio to Ajaccio, Sartène and Porto-Vecchio">
+   <a class="pin" style="left:59.6%;top:21.4%" href="/corsica/#patrimonio">Patrimonio</a>
+   <a class="pin l" style="left:34.2%;top:71.8%" href="/corsica/#ajaccio">Ajaccio</a>
+   <a class="pin l" style="left:67.5%;top:93.3%" href="/corsica/#porto-vecchio">Porto-Vecchio</a>
+  </div>
+  </figure>
+  <p class="desc">Patrimonio, Ajaccio, Muscat du Cap Corse and Vin de Corse with its five named areas, split into lieux-dits on the island's granite and alpine schist.</p>
+  <ul class="facts"><li><b>9</b>appellations</li><li><b>5,170</b>lieux-dits</li><li><b>5</b>named Vin de Corse areas</li></ul>
+  <div class="cta"><a class="btn" href="/corsica/">Open Corsica</a><a class="ghost" href="/corsica/#patrimonio">Start with Patrimonio</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/south/">South of France</a></h3><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_south.webp" width="1100" height="689" loading="lazy" alt="Shaded relief map of the southern French appellations, from Collioure and Maury in Roussillon through the Languedoc to Bandol and Palette in Provence, vineyard land in deep red">
+   <a class="pin" style="left:40.7%;top:11.9%" href="/south/#pic-saint-loup">Pic Saint-Loup</a>
+   <a class="pin l" style="left:20.1%;top:27.5%" href="/south/#faugeres">Faugères</a>
+   <a class="pin" style="left:18.3%;top:52.0%" href="/south/#la-clape">La Clape</a>
+   <a class="pin" style="left:18.1%;top:96.2%" href="/south/#collioure-and-banyuls">Collioure</a>
+   <a class="pin l" style="left:88.2%;top:28.6%" href="/south/#palette">Palette</a>
+   <a class="pin l" style="left:97%;top:48.1%" href="/south/#bandol">Bandol</a>
+  </div>
+  </figure>
+  <p class="desc">Bandol and Palette in Provence, the Languedoc crus from Pic Saint-Loup to La Clape, and Collioure, Banyuls and Maury in Roussillon, split into lieux-dits, on schist, limestone and marl.</p>
+  <ul class="facts"><li><b>12</b>appellations</li><li><b>4,500</b>lieux-dits</li><li><b>3</b>regions</li></ul>
+  <div class="cta"><a class="btn" href="/south/">Open the South</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/southwest/">South-West France</a></h3><span class="country">France</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_southwest.webp" width="1100" height="709" loading="lazy" alt="Shaded relief map of South-West France: Cahors on the Lot in the north-east, and Madiran, Jurançon and Irouléguy towards the Pyrenees, vineyard land in deep red">
+   <a class="pin l" style="left:90.3%;top:9.0%" href="/southwest/#cahors">Cahors</a>
+   <a class="pin" style="left:42.2%;top:72.9%" href="/southwest/#madiran">Madiran</a>
+   <a class="pin" style="left:29.5%;top:91.0%" href="/southwest/#jurancon">Jurançon</a>
+   <a class="pin" style="left:4.1%;top:92.9%" href="/southwest/#irouleguy">Irouléguy</a>
+  </div>
+  </figure>
+  <p class="desc">Cahors, Madiran, Jurançon and Irouléguy, split into lieux-dits: the Lot's gravel terraces and limestone causse, Madiran's clay and pebbles, and the conglomerates and flysch of the Pyrenean foothills.</p>
+  <ul class="facts"><li><b>4</b>appellations</li><li><b>4,200</b>lieux-dits</li><li><b>21,000 ha</b>Cahors</li></ul>
+  <div class="cta"><a class="btn" href="/southwest/">Open the South-West</a></div>
+ </article>
+ </div>
+</section>
+<section class="cgroup" id="atlases-italy" aria-labelledby="atlases-italy-h">
+ <h2 class="ch" id="atlases-italy-h">Italy<small>3 atlases</small></h2>
+ <div class="atlases">
+ <article class="region">
+  <div class="rh"><h3><a href="/piedmont/">Piedmont</a></h3><span class="country">Italy</span></div>
   <figure class="map">
   <div class="inner">
    <img src="hero_piedmont.webp" width="1335" height="1726" alt="Shaded relief map of Piedmont's wine appellations, with registered vineyards in deep red, thickest in the Langhe, Roero and Monferrato hills">
@@ -207,7 +432,7 @@ footer a{color:var(--ink)}
    <div class="cta"><a class="btn" href="/piedmont/">Open Piedmont</a><a class="ghost" href="/piedmont/#barolo">Start with Barolo</a></div>
  </article>
  <article class="region">
-  <div class="rh"><h2><a href="/tuscany/">Tuscany</a></h2><span class="country">Italy</span></div>
+  <div class="rh"><h3><a href="/tuscany/">Tuscany</a></h3><span class="country">Italy</span></div>
   <figure class="map">
   <div class="inner">
    <img src="hero_tuscany.webp" width="1006" height="856" loading="lazy" alt="Shaded relief map of Tuscany's great appellations, with every registered vineyard in deep red: Chianti Classico in the centre, Carmignano to the north, San Gimignano to the west, Bolgheri on the coast and Montalcino and Montepulciano to the south">
@@ -224,7 +449,7 @@ footer a{color:var(--ink)}
   <div class="cta"><a class="btn" href="/tuscany/">Open Tuscany</a><a class="ghost" href="/tuscany/#brunello-di-montalcino">Start with Montalcino</a></div>
  </article>
  <article class="region">
-  <div class="rh"><h2><a href="/alto-adige/">Alto Adige</a></h2><span class="country">Italy</span></div>
+  <div class="rh"><h3><a href="/alto-adige/">Alto Adige</a></h3><span class="country">Italy</span></div>
   <figure class="map">
   <div class="inner">
    <img src="hero_alto-adige.webp" width="1581" height="1420" loading="lazy" alt="Shaded relief map of Alto Adige (Südtirol), the official vineyard sites in deep red along the Adige valley from Salurn to Meran, into the Vinschgau and up the Eisack valley to Brixen">
@@ -237,245 +462,13 @@ footer a{color:var(--ink)}
   <ul class="facts"><li><b>86</b>official sites</li><li><b>85</b>named vineyards</li><li><b>7</b>wine areas</li></ul>
   <div class="cta"><a class="btn" href="/alto-adige/">Open Alto Adige</a><a class="ghost" href="/alto-adige/#unterland/mazon">Start with Mazon</a></div>
  </article>
+ </div>
+</section>
+<section class="cgroup" id="atlases-germany" aria-labelledby="atlases-germany-h">
+ <h2 class="ch" id="atlases-germany-h">Germany<small>8 atlases</small></h2>
+ <div class="atlases">
  <article class="region">
-  <div class="rh"><h2><a href="/burgundy/">Burgundy</a></h2><span class="country">France</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_burgundy.webp" width="1347" height="1991" loading="lazy" alt="Shaded relief map of Burgundy's appellations, with classified climats in deep red from Chablis in the north-west down the Côte d'Or to the Mâconnais">
-   <a class="pin" style="left:29.7%;top:10.8%" href="/burgundy/#chablis">Chablis</a>
-   <a class="pin s" style="left:21.7%;top:17.3%" href="/burgundy/#irancy">Irancy</a>
-   <a class="pin l" style="left:94.5%;top:47.6%" href="/burgundy/#vosne-romanee">Vosne-Romanée</a>
-   <a class="pin l" style="left:84.4%;top:57.9%" href="/burgundy/#meursault">Meursault</a>
-   <a class="pin l" style="left:82%;top:65.5%" href="/burgundy/#mercurey">Mercurey</a>
-   <a class="pin l" style="left:84%;top:96%" href="/burgundy/#pouilly-fuisse">Pouilly-Fuissé</a>
-  </div>
-  </figure>
-   <p class="desc">Every climat from Chablis down the Côte d'Or to the Mâconnais, from the grands crus to the village plots around them, with the rock beneath each.</p>
-   <ul class="facts"><li><b>54</b>appellations</li><li><b>33</b>grands crus</li><li><b>644</b>premiers crus</li></ul>
-   <div class="cta"><a class="btn" href="/burgundy/">Open Burgundy</a><a class="ghost" href="/burgundy/#vosne-romanee">Start with Vosne-Romanée</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/bordeaux/">Bordeaux</a></h2><span class="country">France</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_bordeaux.webp" width="1083" height="1520" loading="lazy" alt="Shaded relief map of Bordeaux's great appellations: the Médoc communes along the Gironde, Pessac-Léognan and Sauternes to the south, and Saint-Émilion, Pomerol and Fronsac on the right bank, vineyards in deep red">
-   <a class="pin" style="left:12.4%;top:10.7%" href="/bordeaux/#pauillac">Pauillac</a>
-   <a class="pin" style="left:24.1%;top:33.7%" href="/bordeaux/#margaux">Margaux</a>
-   <a class="pin" style="left:38%;top:71.9%" href="/bordeaux/#pessac-leognan">Pessac-Léognan</a>
-   <a class="pin" style="left:60.4%;top:87.5%" href="/bordeaux/#sauternes">Sauternes</a>
-   <a class="pin l" style="left:80.6%;top:47.3%" href="/bordeaux/#pomerol">Pomerol</a>
-   <a class="pin l" style="left:92.2%;top:53%" href="/bordeaux/#saint-emilion">Saint-Émilion</a>
-  </div>
-  </figure>
-  <p class="desc">Fourteen appellations from Saint-Estèphe to Sauternes and Pomerol, split into lieux-dits: the gravel terraces of the left bank, and the limestone plateau and clays of the right.</p>
-  <ul class="facts"><li><b>14</b>appellations</li><li><b>3,300</b>lieux-dits</li><li><b>7,100 ha</b>Saint-Émilion</li></ul>
-  <div class="cta"><a class="btn" href="/bordeaux/">Open Bordeaux</a><a class="ghost" href="/bordeaux/#pauillac">Start with Pauillac</a></div>
- </article>
-<article class="region">
-  <div class="rh"><h2><a href="/champagne/">Champagne</a></h2><span class="country">France</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_champagne.webp" width="1029" height="1631" loading="lazy" alt="Shaded relief map of the Champagne vineyards, clustered around Reims and Épernay in the north with the Côte des Bar in the south-east, vines in deep red">
-   <a class="pin" style="left:44.9%;top:15.1%" href="/champagne/#verzenay">Verzenay</a>
-   <a class="pin" style="left:44.3%;top:20.9%" href="/champagne/#bouzy">Bouzy</a>
-   <a class="pin l" style="left:34.9%;top:22.3%" href="/champagne/#ay">Aÿ</a>
-   <a class="pin l" style="left:37.3%;top:30.8%" href="/champagne/#le-mesnil-sur-oger">Le Mesnil</a>
-   <a class="pin" style="left:63.1%;top:95.1%" href="/champagne/#les-riceys">Les Riceys</a>
-  </div>
-  </figure>
-  <p class="desc">Every wine village from the Montagne de Reims and the Côte des Blancs to the Côte des Bar, split into lieux-dits, on chalk in the Marne and Kimmeridgian marl in the Aube.</p>
-  <ul class="facts"><li><b>17</b>grand cru villages</li><li><b>42</b>premier cru</li><li><b>7,268</b>lieux-dits</li></ul>
-  <div class="cta"><a class="btn" href="/champagne/">Open Champagne</a><a class="ghost" href="/champagne/#le-mesnil-sur-oger">Start with Le Mesnil-sur-Oger</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/alsace/">Alsace</a></h2><span class="country">France</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_alsace.webp" width="613" height="1490" loading="lazy" alt="Shaded relief map of the Alsace vineyard, a narrow band along the foot of the Vosges from Wissembourg in the north to Thann in the south, with grands crus in deep red">
-   <a class="pin l s" style="left:92.8%;top:2.4%" href="/alsace/#wissembourg">Wissembourg</a>
-   <a class="pin" style="left:44.9%;top:35.1%" href="/alsace/#marlenheim">Marlenheim</a>
-   <a class="pin" style="left:42.7%;top:51.6%" href="/alsace/#barr">Barr</a>
-   <a class="pin" style="left:28.9%;top:67.9%" href="/alsace/#ribeauville">Ribeauvillé</a>
-   <a class="pin s" style="left:24.7%;top:71.8%" href="/alsace/#kaysersberg-vignoble">Kaysersberg</a>
-   <a class="pin" style="left:26.9%;top:79.3%" href="/alsace/#eguisheim">Eguisheim</a>
-   <a class="pin" style="left:19.2%;top:88.8%" href="/alsace/#guebwiller">Guebwiller</a>
-   <a class="pin" style="left:6.7%;top:97.2%" href="/alsace/#thann">Thann</a>
-  </div>
-  </figure>
-   <p class="desc">All 51 grands crus and the lieux-dits around them, from Wissembourg to Thann, on granite, schist, sandstone, limestone and volcanic rock.</p>
-   <ul class="facts"><li><b>51</b>grands crus</li><li><b>13</b>named areas</li><li><b>3,546</b>lieux-dits</li></ul>
-   <div class="cta"><a class="btn" href="/alsace/">Open Alsace</a><a class="ghost" href="/alsace/#thann/rangen">Start with the Rangen</a></div>
- </article>
-
- <article class="region">
-  <div class="rh"><h2><a href="/rhone/">Rhône</a></h2><span class="country">France</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_rhone.webp" width="639" height="2887" loading="lazy" alt="Shaded relief map of the Rhône crus: a thin band of steep slopes along the river in the north, and a cluster of crus around Châteauneuf-du-Pape, Gigondas and Tavel in the south">
-   <a class="pin" style="left:26.8%;top:3%" href="/rhone/#cote-rotie">Côte-Rôtie</a>
-   <a class="pin" style="left:42%;top:29.6%" href="/rhone/#hermitage">Hermitage</a>
-   <a class="pin s" style="left:38.8%;top:36.6%" href="/rhone/#cornas">Cornas</a>
-   <a class="pin" style="left:90.8%;top:76.2%" href="/rhone/#vinsobres">Vinsobres</a>
-   <a class="pin" style="left:82.7%;top:86.7%" href="/rhone/#gigondas">Gigondas</a>
-   <a class="pin" style="left:52.9%;top:94.6%" href="/rhone/#chateauneuf-du-pape">Châteauneuf</a>
-   <a class="pin l" style="left:11.5%;top:98%" href="/rhone/#tavel">Tavel</a>
-  </div>
-  </figure>
-  <p class="desc">All 17 crus, from the granite and schist terraces of Côte-Rôtie and Hermitage to the rolled pebbles of Châteauneuf-du-Pape and the limestone of Gigondas, split into their lieux-dits.</p>
-  <ul class="facts"><li><b>17</b>crus</li><li><b>2,020</b>lieux-dits</li><li><b>155</b>in Châteauneuf</li></ul>
-  <div class="cta"><a class="btn" href="/rhone/">Open the Rhône</a><a class="ghost" href="/rhone/#hermitage">Start with Hermitage</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/beaujolais/">Beaujolais</a></h2><span class="country">France</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_beaujolais.webp" width="1011" height="1647" loading="lazy" alt="Shaded relief map of Beaujolais, with the ten crus in deep red on the hills between Saint-Amour and Brouilly and Beaujolais-Villages in pale pink around them">
-   <a class="pin" style="left:82.2%;top:13.5%" href="/beaujolais/#saint-amour">Saint-Amour</a>
-   <a class="pin l" style="left:75.5%;top:17.5%" href="/beaujolais/#julienas">Juliénas</a>
-   <a class="pin" style="left:77.5%;top:31%" href="/beaujolais/#moulin-a-vent">Moulin-à-Vent</a>
-   <a class="pin l" style="left:58.3%;top:28.5%" href="/beaujolais/#fleurie">Fleurie</a>
-   <a class="pin" style="left:66%;top:49.2%" href="/beaujolais/#morgon">Morgon</a>
-   <a class="pin l" style="left:51.9%;top:57%" href="/beaujolais/#cote-de-brouilly">Côte de Brouilly</a>
-  </div>
-  </figure>
-  <p class="desc">All ten crus, from Saint-Amour to Brouilly, split into their lieux-dits, with Beaujolais-Villages around them. Most sit on pink granite; Mont Brouilly and the Côte du Py are hard blue stone.</p>
-  <ul class="facts"><li><b>10</b>crus</li><li><b>596</b>lieux-dits</li><li><b>70%</b>on granite</li></ul>
-  <div class="cta"><a class="btn" href="/beaujolais/">Open Beaujolais</a><a class="ghost" href="/beaujolais/#morgon">Start with Morgon</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/loire/">Loire</a></h2><span class="country">France</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_loire.webp" width="2492" height="782" loading="lazy" alt="Shaded relief map of the Loire appellations, from Savennières and the Layon in the west through Chinon and Vouvray to Sancerre and Pouilly in the east, vineyards in deep red">
-   <a class="pin" style="left:5.3%;top:46.5%" href="/loire/#savennieres">Savennières</a>
-   <a class="pin" style="left:30.7%;top:80.7%" href="/loire/#chinon">Chinon</a>
-   <a class="pin" style="left:42.8%;top:47.6%" href="/loire/#vouvray">Vouvray</a>
-   <a class="pin l" style="left:92%;top:57.3%" href="/loire/#sancerre">Sancerre</a>
-  </div>
-  </figure>
-  <p class="desc">Eighteen appellations from Sancerre to Savennières, split into lieux-dits: Kimmeridgian marl and flint upstream, tuffeau in Touraine and Saumur, and the old schists of Anjou.</p>
-  <ul class="facts"><li><b>18</b>appellations</li><li><b>5,100</b>lieux-dits</li><li><b>1</b>grand cru</li></ul>
-  <div class="cta"><a class="btn" href="/loire/">Open the Loire</a><a class="ghost" href="/loire/#sancerre">Start with Sancerre</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/jura/">Jura</a></h2><span class="country">France</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_jura.webp" width="897" height="1531" loading="lazy" alt="Shaded relief map of the Jura vineyards, a long band at the foot of the mountains from Arbois in the north to the southern Côtes du Jura, vines in deep red">
-   <a class="pin" style="left:69%;top:26.4%" href="/jura/#arbois">Arbois</a>
-   <a class="pin" style="left:50%;top:43.2%" href="/jura/#chateau-chalon">Château-Chalon</a>
-   <a class="pin l" style="left:36.8%;top:50.8%" href="/jura/#l-etoile">L'Étoile</a>
-  </div>
-  </figure>
-  <p class="desc">Arbois, Château-Chalon, L'Étoile and the Côtes du Jura, split into lieux-dits along the foot of the mountains, mostly on Lias and Keuper marls below limestone cliffs.</p>
-  <ul class="facts"><li><b>5</b>appellations</li><li><b>2,690</b>lieux-dits</li><li><b>94 ha</b>Château-Chalon</li></ul>
-  <div class="cta"><a class="btn" href="/jura/">Open the Jura</a><a class="ghost" href="/jura/#chateau-chalon">Start with Château-Chalon</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/savoie/">Savoie and Bugey</a></h2><span class="country">France</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_savoie.webp" width="1603" height="1832" loading="lazy" alt="Shaded relief map of Savoie and Bugey, vines in deep red in patches from the shores of Lake Geneva down to the valleys around Chambéry and the hills of the Ain">
-   <a class="pin" style="left:55.9%;top:93.5%" href="/savoie/#apremont">Apremont</a>
-   <a class="pin l" style="left:45.4%;top:54.7%" href="/savoie/#chautagne">Chautagne</a>
-   <a class="pin l" style="left:81.9%;top:11.8%" href="/savoie/#crepy">Crépy</a>
-  </div>
-  </figure>
-  <p class="desc">Vin de Savoie and its crus, from Apremont and Chignin-Bergeron to Crépy, plus Seyssel and Bugey, split into lieux-dits on Alpine limestone, molasse and glacial moraine.</p>
-  <ul class="facts"><li><b>27</b>appellations and crus</li><li><b>3,582</b>lieux-dits</li><li><b>16</b>Vin de Savoie crus</li></ul>
-  <div class="cta"><a class="btn" href="/savoie/">Open Savoie and Bugey</a><a class="ghost" href="/savoie/#chignin-bergeron">Start with Chignin-Bergeron</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/corsica/">Corsica</a></h2><span class="country">France</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_corsica.webp" width="1078" height="2240" loading="lazy" alt="Shaded relief map of Corsica, the appellations in deep red around the coast from the Cap Corse and Patrimonio to Ajaccio, Sartène and Porto-Vecchio">
-   <a class="pin" style="left:59.6%;top:21.4%" href="/corsica/#patrimonio">Patrimonio</a>
-   <a class="pin l" style="left:34.2%;top:71.8%" href="/corsica/#ajaccio">Ajaccio</a>
-   <a class="pin l" style="left:67.5%;top:93.3%" href="/corsica/#porto-vecchio">Porto-Vecchio</a>
-  </div>
-  </figure>
-  <p class="desc">Patrimonio, Ajaccio, Muscat du Cap Corse and Vin de Corse with its five named areas, split into lieux-dits on the island's granite and alpine schist.</p>
-  <ul class="facts"><li><b>9</b>appellations</li><li><b>5,170</b>lieux-dits</li><li><b>5</b>named Vin de Corse areas</li></ul>
-  <div class="cta"><a class="btn" href="/corsica/">Open Corsica</a><a class="ghost" href="/corsica/#patrimonio">Start with Patrimonio</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/south/">South of France</a></h2><span class="country">France</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_south.webp" width="1100" height="689" loading="lazy" alt="Shaded relief map of the southern French appellations, from Collioure and Maury in Roussillon through the Languedoc to Bandol and Palette in Provence, vineyard land in deep red">
-   <a class="pin" style="left:40.7%;top:11.9%" href="/south/#pic-saint-loup">Pic Saint-Loup</a>
-   <a class="pin l" style="left:20.1%;top:27.5%" href="/south/#faugeres">Faugères</a>
-   <a class="pin" style="left:18.3%;top:52.0%" href="/south/#la-clape">La Clape</a>
-   <a class="pin" style="left:18.1%;top:96.2%" href="/south/#collioure-and-banyuls">Collioure</a>
-   <a class="pin l" style="left:88.2%;top:28.6%" href="/south/#palette">Palette</a>
-   <a class="pin l" style="left:97%;top:48.1%" href="/south/#bandol">Bandol</a>
-  </div>
-  </figure>
-  <p class="desc">Bandol and Palette in Provence, the Languedoc crus from Pic Saint-Loup to La Clape, and Collioure, Banyuls and Maury in Roussillon, split into lieux-dits, on schist, limestone and marl.</p>
-  <ul class="facts"><li><b>12</b>appellations</li><li><b>4,500</b>lieux-dits</li><li><b>3</b>regions</li></ul>
-  <div class="cta"><a class="btn" href="/south/">Open the South</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/southwest/">South-West France</a></h2><span class="country">France</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_southwest.webp" width="1100" height="709" loading="lazy" alt="Shaded relief map of South-West France: Cahors on the Lot in the north-east, and Madiran, Jurançon and Irouléguy towards the Pyrenees, vineyard land in deep red">
-   <a class="pin l" style="left:90.3%;top:9.0%" href="/southwest/#cahors">Cahors</a>
-   <a class="pin" style="left:42.2%;top:72.9%" href="/southwest/#madiran">Madiran</a>
-   <a class="pin" style="left:29.5%;top:91.0%" href="/southwest/#jurancon">Jurançon</a>
-   <a class="pin" style="left:4.1%;top:92.9%" href="/southwest/#irouleguy">Irouléguy</a>
-  </div>
-  </figure>
-  <p class="desc">Cahors, Madiran, Jurançon and Irouléguy, split into lieux-dits: the Lot's gravel terraces and limestone causse, Madiran's clay and pebbles, and the conglomerates and flysch of the Pyrenean foothills.</p>
-  <ul class="facts"><li><b>4</b>appellations</li><li><b>4,200</b>lieux-dits</li><li><b>21,000 ha</b>Cahors</li></ul>
-  <div class="cta"><a class="btn" href="/southwest/">Open the South-West</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/ahr/">Ahr</a></h2><span class="country">Germany</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_ahr.webp" width="1256" height="577" loading="lazy" alt="Shaded relief map of the narrow, winding Ahr valley, with its single vineyards in deep red on the steep slopes">
-   <a class="pin l" style="left:23.8%;top:58.8%" href="/ahr/#mayschoss/monchberg">Mönchberg</a>
-   <a class="pin" style="left:45.7%;top:45.0%" href="/ahr/#ahrweiler/krauterberg">Kräuterberg</a>
-   <a class="pin" style="left:65.7%;top:26.9%" href="/ahr/#bad-neuenahr/sonnenberg">Sonnenberg</a>
-  </div>
-  </figure>
-  <p class="desc">All 38 official single vineyards of the Ahr, a narrow slate valley where Spätburgunder grows on slopes of nearly 60%, from Heimersheim to Altenahr.</p>
-  <ul class="facts"><li><b>38</b>Einzellagen</li><li><b>33%</b>average slope</li><li><b>7</b>villages</li></ul>
-  <div class="cta"><a class="btn" href="/ahr/">Open the Ahr</a><a class="ghost" href="/ahr/#ahrweiler/krauterberg">Start with the Kräuterberg</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/bergstrasse/">Hessische Bergstraße</a></h2><span class="country">Germany</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_bergstrasse.webp" width="962" height="1167" loading="lazy" alt="Shaded relief map of the Hessische Bergstraße, a thin strip of vineyards in deep red on the edge of the Odenwald, with the Umstadt vineyards to the north-east">
-   <a class="pin" style="left:7.2%;top:63.3%" href="/bergstrasse/#rott/steingeroll">Steingeröll</a>
-   <a class="pin" style="left:10.8%;top:72.9%" href="/bergstrasse/#wolfsmagen/kalkgasse">Kalkgasse</a>
-   <a class="pin" style="left:11.8%;top:82.9%" href="/bergstrasse/#schlossberg/centgericht">Centgericht</a>
-   <a class="pin l" style="left:87.5%;top:14.2%" href="/bergstrasse/#odenwalder-weininsel/steingeruck">Steingerück</a>
-  </div>
-  </figure>
-  <p class="desc">All 22 single vineyards of one of Germany's smallest wine regions, on the granite edge of the Odenwald from Zwingenberg to Heppenheim, with what is planted in each.</p>
-  <ul class="facts"><li><b>22</b>Einzellagen</li><li><b>463</b>ha planted</li><li><b>340</b>million years: granite</li></ul>
-  <div class="cta"><a class="btn" href="/bergstrasse/">Open the Bergstraße</a><a class="ghost" href="/bergstrasse/#schlossberg/centgericht">Start with the Centgericht</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/mittelrhein/">Mittelrhein</a></h2><span class="country">Germany</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_mittelrhein.webp" width="691" height="1051" loading="lazy" alt="Shaded relief map of the Rhine gorge from Bingen to Koblenz and on to Unkel, with its single vineyards in deep red">
-   <a class="pin l" style="left:58.6%;top:56.2%" href="/mittelrhein/#gedeonseck/feuerlay">Feuerlay</a>
-   <a class="pin l" style="left:74.5%;top:76.6%" href="/mittelrhein/#schloss-schonburg/olsberg">Ölsberg</a>
-   <a class="pin" style="left:81.9%;top:83.6%" href="/mittelrhein/#schloss-stahleck/hahn">Hahn</a>
-  </div>
-  </figure>
-  <p class="desc">All 95 official single vineyards of the Rhine gorge, from Bacharach past the Loreley to Boppard and beyond Koblenz, on terraces of Devonian slate.</p>
-  <ul class="facts"><li><b>95</b>Einzellagen</li><li><b>43%</b>average slope</li><li><b>430</b>ha of registered vines</li></ul>
-  <div class="cta"><a class="btn" href="/mittelrhein/">Open the Mittelrhein</a><a class="ghost" href="/mittelrhein/#schloss-stahleck/hahn">Start with the Bacharacher Hahn</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/mosel/">Mosel</a></h2><span class="country">Germany</span></div>
+  <div class="rh"><h3><a href="/mosel/">Mosel</a></h3><span class="country">Germany</span></div>
   <figure class="map">
   <div class="inner">
    <img src="hero_mosel.webp" width="1021" height="1009" loading="lazy" alt="Shaded relief map of the Mosel, Saar and Ruwer, the river winding from the Luxembourg border in the south-west to Koblenz in the north-east, with the single vineyards in deep red on the steep bends">
@@ -492,36 +485,7 @@ footer a{color:var(--ink)}
   <div class="cta"><a class="btn" href="/mosel/">Open the Mosel</a><a class="ghost" href="/mosel/#mittelmosel/doctor">Start with the Doctor</a></div>
  </article>
  <article class="region">
-  <div class="rh"><h2><a href="/nahe/">Nahe</a></h2><span class="country">Germany</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_nahe.webp" width="846" height="910" loading="lazy" alt="Shaded relief map of the Nahe valley and its side valleys, with the single vineyards in deep red">
-   <a class="pin" style="left:19.0%;top:57.5%" href="/nahe/#paradiesgarten/halenberg">Halenberg</a>
-   <a class="pin l" style="left:54.7%;top:58.1%" href="/nahe/#burgweg/hermannshohle">Hermannshöhle</a>
-   <a class="pin" style="left:69.4%;top:51.0%" href="/nahe/#burgweg/bastei">Bastei</a>
-   <a class="pin l" style="left:78.8%;top:15.8%" href="/nahe/#schlosskapelle/goldloch">Goldloch</a>
-  </div>
-  </figure>
-  <p class="desc">All 251 official single vineyards of the Nahe, from Monzingen down to the Rhine at Bingerbrück, on a patchwork of red sandstone, volcanic rock and slate.</p>
-  <ul class="facts"><li><b>251</b>Einzellagen</li><li><b>22%</b>average slope</li><li><b>6</b>Großlagen</li></ul>
-  <div class="cta"><a class="btn" href="/nahe/">Open the Nahe</a><a class="ghost" href="/nahe/#burgweg/hermannshohle">Start with the Hermannshöhle</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/pfalz/">Pfalz</a></h2><span class="country">Germany</span></div>
-  <figure class="map">
-  <div class="inner">
-   <img src="hero_pfalz.webp" width="546" height="1061" loading="lazy" alt="Shaded relief map of the Pfalz, a long band of vineyards in deep red along the foot of the Haardt hills from north to south">
-   <a class="pin" style="left:48.9%;top:29.5%" href="/pfalz/#mittelhaardt/saumagen">Saumagen</a>
-   <a class="pin" style="left:52.1%;top:39.1%" href="/pfalz/#mittelhaardt/kirchenstuck-forst-an-der-weinstrasse">Kirchenstück</a>
-   <a class="pin" style="left:20.9%;top:71.8%" href="/pfalz/#sudliche-weinstrasse/kastanienbusch">Kastanienbusch</a>
-  </div>
-  </figure>
-  <p class="desc">All 325 official single vineyards along the Haardt hills, from the Zellertal to the French border, with Forst, Deidesheim and Kallstadt in the Mittelhaardt.</p>
-  <ul class="facts"><li><b>325</b>Einzellagen</li><li><b>23,500</b>ha of registered vines</li><li><b>2</b>Bereiche</li></ul>
-  <div class="cta"><a class="btn" href="/pfalz/">Open the Pfalz</a><a class="ghost" href="/pfalz/#mittelhaardt/kirchenstuck-forst-an-der-weinstrasse">Start with the Kirchenstück</a></div>
- </article>
- <article class="region">
-  <div class="rh"><h2><a href="/rheingau/">Rheingau</a></h2><span class="country">Germany</span></div>
+  <div class="rh"><h3><a href="/rheingau/">Rheingau</a></h3><span class="country">Germany</span></div>
   <figure class="map">
   <div class="inner">
    <img src="hero_rheingau.webp" width="1094" height="375" loading="lazy" alt="Shaded relief map of the Rheingau, the south-facing slopes of the Taunus above the Rhine from Lorch to Hochheim, with its single vineyards in deep red">
@@ -538,7 +502,21 @@ footer a{color:var(--ink)}
   <div class="cta"><a class="btn" href="/rheingau/">Open the Rheingau</a><a class="ghost" href="/rheingau/#kiedrich/grafenberg">Start with the Gräfenberg</a></div>
  </article>
  <article class="region">
-  <div class="rh"><h2><a href="/rheinhessen/">Rheinhessen</a></h2><span class="country">Germany</span></div>
+  <div class="rh"><h3><a href="/pfalz/">Pfalz</a></h3><span class="country">Germany</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_pfalz.webp" width="546" height="1061" loading="lazy" alt="Shaded relief map of the Pfalz, a long band of vineyards in deep red along the foot of the Haardt hills from north to south">
+   <a class="pin" style="left:48.9%;top:29.5%" href="/pfalz/#mittelhaardt/saumagen">Saumagen</a>
+   <a class="pin" style="left:52.1%;top:39.1%" href="/pfalz/#mittelhaardt/kirchenstuck-forst-an-der-weinstrasse">Kirchenstück</a>
+   <a class="pin" style="left:20.9%;top:71.8%" href="/pfalz/#sudliche-weinstrasse/kastanienbusch">Kastanienbusch</a>
+  </div>
+  </figure>
+  <p class="desc">All 325 official single vineyards along the Haardt hills, from the Zellertal to the French border, with Forst, Deidesheim and Kallstadt in the Mittelhaardt.</p>
+  <ul class="facts"><li><b>325</b>Einzellagen</li><li><b>23,500</b>ha of registered vines</li><li><b>2</b>Bereiche</li></ul>
+  <div class="cta"><a class="btn" href="/pfalz/">Open the Pfalz</a><a class="ghost" href="/pfalz/#mittelhaardt/kirchenstuck-forst-an-der-weinstrasse">Start with the Kirchenstück</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/rheinhessen/">Rheinhessen</a></h3><span class="country">Germany</span></div>
   <figure class="map">
   <div class="inner">
    <img src="hero_rheinhessen.webp" width="830" height="994" loading="lazy" alt="Shaded relief map of Rheinhessen, its rolling hills almost covered by single vineyards in deep red">
@@ -553,7 +531,70 @@ footer a{color:var(--ink)}
   <div class="cta"><a class="btn" href="/rheinhessen/">Open Rheinhessen</a><a class="ghost" href="/rheinhessen/#nierstein/pettenthal">Start with the Pettenthal</a></div>
  </article>
  <article class="region">
-  <div class="rh"><h2><a href="/austria/">Austria</a></h2><span class="country">Austria</span></div>
+  <div class="rh"><h3><a href="/nahe/">Nahe</a></h3><span class="country">Germany</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_nahe.webp" width="846" height="910" loading="lazy" alt="Shaded relief map of the Nahe valley and its side valleys, with the single vineyards in deep red">
+   <a class="pin" style="left:19.0%;top:57.5%" href="/nahe/#paradiesgarten/halenberg">Halenberg</a>
+   <a class="pin l" style="left:54.7%;top:58.1%" href="/nahe/#burgweg/hermannshohle">Hermannshöhle</a>
+   <a class="pin" style="left:69.4%;top:51.0%" href="/nahe/#burgweg/bastei">Bastei</a>
+   <a class="pin l" style="left:78.8%;top:15.8%" href="/nahe/#schlosskapelle/goldloch">Goldloch</a>
+  </div>
+  </figure>
+  <p class="desc">All 251 official single vineyards of the Nahe, from Monzingen down to the Rhine at Bingerbrück, on a patchwork of red sandstone, volcanic rock and slate.</p>
+  <ul class="facts"><li><b>251</b>Einzellagen</li><li><b>22%</b>average slope</li><li><b>6</b>Großlagen</li></ul>
+  <div class="cta"><a class="btn" href="/nahe/">Open the Nahe</a><a class="ghost" href="/nahe/#burgweg/hermannshohle">Start with the Hermannshöhle</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/ahr/">Ahr</a></h3><span class="country">Germany</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_ahr.webp" width="1256" height="577" loading="lazy" alt="Shaded relief map of the narrow, winding Ahr valley, with its single vineyards in deep red on the steep slopes">
+   <a class="pin l" style="left:23.8%;top:58.8%" href="/ahr/#mayschoss/monchberg">Mönchberg</a>
+   <a class="pin" style="left:45.7%;top:45.0%" href="/ahr/#ahrweiler/krauterberg">Kräuterberg</a>
+   <a class="pin" style="left:65.7%;top:26.9%" href="/ahr/#bad-neuenahr/sonnenberg">Sonnenberg</a>
+  </div>
+  </figure>
+  <p class="desc">All 38 official single vineyards of the Ahr, a narrow slate valley where Spätburgunder grows on slopes of nearly 60%, from Heimersheim to Altenahr.</p>
+  <ul class="facts"><li><b>38</b>Einzellagen</li><li><b>33%</b>average slope</li><li><b>7</b>villages</li></ul>
+  <div class="cta"><a class="btn" href="/ahr/">Open the Ahr</a><a class="ghost" href="/ahr/#ahrweiler/krauterberg">Start with the Kräuterberg</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/mittelrhein/">Mittelrhein</a></h3><span class="country">Germany</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_mittelrhein.webp" width="691" height="1051" loading="lazy" alt="Shaded relief map of the Rhine gorge from Bingen to Koblenz and on to Unkel, with its single vineyards in deep red">
+   <a class="pin l" style="left:58.6%;top:56.2%" href="/mittelrhein/#gedeonseck/feuerlay">Feuerlay</a>
+   <a class="pin l" style="left:74.5%;top:76.6%" href="/mittelrhein/#schloss-schonburg/olsberg">Ölsberg</a>
+   <a class="pin" style="left:81.9%;top:83.6%" href="/mittelrhein/#schloss-stahleck/hahn">Hahn</a>
+  </div>
+  </figure>
+  <p class="desc">All 95 official single vineyards of the Rhine gorge, from Bacharach past the Loreley to Boppard and beyond Koblenz, on terraces of Devonian slate.</p>
+  <ul class="facts"><li><b>95</b>Einzellagen</li><li><b>43%</b>average slope</li><li><b>430</b>ha of registered vines</li></ul>
+  <div class="cta"><a class="btn" href="/mittelrhein/">Open the Mittelrhein</a><a class="ghost" href="/mittelrhein/#schloss-stahleck/hahn">Start with the Bacharacher Hahn</a></div>
+ </article>
+ <article class="region">
+  <div class="rh"><h3><a href="/bergstrasse/">Hessische Bergstraße</a></h3><span class="country">Germany</span></div>
+  <figure class="map">
+  <div class="inner">
+   <img src="hero_bergstrasse.webp" width="962" height="1167" loading="lazy" alt="Shaded relief map of the Hessische Bergstraße, a thin strip of vineyards in deep red on the edge of the Odenwald, with the Umstadt vineyards to the north-east">
+   <a class="pin" style="left:7.2%;top:63.3%" href="/bergstrasse/#rott/steingeroll">Steingeröll</a>
+   <a class="pin" style="left:10.8%;top:72.9%" href="/bergstrasse/#wolfsmagen/kalkgasse">Kalkgasse</a>
+   <a class="pin" style="left:11.8%;top:82.9%" href="/bergstrasse/#schlossberg/centgericht">Centgericht</a>
+   <a class="pin l" style="left:87.5%;top:14.2%" href="/bergstrasse/#odenwalder-weininsel/steingeruck">Steingerück</a>
+  </div>
+  </figure>
+  <p class="desc">All 22 single vineyards of one of Germany's smallest wine regions, on the granite edge of the Odenwald from Zwingenberg to Heppenheim, with what is planted in each.</p>
+  <ul class="facts"><li><b>22</b>Einzellagen</li><li><b>463</b>ha planted</li><li><b>340</b>million years: granite</li></ul>
+  <div class="cta"><a class="btn" href="/bergstrasse/">Open the Bergstraße</a><a class="ghost" href="/bergstrasse/#schlossberg/centgericht">Start with the Centgericht</a></div>
+ </article>
+ </div>
+</section>
+<section class="cgroup" id="atlases-austria" aria-labelledby="atlases-austria-h">
+ <h2 class="ch" id="atlases-austria-h">Austria<small>1 atlas</small></h2>
+ <div class="atlases">
+ <article class="region">
+  <div class="rh"><h3><a href="/austria/">Austria</a></h3><span class="country">Austria</span></div>
   <figure class="map">
   <div class="inner">
    <img src="hero_austria.webp" width="1148" height="1862" loading="lazy" alt="Shaded relief map of Lower Austria and Burgenland, with the single vineyards (Rieden) in deep red along the Danube, across the Weinviertel and around the Neusiedler See">
@@ -569,7 +610,10 @@ footer a{color:var(--ink)}
   <ul class="facts"><li><b>3,566</b>Rieden</li><li><b>14</b>wine areas</li><li><b>133,000</b>ha of Ried land</li></ul>
   <div class="cta"><a class="btn" href="/austria/">Open Austria</a><a class="ghost" href="/austria/#wachau/loibenberg">Start with the Loibenberg</a></div>
  </article>
+ </div>
 </section>
+</div>
+</section><!--/atlases-->
 
 <section class="rock">
  <div class="wrap">
@@ -632,11 +676,15 @@ footer a{color:var(--ink)}
 
 
 
+
+
 <script id="navjs">
 (()=>{const d=document.querySelector('details.am');if(!d)return;
 document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
 if(innerWidth<=640){const p=d.querySelector('.amp');d.addEventListener('toggle',()=>{if(d.open){const r=d.querySelector('summary').getBoundingClientRect();p.style.top=(r.bottom+8)+'px'}})}})();
 </script>
+<script id="hpjs">(()=>{const L=[...document.querySelectorAll('.cbar a')],S=L.map(a=>document.querySelector(a.getAttribute('href')));
+const f=()=>{let k=0;S.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});L.forEach((a,i)=>a.classList.toggle('on',i===k))};addEventListener('scroll',f,{passive:true});f()})()</script>
 </body>
 </html>
