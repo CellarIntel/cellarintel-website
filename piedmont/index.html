@@ -41,6 +41,9 @@ button,input,select{font:inherit;color:inherit}
 (function(){var last='',t;var rs=history.replaceState;history.replaceState=function(a,b,u){var r=rs.apply(this,arguments);var h=(location.hash||'').slice(1);if(!h||h===last)return r;last=h;clearTimeout(t);t=setTimeout(function(){var g=window.goatcounter;if(g&&g.count)g.count({path:location.pathname+decodeURIComponent(h),title:document.title})},1200);return r}})();
 </script>
 
+
+
+
 <style id="navcss">
 .am{position:relative}
 .am>summary{list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
@@ -261,6 +264,7 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div><h2>Aerial photo</h2><p>The "Aerial photo" switch shows the 2024 AGEA flight over Piedmont, about 20–30 cm per pixel, published under CC BY 4.0 and served by the Regione Piemonte, loaded live for the part of the map on screen. It comes straight from the publisher, so it can take a moment to appear.</p></div>
 <div><h2>Height, slope and facing</h2><p>From the Copernicus 30 m elevation model, worked out over each vineyard area. "Facing" is the average direction the slopes look; "south share" is how much faces between south-east and south-west. The model measures the top of the canopy, so tree-lined edges read a few metres high.</p></div>
 <div><h2>Soil and rock</h2><p>Soil from the Piedmont 1:50,000 soil map (IPLA): lime, texture, drainage and pH for the topsoil and the layer beneath; a few mountain areas fall outside it. Rock from ARPA Piemonte's GeoPiemonte map (1:250,000), which is coarse: small areas near a boundary can be misread. Where no bedrock is mapped, the glacial and river deposits on top are shown. An appellation's rock age is an area-weighted average, so one spanning old and young rock lands in between.</p></div>
+<div><h2>Vineyard pages</h2><p>Every official cru of Barolo, Barbaresco and Roero, and every sorì of Diano d'Alba, also has its own page with a map and its figures: <a href="crus/">see them all</a>.</p></div>
 <div><h2>Sources</h2><p>Regione Piemonte open data, CC BY 4.0 (menzioni "Vigna" 2026, vineyard register "idoneità produzione vino DO" 2023, DOC/DOCG production areas, soils); Consorzio di Tutela Barolo Barbaresco Alba Langhe e Dogliani (MGA map); ARPA Piemonte (geology); Copernicus GLO-30 DEM. Sub-zones such as Nizza's former Barbera d'Asti Superiore sub-zone and Pinerolese Nebbiolo are not drawn separately. A non-commercial project by CellarIntel.</p></div>
 </section>
 <script>
@@ -479,6 +483,9 @@ async function make3d(){
 init().catch(e=>{$('hint').textContent='The map could not load. Reload the page to try again.';console.error(e)});
 }
 </script>
+
+
+
 
 <script id="navjs">
 (()=>{const d=document.querySelector('details.am');if(!d)return;

@@ -41,6 +41,9 @@ button,input,select{font:inherit;color:inherit}
 (function(){var last='',t;var rs=history.replaceState;history.replaceState=function(a,b,u){var r=rs.apply(this,arguments);var h=(location.hash||'').slice(1);if(!h||h===last)return r;last=h;clearTimeout(t);t=setTimeout(function(){var g=window.goatcounter;if(g&&g.count)g.count({path:location.pathname+decodeURIComponent(h),title:document.title})},1200);return r}})();
 </script>
 
+
+
+
 <style id="navcss">
 .am{position:relative}
 .am>summary{list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
@@ -258,6 +261,7 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div><h2>Aerial photo</h2><p>The "Aerial photo" switch shows IGN's BD ORTHO, about 20 cm per pixel, published under the Licence Ouverte, loaded live for the part of the map on screen. It comes straight from the publisher, so it can take a moment to appear.</p></div>
 <div><h2>Height, slope and facing</h2><p>From the Copernicus 30 m elevation model, worked out over each vineyard. "Facing" is the average direction the slopes look; "south share" is how much faces between south-east and south-west.</p></div>
 <div><h2>Rock</h2><p>From the BRGM's 1:50,000 geological maps (BD Charm-50) for the Bas-Rhin and Haut-Rhin. "Bedrock" is the main solid rock under each vineyard; the formation name is the BRGM's own, in French. Many slopes are covered by loess or by hillwash that slid down from above, and "On the surface" says how much. Ages are the midpoints of the geological periods named on the map, so they are approximate.</p></div>
+<div><h2>Vineyard pages</h2><p>Every grand cru and named area also has its own page with a map and its figures: <a href="crus/">see them all</a>.</p></div>
 <div><h2>Sources</h2><p>INAO parcel boundaries of the Alsace appellations (Licence Ouverte); lieux-dits from the French land register (Etalab cadastre, Licence Ouverte); BRGM BD Charm-50 geological maps (Licence Ouverte); Copernicus GLO-30 elevation model. A non-commercial project by CellarIntel.</p></div>
 </section>
 <script>
@@ -470,6 +474,9 @@ async function make3d(){
 init().catch(e=>{$('hint').textContent='The map could not load. Reload the page to try again.';console.error(e)});
 }
 </script>
+
+
+
 
 <script id="navjs">
 (()=>{const d=document.querySelector('details.am');if(!d)return;
