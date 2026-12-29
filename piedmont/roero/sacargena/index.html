@@ -10,18 +10,6 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/vineyard.css">
 <script data-goatcounter="https://cellarintel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-
-
-
-
-
-
-
-
-
-
-
-
 <style id="navcss">
 .am{position:relative}
 .am>summary{list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
@@ -53,7 +41,7 @@
 <h1>Sacargena</h1>
 <p class="kind">MGA of Roero, Montaldo Roero, Monteu Roero</p>
 <div class="main">
-<figure><svg viewBox="811.43 1630.78 12.00 9.60" role="img" aria-label="Map of Sacargena and the vineyards around it" fill-rule="evenodd"><path d="M817.04 1635.42L816.89 1634.65L817.32 1634.47L817.88 1636.04L817.95 1636.02L817.97 1636.17L817.62 1636.69L817.30 1635.55L817.18 1635.38L817.04 1635.42Z" fill="#6E2746" stroke="#201B22" stroke-width="0.038"/><line x1="812.03" y1="1639.71" x2="814.03" y2="1639.71" stroke="#201B22" stroke-width="0.048"/><text x="812.03" y="1639.52" font-size="0.34" font-family="Jost,sans-serif" fill="#201B22">200 m</text></svg><figcaption>Sacargena in deep red; other MGAs of Roero in pink; neighbouring vineyards in white. North is up.</figcaption></figure>
+<figure><svg viewBox="811.43 1630.78 12.00 9.60" role="img" aria-label="Map of Sacargena and the vineyards around it; neighbouring crus are links" fill-rule="evenodd"><path d="M817.04 1635.42L816.89 1634.65L817.32 1634.47L817.88 1636.04L817.95 1636.02L817.97 1636.17L817.62 1636.69L817.30 1635.55L817.18 1635.38L817.04 1635.42Z" fill="#6E2746" stroke="#201B22" stroke-width="0.038"/><line x1="812.03" y1="1639.71" x2="814.03" y2="1639.71" stroke="#201B22" stroke-width="0.048"/><text x="812.03" y="1639.52" font-size="0.34" font-family="Jost,sans-serif" fill="#201B22">200 m</text></svg><figcaption>Sacargena in deep red; other MGAs of Roero in pink; neighbouring vineyards in white. Click a neighbour to go to its page. North is up.</figcaption></figure>
 <div>
 <p class="lede">Sacargena is an MGA of Roero, in the commune of Montaldo Roero, Monteu Roero, Piedmont. It covers 1.0 ha at 396 m on average (391–400 m). Its steep slopes, about 20%, face west, and 26% of the ground faces between south-east and south-west. On clear days from April to October it gets 101% of the sun that open flat ground does. It is the highest of the 131 MGAs of Roero.</p>
 <ul class="facts"><li><b>1.0</b><span>hectares</span></li><li><b>396 m</b><span>average height</span></li><li><b>20%</b><span>average slope</span></li><li><b>W</b><span>facing</span></li><li><b>101%</b><span>sun vs flat ground</span></li><li><b>3.1</b><span>million years: rock age</span></li></ul>
@@ -65,18 +53,12 @@
 <section class="near"><h2>Nearby MGAs</h2><ul><li><a href="/piedmont/roero/anime-nere/"><b>Anime Nere</b><small>3.8 ha · 298 m</small></a></li><li><a href="/piedmont/roero/sicurana/"><b>Sicurana</b><small>2.6 ha · 301 m</small></a></li><li><a href="/piedmont/roero/torre/"><b>Torre</b><small>11.6 ha · 297 m</small></a></li><li><a href="/piedmont/roero/bric-nota/"><b>Bric Nota</b><small>13.0 ha · 279 m</small></a></li><li><a href="/piedmont/roero/muschiavin/"><b>Muschiavin</b><small>8.2 ha · 298 m</small></a></li><li><a href="/piedmont/roero/ciabot-san-giorgio/"><b>Ciabot San Giorgio</b><small>5.5 ha · 254 m</small></a></li><li><a href="/piedmont/roero/gaiuccio/"><b>Gaiuccio</b><small>5.3 ha · 263 m</small></a></li><li><a href="/piedmont/roero/san-grato/"><b>San Grato</b><small>4.0 ha · 285 m</small></a></li></ul></section>
 </main>
 <footer class="wrap foot">Boundaries from the official records (INAO in France; the Piedmont vineyard register and consortia in Italy); height, slope and sun from the Copernicus elevation model; rock from the national geological maps. A non-commercial project by <a href="/about/">CellarIntel</a>.</footer>
-
-
-
-
-
-
-
-
-
-
-
-
+<script>(()=>{const f=document.querySelector('figure svg');if(!f)return;const t=document.createElement('div');t.className='tip';document.body.appendChild(t);
+f.querySelectorAll('a').forEach(a=>{const n=a.getAttribute('aria-label');a.querySelector('title')?.remove();
+a.addEventListener('pointermove',e=>{t.textContent=n;t.style.display='block';t.style.left=(e.clientX+12)+'px';t.style.top=(e.clientY+12)+'px'});
+a.addEventListener('pointerleave',()=>{t.style.display='none'});
+a.addEventListener('focus',()=>{const r=a.getBoundingClientRect();t.textContent=n;t.style.display='block';t.style.left=r.left+'px';t.style.top=(r.bottom+6)+'px'});
+a.addEventListener('blur',()=>{t.style.display='none'})})})()</script>
 <script id="navjs">
 (()=>{const d=document.querySelector('details.am');if(!d)return;
 document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});

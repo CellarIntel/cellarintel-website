@@ -10,18 +10,6 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/vineyard.css">
 <script data-goatcounter="https://cellarintel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-
-
-
-
-
-
-
-
-
-
-
-
 <style id="navcss">
 .am{position:relative}
 .am>summary{list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
@@ -53,7 +41,7 @@
 <h1>Vis Pautass</h1>
 <p class="kind">MGA of Roero, Pocapaglia</p>
 <div class="main">
-<figure><svg viewBox="777.75 1708.52 12.00 9.60" role="img" aria-label="Map of Vis Pautass and the vineyards around it" fill-rule="evenodd"><path d="M784.06 1713.92L783.73 1713.94L783.41 1713.67L783.30 1713.43L783.23 1712.69L783.84 1712.69L784.08 1713.20L784.27 1713.23L784.06 1713.92Z" fill="#6E2746" stroke="#201B22" stroke-width="0.038"/><line x1="778.35" y1="1717.44" x2="780.35" y2="1717.44" stroke="#201B22" stroke-width="0.048"/><text x="778.35" y="1717.25" font-size="0.34" font-family="Jost,sans-serif" fill="#201B22">200 m</text></svg><figcaption>Vis Pautass in deep red; other MGAs of Roero in pink; neighbouring vineyards in white. North is up.</figcaption></figure>
+<figure><svg viewBox="777.75 1708.52 12.00 9.60" role="img" aria-label="Map of Vis Pautass and the vineyards around it; neighbouring crus are links" fill-rule="evenodd"><path d="M784.06 1713.92L783.73 1713.94L783.41 1713.67L783.30 1713.43L783.23 1712.69L783.84 1712.69L784.08 1713.20L784.27 1713.23L784.06 1713.92Z" fill="#6E2746" stroke="#201B22" stroke-width="0.038"/><line x1="778.35" y1="1717.44" x2="780.35" y2="1717.44" stroke="#201B22" stroke-width="0.048"/><text x="778.35" y="1717.25" font-size="0.34" font-family="Jost,sans-serif" fill="#201B22">200 m</text></svg><figcaption>Vis Pautass in deep red; other MGAs of Roero in pink; neighbouring vineyards in white. Click a neighbour to go to its page. North is up.</figcaption></figure>
 <div>
 <p class="lede">Vis Pautass is an MGA of Roero, in the commune of Pocapaglia, Piedmont. It covers 0.9 ha at 258 m on average (247–274 m). Its very steep slopes, about 31%, face south-west, and 59% of the ground faces between south-east and south-west. On clear days from April to October it gets 102% of the sun that open flat ground does.</p>
 <ul class="facts"><li><b>0.9</b><span>hectares</span></li><li><b>258 m</b><span>average height</span></li><li><b>31%</b><span>average slope</span></li><li><b>SW</b><span>facing</span></li><li><b>102%</b><span>sun vs flat ground</span></li><li><b>4.4</b><span>million years: rock age</span></li></ul>
@@ -65,18 +53,12 @@
 <section class="near"><h2>Nearby MGAs</h2><ul><li><a href="/piedmont/roero/sanbod/"><b>Sanbod</b><small>0.5 ha · 320 m</small></a></li><li><a href="/piedmont/roero/bricco-delle-passere/"><b>Bricco delle Passere</b><small>9.2 ha · 291 m</small></a></li><li><a href="/piedmont/roero/montalbano/"><b>Montalbano</b><small>8.3 ha · 243 m</small></a></li><li><a href="/piedmont/roero/mormore/"><b>Mormore</b><small>1.4 ha · 312 m</small></a></li><li><a href="/piedmont/roero/loghero/"><b>Loghero</b><small>3.6 ha · 300 m</small></a></li><li><a href="/piedmont/roero/tavoleto/"><b>Tavoleto</b><small>3.7 ha · 302 m</small></a></li><li><a href="/piedmont/roero/casa/"><b>Casa</b><small>9.5 ha · 253 m</small></a></li><li><a href="/piedmont/roero/coste-anforiano/"><b>Coste Anforiano</b><small>30.6 ha · 293 m</small></a></li></ul></section>
 </main>
 <footer class="wrap foot">Boundaries from the official records (INAO in France; the Piedmont vineyard register and consortia in Italy); height, slope and sun from the Copernicus elevation model; rock from the national geological maps. A non-commercial project by <a href="/about/">CellarIntel</a>.</footer>
-
-
-
-
-
-
-
-
-
-
-
-
+<script>(()=>{const f=document.querySelector('figure svg');if(!f)return;const t=document.createElement('div');t.className='tip';document.body.appendChild(t);
+f.querySelectorAll('a').forEach(a=>{const n=a.getAttribute('aria-label');a.querySelector('title')?.remove();
+a.addEventListener('pointermove',e=>{t.textContent=n;t.style.display='block';t.style.left=(e.clientX+12)+'px';t.style.top=(e.clientY+12)+'px'});
+a.addEventListener('pointerleave',()=>{t.style.display='none'});
+a.addEventListener('focus',()=>{const r=a.getBoundingClientRect();t.textContent=n;t.style.display='block';t.style.left=r.left+'px';t.style.top=(r.bottom+6)+'px'});
+a.addEventListener('blur',()=>{t.style.display='none'})})})()</script>
 <script id="navjs">
 (()=>{const d=document.querySelector('details.am');if(!d)return;
 document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});

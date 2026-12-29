@@ -10,18 +10,6 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/vineyard.css">
 <script data-goatcounter="https://cellarintel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-
-
-
-
-
-
-
-
-
-
-
-
 <style id="navcss">
 .am{position:relative}
 .am>summary{list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
@@ -53,7 +41,7 @@
 <h1>Bricco di Piobesi</h1>
 <p class="kind">MGA of Roero, Piobesi Alba</p>
 <div class="main">
-<figure><svg viewBox="854.87 1677.21 12.00 9.60" role="img" aria-label="Map of Bricco di Piobesi and the vineyards around it" fill-rule="evenodd"><path d="M861.50 1683.05L861.31 1683.07L861.34 1683.18L860.75 1682.96L860.32 1682.40L860.32 1681.84L860.22 1681.67L860.58 1680.85L860.91 1681.18L861.37 1682.00L861.52 1682.81L861.50 1683.05Z" fill="#6E2746" stroke="#201B22" stroke-width="0.038"/><line x1="855.47" y1="1686.14" x2="857.47" y2="1686.14" stroke="#201B22" stroke-width="0.048"/><text x="855.47" y="1685.95" font-size="0.34" font-family="Jost,sans-serif" fill="#201B22">200 m</text></svg><figcaption>Bricco di Piobesi in deep red; other MGAs of Roero in pink; neighbouring vineyards in white. North is up.</figcaption></figure>
+<figure><svg viewBox="854.87 1677.21 12.00 9.60" role="img" aria-label="Map of Bricco di Piobesi and the vineyards around it; neighbouring crus are links" fill-rule="evenodd"><path d="M861.50 1683.05L861.31 1683.07L861.34 1683.18L860.75 1682.96L860.32 1682.40L860.32 1681.84L860.22 1681.67L860.58 1680.85L860.91 1681.18L861.37 1682.00L861.52 1682.81L861.50 1683.05Z" fill="#6E2746" stroke="#201B22" stroke-width="0.038"/><line x1="855.47" y1="1686.14" x2="857.47" y2="1686.14" stroke="#201B22" stroke-width="0.048"/><text x="855.47" y="1685.95" font-size="0.34" font-family="Jost,sans-serif" fill="#201B22">200 m</text></svg><figcaption>Bricco di Piobesi in deep red; other MGAs of Roero in pink; neighbouring vineyards in white. Click a neighbour to go to its page. North is up.</figcaption></figure>
 <div>
 <p class="lede">Bricco di Piobesi is an MGA of Roero, in the commune of Piobesi Alba, Piedmont. It covers 1.8 ha at 251 m on average (232–264 m). Its very steep slopes, about 31%, face south-west, and 52% of the ground faces between south-east and south-west. On clear days from April to October it gets 102% of the sun that open flat ground does.</p>
 <ul class="facts"><li><b>1.8</b><span>hectares</span></li><li><b>251 m</b><span>average height</span></li><li><b>31%</b><span>average slope</span></li><li><b>SW</b><span>facing</span></li><li><b>102%</b><span>sun vs flat ground</span></li><li><b>4.4</b><span>million years: rock age</span></li></ul>
@@ -65,18 +53,12 @@
 <section class="near"><h2>Nearby MGAs</h2><ul><li><a href="/piedmont/roero/cumignano/"><b>Cumignano</b><small>3.5 ha · 232 m</small></a></li><li><a href="/piedmont/roero/val-di-stefano/"><b>Val di Stefano</b><small>4.9 ha · 298 m</small></a></li><li><a href="/piedmont/roero/buonagiunta/"><b>Buonagiunta</b><small>10.3 ha · 216 m</small></a></li><li><a href="/piedmont/roero/canorei/"><b>Canorei</b><small>19.6 ha · 229 m</small></a></li><li><a href="/piedmont/roero/sassonio/"><b>Sassonio</b><small>8.3 ha · 230 m</small></a></li><li><a href="/piedmont/roero/bricco-della-quaglia/"><b>Bricco della Quaglia</b><small>9.5 ha · 252 m</small></a></li><li><a href="/piedmont/roero/montiglione/"><b>Montiglione</b><small>12.8 ha · 244 m</small></a></li><li><a href="/piedmont/roero/surie/"><b>Surie</b><small>3.8 ha · 241 m</small></a></li></ul></section>
 </main>
 <footer class="wrap foot">Boundaries from the official records (INAO in France; the Piedmont vineyard register and consortia in Italy); height, slope and sun from the Copernicus elevation model; rock from the national geological maps. A non-commercial project by <a href="/about/">CellarIntel</a>.</footer>
-
-
-
-
-
-
-
-
-
-
-
-
+<script>(()=>{const f=document.querySelector('figure svg');if(!f)return;const t=document.createElement('div');t.className='tip';document.body.appendChild(t);
+f.querySelectorAll('a').forEach(a=>{const n=a.getAttribute('aria-label');a.querySelector('title')?.remove();
+a.addEventListener('pointermove',e=>{t.textContent=n;t.style.display='block';t.style.left=(e.clientX+12)+'px';t.style.top=(e.clientY+12)+'px'});
+a.addEventListener('pointerleave',()=>{t.style.display='none'});
+a.addEventListener('focus',()=>{const r=a.getBoundingClientRect();t.textContent=n;t.style.display='block';t.style.left=r.left+'px';t.style.top=(r.bottom+6)+'px'});
+a.addEventListener('blur',()=>{t.style.display='none'})})})()</script>
 <script id="navjs">
 (()=>{const d=document.querySelector('details.am');if(!d)return;
 document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});
