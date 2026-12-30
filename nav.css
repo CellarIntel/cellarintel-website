@@ -1,0 +1,44 @@
+.am{position:relative}
+.am>summary{list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
+.am>summary::-webkit-details-marker{display:none}
+.am>summary:hover{border-color:currentColor}
+.am>summary svg{width:10px;height:10px;transition:transform .15s}
+.am[open]>summary svg{transform:rotate(180deg)}
+.am>summary:focus-visible,.amp a:focus-visible{outline:2px solid light-dark(#6E2746,#e8a9bf);outline-offset:3px}
+.amp{position:absolute;right:-14px;top:calc(100% + 6px);z-index:60;width:max-content;max-width:calc(100vw - 32px);padding:22px 26px 18px;display:grid;grid-template-columns:auto auto auto;gap:4px 44px;
+ background:light-dark(#F7F7F5,#1f1c21);color:light-dark(#201B22,#ece8ee);border:1px solid light-dark(#D6D6D1,#3a3540);border-radius:6px;box-shadow:0 14px 34px light-dark(rgba(32,27,34,.14),rgba(0,0,0,.5))}
+.amp h3{margin:0 0 6px;font:italic 400 17px/1.2 "Bodoni Moda",Georgia,serif;color:light-dark(#625E68,#b5aebb)}
+.amp ul+h3{margin-top:16px}
+.amp ul{list-style:none;margin:0;padding:0}
+.amp ul.two{columns:2;column-gap:36px}
+.amp li{break-inside:avoid}
+.amp li a{display:block;padding:5px 0;font-size:16px;text-decoration:none;color:inherit;border:0;white-space:nowrap}
+.amp li a:hover{color:light-dark(#6E2746,#e8a9bf)}
+.amp li a[aria-current]{color:light-dark(#6E2746,#e8a9bf);font-weight:500}
+.amp .all{grid-column:1/-1;margin-top:12px;padding-top:12px;border-top:1px solid light-dark(#D6D6D1,#3a3540);font-size:15px;text-decoration:none;color:inherit}
+.amp .all:hover{color:light-dark(#6E2746,#e8a9bf)}
+.amn{display:flex;align-items:center;gap:28px}
+.amn>a{text-decoration:none;color:inherit;padding:10px 0;border-bottom:1px solid transparent}
+.amn>a:hover{border-color:currentColor}
+@media (max-width:640px){.amn{gap:20px}
+ .amp{position:fixed;left:10px;right:10px;top:auto;width:auto;max-width:none;margin-top:8px;padding:16px 18px 12px;grid-template-columns:1fr 1fr;gap:0 18px;max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+ .amp>.c1{grid-row:span 2}.amp ul.two{columns:1}
+ .amp li a{padding:6px 0;font-size:15.5px;white-space:normal;line-height:1.25}
+ .amp h3{font-size:16px}.amp ul+h3,.amp .c3{margin-top:14px}}
+.sx-btn{background:none;border:0;padding:10px 0;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font:inherit;border-bottom:1px solid transparent}
+.sx-btn:hover{border-color:currentColor}.sx-btn svg{width:15px;height:15px}
+.sx{position:fixed;inset:0;z-index:80;display:none;background:light-dark(rgba(32,27,34,.28),rgba(0,0,0,.55))}
+.sx.open{display:block}
+.sx-box{max-width:640px;margin:72px auto 0;background:light-dark(#F7F7F5,#1f1c21);color:light-dark(#201B22,#ece8ee);border:1px solid light-dark(#D6D6D1,#3a3540);border-radius:8px;box-shadow:0 18px 44px rgba(0,0,0,.25);overflow:hidden}
+.sx-in{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid light-dark(#D6D6D1,#3a3540)}
+.sx-in svg{width:18px;height:18px;flex:none;opacity:.6}
+.sx-in input::-webkit-search-cancel-button{display:none}.sx-in input{flex:1;-webkit-appearance:none;appearance:none;min-width:0;border:0;background:none;color:inherit;font:400 19px/1.3 Jost,sans-serif;outline:none;padding:6px 0}
+.sx-in button{background:none;border:0;color:inherit;font:inherit;font-size:15px;cursor:pointer;opacity:.7;padding:6px 0}
+.sx-res{list-style:none;margin:0;padding:6px 0;max-height:min(62vh,560px);overflow-y:auto}
+.sx-res a{display:flex;flex-direction:column;padding:9px 18px;text-decoration:none;color:inherit}
+.sx-res a b{font-weight:500;font-size:17px}.sx-res a small{font-size:14px;color:light-dark(#625E68,#b5aebb)}
+.sx-res a.on,.sx-res a:hover{background:light-dark(#ECEBE6,#2a262d)}
+.sx-msg{padding:14px 18px;font-size:15px;color:light-dark(#625E68,#b5aebb)}
+@media (max-width:640px){.sx-box{margin:0;border-radius:0;border-left:0;border-right:0;max-width:none}.sx-res{max-height:calc(100dvh - 70px)}.sx-btn span{display:none}}
+@media (prefers-reduced-motion:reduce){.am>summary svg{transition:none}}
+
