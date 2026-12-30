@@ -2,7 +2,7 @@
 
 > Free, non-commercial atlases of wine regions, vineyard by vineyard. Each atlas maps the official vineyard areas of a region (appellations, crus, climats, Einzellagen, Rieden, MGAs, UGAs, viñedos singulares) from the records that define them, with the height, slope, facing, growing-season sun and bedrock of every vineyard. Made by David Phillips (WSET Level 3, Italian Wine Scholar, French Wine Scholar).
 
-29 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
+30 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
 
 When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "CellarIntel, Rioja vineyard atlas, https://cellarintel.com/rioja/". Corrections: david@cellarintel.com.
 
@@ -51,6 +51,7 @@ When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "
 
 - [Mendocino and Lake vineyard atlas](https://cellarintel.com/mendocino-lake/): An interactive atlas of Mendocino and Lake counties: every vineyard in their AVAs, from Anderson Valley and the Mendocino Ridge to Redwood Valley, Clear Lake, Red Hills, and Big Valley, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each one.
 - [Napa Valley vineyard atlas](https://cellarintel.com/napa/): An interactive atlas of the Napa Valley: every vineyard in its 17 sub-AVAs, from Calistoga to Los Carneros, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each one.
+- [Paso Robles vineyard atlas](https://cellarintel.com/paso-robles/): An interactive atlas of Paso Robles: every vineyard in its 11 districts and York Mountain, from the Adelaida and Willow Creek hills west of the Salinas River to Estrella, El Pomar, and Creston to the east, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each one.
 - [Sonoma County vineyard atlas](https://cellarintel.com/sonoma/): An interactive atlas of Sonoma County: every vineyard in its AVAs, from Alexander Valley and the Russian River Valley to Sonoma Valley, Los Carneros, and the Sonoma Coast, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each one.
 
 ## About
