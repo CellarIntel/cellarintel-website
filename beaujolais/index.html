@@ -42,42 +42,8 @@ button,input,select{font:inherit;color:inherit}
 /* Count each appellation and vineyard opened in the atlas as its own page, e.g. /piedmont/barolo/cannubi */
 (function(){var last='',t;var rs=history.replaceState;history.replaceState=function(a,b,u){var r=rs.apply(this,arguments);var h=(location.hash||'').slice(1);if(!h||h===last)return r;last=h;clearTimeout(t);t=setTimeout(function(){var g=window.goatcounter;if(g&&g.count)g.count({path:location.pathname+decodeURIComponent(h),title:document.title})},1200);return r}})();
 </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <style id="rmcss">header p.open{display:block;-webkit-line-clamp:unset;overflow:visible}.rmore{display:none;background:none;border:0;padding:6px 0 0;font:500 15px/1.4 Jost,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.rmore.on{display:inline-block}</style>
-
-
-
-
-
-
-
 <style id="wncss">.wnote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,18,22,.78);color:#fff;font:500 16px/1.3 Jost,sans-serif;padding:12px 18px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:6;text-align:center;max-width:80%}.wnote.on{opacity:1}@media (prefers-reduced-motion:reduce){.wnote{transition:none}}</style>
-
-
-
-
-
-
-
 <style id="appcss">
 @media (max-width:640px){
  body.app #fsDone{font-weight:600;gap:8px}
@@ -96,12 +62,21 @@ button,input,select{font:inherit;color:inherit}
 }
 @media (prefers-reduced-motion:reduce){#info{transition:none}}
 </style>
-
-
-
-
-
-<style id="navcss">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cellarintel.com/beaujolais/","url":"https://cellarintel.com/beaujolais/","name":"Beaujolais vineyard atlas","description":"All ten Beaujolais crus and their 596 lieux-dits, from Côte du Py to La Madone, with the height, slope, sun and rock under each.","isPartOf":{"@id":"https://cellarintel.com/#site"},"about":{"@id":"https://cellarintel.com/beaujolais/#dataset"},"primaryImageOfPage":"https://cellarintel.com/beaujolais/og.jpg","author":{"@id":"https://cellarintel.com/about/#david"}},{"@type":"Dataset","@id":"https://cellarintel.com/beaujolais/#dataset","name":"Beaujolais vineyard atlas","url":"https://cellarintel.com/beaujolais/","description":"An interactive atlas of the ten Beaujolais crus, from Saint-Amour and Juliénas to Moulin-à-Vent, Fleurie, Morgon and Brouilly, split into 596 lieux-dits, plus Beaujolais-Villages by commune, drawn over shaded relief with the height, slope, facing, sun and rock beneath each one.","isAccessibleForFree":true,"creator":{"@id":"https://cellarintel.com/about/#david"},"inLanguage":"en","keywords":["Beaujolais","France","vineyards","wine appellations","terroir","vineyard elevation","vineyard aspect","geology","wine map"],"variableMeasured":["vineyard area (ha)","average elevation (m)","slope (%)","aspect","growing-season sun relative to flat ground (%)","bedrock and rock age"],"spatialCoverage":{"@type":"Place","name":"Beaujolais, France","geo":{"@type":"GeoShape","box":"45.997 4.533 46.277 4.778"}},"isBasedOn":"INAO parcel boundaries of the Beaujolais crus and Beaujolais-Villages (Licence Ouverte); lieux-dits from the French land register (Etalab cadastre, Licence Ouverte); BRGM BD Charm-50 geological maps (Licence Ouverte); Copernicus GLO-30 elevation model."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CellarIntel","item":"https://cellarintel.com/"},{"@type":"ListItem","position":2,"name":"Beaujolais","item":"https://cellarintel.com/beaujolais/"}]},{"@type":"WebSite","@id":"https://cellarintel.com/#site","name":"CellarIntel","url":"https://cellarintel.com/","inLanguage":"en","description":"Free atlases of wine regions, vineyard by vineyard, built from official open data.","author":{"@id":"https://cellarintel.com/about/#david"}},{"@type":"Person","@id":"https://cellarintel.com/about/#david","name":"David Phillips","url":"https://cellarintel.com/about/","email":"mailto:david@cellarintel.com","hasCredential":["WSET Level 3 Award in Wines","Italian Wine Scholar","French Wine Scholar"],"sameAs":["https://www.instagram.com/thewijnguy/"]}]}</script>
+<style id="xcss">
+footer.afoot{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;padding-bottom:40px;font-size:15px;color:var(--mute)}
+@media (max-width:640px){footer.afoot{padding-bottom:150px}}
+.afoot p{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.afoot .lab{font:italic 400 17px/1.2 "Bodoni Moda",Georgia,serif;margin-right:4px}
+.afoot a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+.afoot .near a{font-size:17px}
+.notes a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+.ulx{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 4px;font-size:15px}
+.ulx a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px;font-weight:500}
+.ulx button{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:34px}
+.ulx button:hover{border-color:var(--ink)}
+@media (max-width:640px){#modes.fade{-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}}
+</style><style id="navcss">
 .am{position:relative}
 .am>summary{list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
 .am>summary::-webkit-details-marker{display:none}
@@ -146,20 +121,6 @@ button,input,select{font:inherit;color:inherit}
 @media (max-width:640px){.sx-box{margin:0;border-radius:0;border-left:0;border-right:0;max-width:none}.sx-res{max-height:calc(100dvh - 70px)}.sx-btn span{display:none}}
 @media (prefers-reduced-motion:reduce){.am>summary svg{transition:none}}
 </style>
-<style id="xcss">
-footer.afoot{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;padding-bottom:40px;font-size:15px;color:var(--mute)}
-@media (max-width:640px){footer.afoot{padding-bottom:150px}}
-.afoot p{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
-.afoot .lab{font:italic 400 17px/1.2 "Bodoni Moda",Georgia,serif;margin-right:4px}
-.afoot a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
-.afoot .near a{font-size:17px}
-.notes a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
-.ulx{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 4px;font-size:15px}
-.ulx a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px;font-weight:500}
-.ulx button{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:34px}
-.ulx button:hover{border-color:var(--ink)}
-@media (max-width:640px){#modes.fade{-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}}
-</style><script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cellarintel.com/beaujolais/","url":"https://cellarintel.com/beaujolais/","name":"Beaujolais vineyard atlas","description":"All ten Beaujolais crus and their 596 lieux-dits, from Côte du Py to La Madone, with the height, slope, sun and rock under each.","isPartOf":{"@id":"https://cellarintel.com/#site"},"about":{"@id":"https://cellarintel.com/beaujolais/#dataset"},"primaryImageOfPage":"https://cellarintel.com/beaujolais/og.jpg","author":{"@id":"https://cellarintel.com/about/#david"}},{"@type":"Dataset","@id":"https://cellarintel.com/beaujolais/#dataset","name":"Beaujolais vineyard atlas","url":"https://cellarintel.com/beaujolais/","description":"An interactive atlas of the ten Beaujolais crus, from Saint-Amour and Juliénas to Moulin-à-Vent, Fleurie, Morgon and Brouilly, split into 596 lieux-dits, plus Beaujolais-Villages by commune, drawn over shaded relief with the height, slope, facing, sun and rock beneath each one.","isAccessibleForFree":true,"creator":{"@id":"https://cellarintel.com/about/#david"},"inLanguage":"en","keywords":["Beaujolais","France","vineyards","wine appellations","terroir","vineyard elevation","vineyard aspect","geology","wine map"],"variableMeasured":["vineyard area (ha)","average elevation (m)","slope (%)","aspect","growing-season sun relative to flat ground (%)","bedrock and rock age"],"spatialCoverage":{"@type":"Place","name":"Beaujolais, France","geo":{"@type":"GeoShape","box":"45.997 4.533 46.277 4.778"}},"isBasedOn":"INAO parcel boundaries of the Beaujolais crus and Beaujolais-Villages (Licence Ouverte); lieux-dits from the French land register (Etalab cadastre, Licence Ouverte); BRGM BD Charm-50 geological maps (Licence Ouverte); Copernicus GLO-30 elevation model."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CellarIntel","item":"https://cellarintel.com/"},{"@type":"ListItem","position":2,"name":"Beaujolais","item":"https://cellarintel.com/beaujolais/"}]},{"@type":"WebSite","@id":"https://cellarintel.com/#site","name":"CellarIntel","url":"https://cellarintel.com/","inLanguage":"en","description":"Free atlases of wine regions, vineyard by vineyard, built from official open data.","author":{"@id":"https://cellarintel.com/about/#david"}},{"@type":"Person","@id":"https://cellarintel.com/about/#david","name":"David Phillips","url":"https://cellarintel.com/about/","email":"mailto:david@cellarintel.com","hasCredential":["WSET Level 3 Award in Wines","Italian Wine Scholar","French Wine Scholar"]}]}</script>
 </head>
 <body>
 <style>
@@ -356,7 +317,7 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div><h2>Rock</h2><p>From the BRGM's 1:50,000 geological maps (BD Charm-50) for the Rhône and Saône-et-Loire. "Bedrock" is the main solid rock under each lieu-dit; the formation name is the BRGM's own, in French. Most of the crus sit on the pink porphyritic granite of the Fleurie massif. "Blue stone" is the BRGM's metamorphosed volcanic rock, the hard blue-green rock of Mont Brouilly and the Côte du Py. Old granites and volcanic rocks carry approximate ages. Alluvial fans of stony clay spread over the lower slopes, and "On the surface" says how much.</p></div>
 <div><h2>Sources</h2><p>INAO parcel boundaries of the Beaujolais crus and Beaujolais-Villages (Licence Ouverte); lieux-dits from the French land register (Etalab cadastre, Licence Ouverte); BRGM BD Charm-50 geological maps (Licence Ouverte); Copernicus GLO-30 elevation model. A non-commercial project by CellarIntel.</p></div>
 </section>
-<footer class="wrap afoot"><p class="near"><span class="lab">Nearby atlases</span><a href="/burgundy/">Burgundy</a><a href="/rhone/">Rhône</a><a href="/jura/">Jura</a></p><p><a href="/#atlases">All atlases</a><a href="/about/">About CellarIntel</a><a href="/#contact">Contact</a></p><p>A non-commercial project. Boundaries, rock and elevation come from the official sources listed above.</p></footer>
+<footer class="wrap afoot"><p class="near"><span class="lab">Nearby atlases</span><a href="/burgundy/">Burgundy</a><a href="/rhone/">Rhône</a><a href="/jura/">Jura</a></p><p><a href="/#atlases">All atlases</a><a href="/about/">About CellarIntel</a><a href="/#contact">Contact</a><a href="https://www.instagram.com/thewijnguy/" rel="me noopener">Instagram</a></p><p>A non-commercial project. Boundaries, rock, and elevation come from the official sources listed above.</p></footer>
 <script id="appjs">(()=>{const Q=matchMedia('(max-width:640px)');if(!Q.matches)return;
 const info=document.createElement('div');info.id='info';info.setAttribute('role','dialog');info.setAttribute('aria-modal','true');info.setAttribute('aria-label','About this atlas');
 const ttl=(document.querySelector('header h1')||{}).textContent||'';
@@ -590,52 +551,22 @@ async function make3d(){
 init().then(()=>{if(document.body.classList.contains('app'))setFS(true)}).catch(e=>{$('hint').textContent='The map could not load. Reload the page to try again.';console.error(e)});
 }
 </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <script id="rmjs">(()=>{const p=document.querySelector('header p');if(!p)return;const b=document.createElement('button');b.className='rmore';b.type='button';b.textContent='More';b.setAttribute('aria-expanded','false');p.after(b);
 const chk=()=>{if(p.classList.contains('open'))return;b.classList.toggle('on',p.scrollHeight>p.clientHeight+2)};
 b.onclick=()=>{const o=p.classList.toggle('open');b.textContent=o?'Less':'More';b.setAttribute('aria-expanded',o);if(!o)chk()};
 chk();addEventListener('resize',chk)})()</script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<script id="xjs">(()=>{const R=location.pathname.split('/')[1],W=null;let M=null;
+if(W)fetch('crus.json').then(r=>r.ok?r.json():null).then(j=>{M=j;add()}).catch(()=>{});
+const card=document.getElementById('card');
+function add(){if(!card)return;const h=location.hash.slice(1);const sel=h.includes('/');const ex=card.querySelector('.ulx');
+ if(!sel){if(ex)ex.remove();return}if(ex&&ex.dataset.h===h)return;if(ex)ex.remove();
+ const h2=card.querySelector('h2');if(!h2||!card.querySelector('.back'))return;
+ const d=document.createElement('div');d.className='ulx';d.dataset.h=h;const pg=M&&M[decodeURIComponent(h)];
+ if(pg){const a=document.createElement('a');a.href=pg;a.textContent='Page for this '+W;d.appendChild(a)}
+ const b=document.createElement('button');b.type='button';b.textContent='Copy link';b.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied'}catch(_){prompt('Copy this link:',location.href)}setTimeout(()=>b.textContent='Copy link',1800)};d.appendChild(b);
+ const after=h2.nextElementSibling&&h2.nextElementSibling.matches('p.sub,.sub')?h2.nextElementSibling:h2;after.after(d)}
+if(card)new MutationObserver(()=>add()).observe(card,{childList:true});
+const m=document.getElementById('modes');if(m){const f=()=>m.classList.toggle('fade',m.scrollLeft+m.clientWidth<m.scrollWidth-4);m.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setTimeout(f,300);new MutationObserver(f).observe(m,{childList:true})}})()</script>
 <script id="navjs">
 (()=>{const d=document.querySelector('details.am');if(!d)return;
 document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});
@@ -665,17 +596,5 @@ inp.addEventListener('keydown',e=>{const L=res.querySelectorAll('a');if(e.key===
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();L[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:L.length-1))%L.length;L[sel].classList.add('on');L[sel].scrollIntoView({block:'nearest'})}
  if(e.key==='Enter'){e.preventDefault();L[sel].click();location.href=L[sel].href}})})();
 </script>
-<script id="xjs">(()=>{const R=location.pathname.split('/')[1],W=null;let M=null;
-if(W)fetch('crus.json').then(r=>r.ok?r.json():null).then(j=>{M=j;add()}).catch(()=>{});
-const card=document.getElementById('card');
-function add(){if(!card)return;const h=location.hash.slice(1);const sel=h.includes('/');const ex=card.querySelector('.ulx');
- if(!sel){if(ex)ex.remove();return}if(ex&&ex.dataset.h===h)return;if(ex)ex.remove();
- const h2=card.querySelector('h2');if(!h2||!card.querySelector('.back'))return;
- const d=document.createElement('div');d.className='ulx';d.dataset.h=h;const pg=M&&M[decodeURIComponent(h)];
- if(pg){const a=document.createElement('a');a.href=pg;a.textContent='Page for this '+W;d.appendChild(a)}
- const b=document.createElement('button');b.type='button';b.textContent='Copy link';b.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied'}catch(_){prompt('Copy this link:',location.href)}setTimeout(()=>b.textContent='Copy link',1800)};d.appendChild(b);
- const after=h2.nextElementSibling&&h2.nextElementSibling.matches('p.sub,.sub')?h2.nextElementSibling:h2;after.after(d)}
-if(card)new MutationObserver(()=>add()).observe(card,{childList:true});
-const m=document.getElementById('modes');if(m){const f=()=>m.classList.toggle('fade',m.scrollLeft+m.clientWidth<m.scrollWidth-4);m.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setTimeout(f,300);new MutationObserver(f).observe(m,{childList:true})}})()</script>
 </body>
 </html>
