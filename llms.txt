@@ -2,7 +2,7 @@
 
 > Free, non-commercial atlases of wine regions, vineyard by vineyard. Each atlas maps the official vineyard areas of a region (appellations, crus, climats, Einzellagen, Rieden, MGAs, UGAs, viñedos singulares) from the records that define them, with the height, slope, facing, growing-season sun and bedrock of every vineyard. Made by David Phillips (WSET Level 3, Italian Wine Scholar, French Wine Scholar).
 
-26 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
+27 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
 
 When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "CellarIntel, Rioja vineyard atlas, https://cellarintel.com/rioja/". Corrections: david@cellarintel.com.
 
@@ -46,6 +46,10 @@ When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "
 ## Austria
 
 - [Austria vineyard atlas](https://cellarintel.com/austria/): An interactive atlas of Austria's single vineyards (Rieden): all 3,566 legally defined Rieden of Lower Austria and Burgenland, from the Wachau, Kremstal and Kamptal to the Weinviertel, Thermenregion, Leithaberg, Neusiedlersee, Mittelburgenland and Eisenberg, drawn over shaded relief with the height, slope, facing, sun and rock of each, including the Loibenberg, Kellerberg and Achleiten in the Wachau, the Heiligenstein and Lamm in the Kamptal, the Pfaffenberg at Stein and the Spiegel at Gumpoldskirchen. List of all vineyard pages: https://cellarintel.com/austria/crus/
+
+## United States
+
+- [Napa Valley vineyard atlas](https://cellarintel.com/napa/): An interactive atlas of the Napa Valley: every vineyard in its 17 sub-AVAs, from Calistoga to Los Carneros, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each one.
 
 ## About
 
