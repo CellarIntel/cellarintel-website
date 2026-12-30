@@ -460,7 +460,7 @@ function summary(){
  <div class="ustats"><div><b>${a.ha.toLocaleString('en')} ha</b><span>of vineyards${a.area?' in an AOC area of '+a.area.toLocaleString('en')+' ha':''}</span></div>
  <div><b>${a.el??'—'} m</b><span>average height</span></div><div><b>${fmtMa(a.ma)}</b><span>million years: typical rock age</span></div>
  <div><b>${U.length.toLocaleString('en')}</b><span>vineyards</span></div></div>
- ${SZ.length?`<p class="sub">Official sub-zones: ${SZ.map(z=>esc(z.n)+' ('+z.ha.toLocaleString('en')+' ha'+(z.how==='vineyards'?', '+z.communes+' communes':'')+')').join(', ')}</p>`:''}
+ ${SZ.length?`<p class="sub">${esc(SZ[0].lab||'Official sub-zones')}: ${SZ.map(z=>esc(z.n)+' ('+z.ha.toLocaleString('en')+' ha'+(z.how==='vineyards'?', '+z.communes+' communes':'')+')').join(', ')}</p>`:''}
  ${pgH(a)}
  <p class="empty">Click a vineyard on the map, or search for one by name.</p>
  <ul class="list">${[...U].map((m,i)=>[m,i]).sort((x,y)=>(x[0].kind>y[0].kind)-(x[0].kind<y[0].kind)||y[0].ha-x[0].ha).filter(([m])=>U.length<60||m.kind!=='re').slice(0,U.length<60?60:40).map(([m,i])=>`<li><button data-i="${i}"><span>${esc(m.n)}<span class="tag ${m.kind}">${KN[m.kind]}</span></span><span>${m.ha} ha</span></button></li>`).join('')}</ul>`;
@@ -478,6 +478,7 @@ function pick(i,zoom,isV){
  <p class="sub">${esc(m.cm||A.n)} · ${m.ha} ha</p>
  ${m.al?`<div class="compass">${rose(m)}<div><b>Faces ${esc(m.al)}</b><br><span class="rank">${Math.round(m.ss*100)}% of slopes face south-east to south-west, ${Math.round(m.ns*100)}% face north</span></div></div>`:''}
  <dl>
+ ${m.ap?`<dt>Appellation</dt><dd>${esc(m.ap)}${m.lp?`<br><span class="rank">${esc(m.lp)}</span>`:''}</dd>`:''}
  <dt>Height</dt><dd>${m.el??'—'} m <span class="rank">${m.el!=null?`(${m.e5}–${m.e95} m)`:''}${multi&&m.el!=null?` · #${rk('el')} highest of ${LL.length}`:''}</span></dd>
  <dt>Slope</dt><dd>${m.sl??'—'}%${multi&&m.sl!=null?` <span class="rank">· #${rk('sl')} steepest</span>`:''}</dd>
  <dt>Sun</dt><dd>${m.sr!=null?m.sr+'% of flat ground':'—'}${multi&&m.sr!=null?` <span class="rank">· #${rk('sr')} sunniest</span>`:''}<br><span class="rank">${m.su!=null?'April–October, clear days':''}</span></dd>
