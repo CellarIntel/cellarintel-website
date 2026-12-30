@@ -80,6 +80,11 @@ button,input,select{font:inherit;color:inherit}
 
 
 
+
+
+
+
+
 <style id="navcss">
 .am{position:relative}
 .am>summary{list-style:none;cursor:pointer;padding:10px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
@@ -138,7 +143,7 @@ footer.afoot{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;p
 .ulx button{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:34px}
 .ulx button:hover{border-color:var(--ink)}
 @media (max-width:640px){#modes.fade{-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}}
-</style><script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cellarintel.com/napa/","url":"https://cellarintel.com/napa/","name":"Napa Valley vineyard atlas","description":"Every vineyard in the Napa Valley, sub-AVA by sub-AVA, with the height, slope, facing, sun, and rock of each.","isPartOf":{"@id":"https://cellarintel.com/#site"},"about":{"@id":"https://cellarintel.com/napa/#dataset"},"primaryImageOfPage":"https://cellarintel.com/napa/og.jpg","author":{"@id":"https://cellarintel.com/about/#david"}},{"@type":"Dataset","@id":"https://cellarintel.com/napa/#dataset","name":"Napa Valley vineyard atlas","url":"https://cellarintel.com/napa/","description":"An interactive atlas of the Napa Valley: every vineyard in its 17 sub-AVAs, from Calistoga to Los Carneros, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each one.","isAccessibleForFree":true,"creator":{"@id":"https://cellarintel.com/about/#david"},"inLanguage":"en","keywords":["Napa Valley","United States","vineyards","wine appellations","terroir","vineyard elevation","vineyard aspect","geology","wine map"],"variableMeasured":["vineyard area (ha)","average elevation (m)","slope (%)","aspect","growing-season sun relative to flat ground (%)","bedrock and rock age"],"spatialCoverage":{"@type":"Place","name":"Napa Valley, United States"},"isBasedOn":"Vineyards: California Department of Water Resources, Statewide Crop Mapping 2023. AVA boundaries: UC Davis Library, AVA project, from the boundary descriptions in 27 CFR part 9. Geology: US Geological Survey, SIM 2956 (2007) and MF-2403 (2002). Elevation: US Geological Survey, 3D Elevation Program, 1/3 arc-second."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CellarIntel","item":"https://cellarintel.com/"},{"@type":"ListItem","position":2,"name":"Napa Valley","item":"https://cellarintel.com/napa/"}]},{"@type":"WebSite","@id":"https://cellarintel.com/#site","name":"CellarIntel","url":"https://cellarintel.com/","inLanguage":"en","description":"Free atlases of wine regions, vineyard by vineyard, built from official open data.","author":{"@id":"https://cellarintel.com/about/#david"}},{"@type":"Person","@id":"https://cellarintel.com/about/#david","name":"David Phillips","url":"https://cellarintel.com/about/","email":"mailto:david@cellarintel.com","hasCredential":["WSET Level 3 Award in Wines","Italian Wine Scholar","French Wine Scholar"]}]}</script>
+</style><script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cellarintel.com/napa/","url":"https://cellarintel.com/napa/","name":"Napa Valley vineyard atlas","description":"Every vineyard in the Napa Valley, sub-AVA by sub-AVA, with the height, slope, facing, sun, and rock of each.","isPartOf":{"@id":"https://cellarintel.com/#site"},"about":{"@id":"https://cellarintel.com/napa/#dataset"},"primaryImageOfPage":"https://cellarintel.com/napa/og.jpg","author":{"@id":"https://cellarintel.com/about/#david"}},{"@type":"Dataset","@id":"https://cellarintel.com/napa/#dataset","name":"Napa Valley vineyard atlas","url":"https://cellarintel.com/napa/","description":"An interactive atlas of the Napa Valley: every vineyard in its 17 sub-AVAs, from Calistoga to Los Carneros, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each one.","isAccessibleForFree":true,"creator":{"@id":"https://cellarintel.com/about/#david"},"inLanguage":"en","keywords":["Napa Valley","United States","vineyards","wine appellations","terroir","vineyard elevation","vineyard aspect","geology","wine map"],"variableMeasured":["vineyard area (ha)","average elevation (m)","slope (%)","aspect","growing-season sun relative to flat ground (%)","bedrock and rock age"],"spatialCoverage":{"@type":"Place","name":"Napa Valley, United States","geo":{"@type":"GeoShape","box":"38.15 -122.654 38.759 -122.076"}},"isBasedOn":"Vineyards: California Department of Water Resources, Statewide Crop Mapping 2023. AVA boundaries: UC Davis Library, AVA project, from the boundary descriptions in 27 CFR part 9. Geology: US Geological Survey, SIM 2956 (2007) and MF-2403 (2002). Elevation: US Geological Survey, 3D Elevation Program, 1/3 arc-second."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CellarIntel","item":"https://cellarintel.com/"},{"@type":"ListItem","position":2,"name":"Napa Valley","item":"https://cellarintel.com/napa/"}]},{"@type":"WebSite","@id":"https://cellarintel.com/#site","name":"CellarIntel","url":"https://cellarintel.com/","inLanguage":"en","description":"Free atlases of wine regions, vineyard by vineyard, built from official open data.","author":{"@id":"https://cellarintel.com/about/#david"}},{"@type":"Person","@id":"https://cellarintel.com/about/#david","name":"David Phillips","url":"https://cellarintel.com/about/","email":"mailto:david@cellarintel.com","hasCredential":["WSET Level 3 Award in Wines","Italian Wine Scholar","French Wine Scholar"]}]}</script>
 <style id="appcss">
 @media (max-width:640px){
  body.app #fsDone{font-weight:600;gap:8px}
@@ -611,6 +616,11 @@ init().then(()=>{if(document.body.classList.contains('app'))setFS(true)}).catch(
 const chk=()=>{if(p.classList.contains('open'))return;b.classList.toggle('on',p.scrollHeight>p.clientHeight+2)};
 b.onclick=()=>{const o=p.classList.toggle('open');b.textContent=o?'Less':'More';b.setAttribute('aria-expanded',o);if(!o)chk()};
 chk();addEventListener('resize',chk)})()</script>
+
+
+
+
+
 
 
 
