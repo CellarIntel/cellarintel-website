@@ -121,12 +121,19 @@ footer.afoot{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;p
 @media (prefers-reduced-motion:reduce){.am>summary svg{transition:none}}
 </style>
 <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cellarintel.com/ahr/","url":"https://cellarintel.com/ahr/","name":"Ahr vineyard atlas","description":"All 38 Einzellagen of the Ahr, from the Kräuterberg to the Mönchberg, with the height, slope, sun and rock of each.","isPartOf":{"@id":"https://cellarintel.com/#site"},"about":{"@id":"https://cellarintel.com/ahr/#dataset"},"primaryImageOfPage":"https://cellarintel.com/ahr/og.jpg","author":{"@id":"https://cellarintel.com/about/#david"}},{"@type":"Dataset","@id":"https://cellarintel.com/ahr/#dataset","name":"Ahr vineyard atlas","url":"https://cellarintel.com/ahr/","description":"An interactive atlas of the Ahr: all 38 official single vineyards (Einzellagen), from Heimersheim up the valley to Altenahr, drawn over shaded relief with the height, slope, facing, sun and rock of each, including the Walporzheimer Kräuterberg and Gärkammer, the Dernauer Pfarrwingert, the Mayschoßer Mönchberg and the Altenahrer Eck.","isAccessibleForFree":true,"creator":{"@id":"https://cellarintel.com/about/#david"},"inLanguage":"en","keywords":["Ahr","Germany","vineyards","wine appellations","terroir","vineyard elevation","vineyard aspect","geology","wine map"],"variableMeasured":["vineyard area (ha)","average elevation (m)","slope (%)","aspect","growing-season sun relative to flat ground (%)","bedrock and rock age"],"spatialCoverage":{"@type":"Place","name":"Ahr, Germany","geo":{"@type":"GeoShape","box":"50.5 6.972 50.565 7.214"}},"isBasedOn":"Einzellagen: © Landwirtschaftskammer RLP (2026), dl-de/by-2-0, weinlagen.lwk-rlp.de [Daten bearbeitet]. Geology: © LGB-RLP (2026), dl-de/by-2-0, www.lgb-rlp.de [Daten bearbeitet]. Aerial photos: © GeoBasis-DE / LVermGeoRP (2026), dl-de/by-2-0. Elevation: Copernicus GLO-30."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CellarIntel","item":"https://cellarintel.com/"},{"@type":"ListItem","position":2,"name":"Ahr","item":"https://cellarintel.com/ahr/"}]},{"@type":"WebSite","@id":"https://cellarintel.com/#site","name":"CellarIntel","url":"https://cellarintel.com/","inLanguage":"en","description":"Free atlases of wine regions, vineyard by vineyard, built from official open data.","author":{"@id":"https://cellarintel.com/about/#david"}},{"@type":"Person","@id":"https://cellarintel.com/about/#david","name":"David Phillips","url":"https://cellarintel.com/about/","email":"mailto:david@cellarintel.com","hasCredential":["WSET Level 3 Award in Wines","Italian Wine Scholar","French Wine Scholar"],"sameAs":["https://www.instagram.com/thewijnguy/"]}]}</script>
+
+
 <style id="roadcss">
 #map.road path.u{fill-opacity:.62;stroke:#fff;stroke-opacity:.9;stroke-width:.8}
 #map.road path.u:hover{fill-opacity:.4;stroke-width:1.6}
 #map.road path.sel{stroke:#3E1226;stroke-width:2.4;fill-opacity:.35}
 #map.road path.ol{stroke:#3E1226;stroke-opacity:.6}
 #map image.roadvines{display:none;pointer-events:none}
+#map g.cont{pointer-events:none}
+#map g.cont path{fill:none;stroke:#5a4632;stroke-opacity:.42;stroke-width:.7px;vector-effect:non-scaling-stroke}
+#map g.cont path.ix{stroke-opacity:.7;stroke-width:1.2px}
+#map.aer g.cont path{stroke:#fff;stroke-opacity:.55}
+#map.aer g.cont path.ix{stroke-opacity:.85}
 #map.road:not(.app) image.roadvines,#map.aer:not(.app) image.roadvines{display:inline}
 </style>
 </head>
@@ -298,7 +305,7 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div class="wrap tools" role="toolbar" aria-label="Map controls">
 <button id="fsDone" class="pill" aria-label="Exit full screen">Done</button>
 <div class="seg" id="modes" aria-label="Colour by"></div>
-<label class="chk" style="display:none!important"><input type="checkbox" id="vgt" checked> Named vineyards</label><label class="chk"><input type="checkbox" id="aer"> Aerial photo</label><label class="chk" id="roadChk"><input type="checkbox" id="road"> Road map</label><input id="q" list="names" placeholder="Find a village or Lage…" aria-label="Find a village or Lage" autocomplete="off"><datalist id="names"></datalist>
+<label class="chk" style="display:none!important"><input type="checkbox" id="vgt" checked> Named vineyards</label><label class="chk"><input type="checkbox" id="aer"> Aerial photo</label><label class="chk" id="roadChk"><input type="checkbox" id="road"> Road map</label><label class="chk" id="contChk"><input type="checkbox" id="cont"> Contours</label><input id="q" list="names" placeholder="Find a village or Lage…" aria-label="Find a village or Lage" autocomplete="off"><datalist id="names"></datalist>
 <button id="fsLayers" class="pill" aria-expanded="false">Layers</button>
 <div class="v"><button id="v2" aria-pressed="true">Map</button><button id="v3" aria-pressed="false" disabled title="Pick an appellation first">3D</button></div>
 </div>
@@ -307,7 +314,7 @@ aside dt{color:var(--mute)}aside dd{margin:0}
 <div class="mapbox" id="box">
 <svg id="map" role="img" aria-label="Map of the Ahr Einzellagen over shaded relief"></svg>
 <div id="three"></div>
-<div class="credit" id="aerCredit" hidden>Aerial photo: © GeoBasis-DE / LVermGeoRP, dl-de/by-2-0</div><div class="credit" id="roadCredit" hidden>Road map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>
+<div class="credit" id="aerCredit" hidden>Aerial photo: © GeoBasis-DE / LVermGeoRP, dl-de/by-2-0</div><div class="credit" id="roadCredit" hidden>Road map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div><div class="credit" id="contCredit" hidden><span>Contours</span>, from the elevation model in the notes below</div>
 <button id="fsBtn" class="pill" aria-label="Show the map full screen"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Full screen</button>
 <div class="zoom" id="zb"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show the whole of the Ahr">⤢</button></div>
 <div class="hint" id="hint">Loading…</div>
@@ -388,7 +395,14 @@ function roadToggle(){roadOn=$('road').checked;
  roadLayers();
  $('map').classList.toggle('road',roadOn);$('roadCredit').hidden=!roadOn;if(roadOn){$('roadCredit').classList.add('busy');roadLoad()}else{roadSeq++;roadG.innerHTML='';$('roadCredit').classList.remove('busy')}}
 {const _al=aerLoad;aerLoad=function(){_al();roadLoad()}}
+let contG=null,contOn=false,contD=null;
+function contToggle(){contOn=$('cont').checked;roadLayers();
+ if(!contG){contG=document.createElementNS(NS,'g');contG.setAttribute('class','cont');(roadV||roadG).parentNode.insertBefore(contG,(roadV||roadG).nextSibling)}
+ const cr=$('contCredit');cr.hidden=!contOn;contG.style.display=contOn?'':'none';if(!contOn||contD)return;cr.classList.add('busy');
+ fetch('contours.json').then(r=>r.json()).then(d=>{contD=d;const ix=d.ix||d.iv*5;d.c.forEach(([z,p])=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',p);if(z%ix===0)e.setAttribute('class','ix');const t=document.createElementNS(NS,'title');t.textContent=z+' m';e.appendChild(t);contG.appendChild(e)});
+  cr.querySelector('span').textContent=`Contours every ${d.iv} m, bold every ${ix} m`;cr.classList.remove('busy')}).catch(()=>cr.classList.remove('busy'))}
 $('road').addEventListener('change',roadToggle);
+if($('cont'))$('cont').addEventListener('change',contToggle);
 $('aer').addEventListener('change',()=>{roadLayers();if($('aer').checked&&roadOn){$('road').checked=false;roadToggle()}});
 /*/ROAD*/
 let I,A=null,U=[],paths=[],Vg=[],vpaths=[],selV=null,mode,sel=null,vb,full,three=null,cropURL=null,elr=[200,500];
