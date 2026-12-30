@@ -41,4 +41,9 @@
 .sx-msg{padding:14px 18px;font-size:15px;color:light-dark(#625E68,#b5aebb)}
 @media (max-width:640px){.sx-box{margin:0;border-radius:0;border-left:0;border-right:0;max-width:none}.sx-res{max-height:calc(100dvh - 70px)}.sx-btn span{display:none}}
 @media (prefers-reduced-motion:reduce){.am>summary svg{transition:none}}
-
+/* logo mark beside the wordmark */
+a.mark{position:relative;padding-left:1.6em}
+a.mark::before{content:"";position:absolute;left:0;top:50%;width:1.3em;height:1.3em;transform:translateY(-52%);background:url(/mark.svg) center/contain no-repeat}
+a.mark:has(small){padding-left:2.45em}
+a.mark:has(small)::before{width:2.05em;height:2.05em;top:50%}
+@media (max-width:420px){a.mark small{display:none}a.mark:has(small){padding-left:1.6em}a.mark:has(small)::before{width:1.3em;height:1.3em}}
