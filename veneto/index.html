@@ -124,6 +124,8 @@ footer.afoot{border-top:1px solid var(--line);margin-top:34px;padding-top:26px;p
 <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cellarintel.com/veneto/","url":"https://cellarintel.com/veneto/","name":"Veneto vineyard atlas","description":"Soave's 33 official sites, the 43 Rive of Conegliano Valdobbiadene, and Valpolicella, Bardolino and Lugana, with the height, slope, sun and rock of each.","isPartOf":{"@id":"https://cellarintel.com/#site"},"about":{"@id":"https://cellarintel.com/veneto/#dataset"},"primaryImageOfPage":"https://cellarintel.com/veneto/og.jpg","author":{"@id":"https://cellarintel.com/about/#david"}},{"@type":"Dataset","@id":"https://cellarintel.com/veneto/#dataset","name":"Veneto vineyard atlas","url":"https://cellarintel.com/veneto/","description":"An interactive atlas of the Veneto: the 33 official sites (UGA) of Soave and the 43 Rive of Conegliano Valdobbiadene Prosecco Superiore, with Cartizze, and the vineyards of Valpolicella, Bardolino and Lugana by commune, drawn over shaded relief with the height, slope, facing, sun and rock beneath each one.","isAccessibleForFree":true,"creator":{"@id":"https://cellarintel.com/about/#david"},"inLanguage":"en","keywords":["Veneto","Italy","vineyards","wine appellations","terroir","vineyard elevation","vineyard aspect","geology","wine map"],"variableMeasured":["vineyard area (ha)","average elevation (m)","slope (%)","aspect","growing-season sun relative to flat ground (%)","bedrock and rock age"],"spatialCoverage":{"@type":"Place","name":"Veneto, Italy","geo":{"@type":"GeoShape","box":"45.357 10.615 45.981 12.36"}},"isBasedOn":"Appellation zones, sub-zones, Soave UGA and Conegliano Valdobbiadene Rive: Regione del Veneto, maps of the DOC and DOCG production zones. Vineyards: Regione del Veneto, Carta di copertura del suolo 2021 (land-cover map). Geology: Regione del Veneto, Carta litologica del Veneto. Communes: ISTAT boundaries via openpolis. Elevation: Copernicus GLO-30."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CellarIntel","item":"https://cellarintel.com/"},{"@type":"ListItem","position":2,"name":"Veneto","item":"https://cellarintel.com/veneto/"}]},{"@type":"WebSite","@id":"https://cellarintel.com/#site","name":"CellarIntel","url":"https://cellarintel.com/","inLanguage":"en","description":"Free atlases of wine regions, vineyard by vineyard, built from official open data.","author":{"@id":"https://cellarintel.com/about/#david"}},{"@type":"Person","@id":"https://cellarintel.com/about/#david","name":"David Phillips","url":"https://cellarintel.com/about/","email":"mailto:david@cellarintel.com","hasCredential":["WSET Level 3 Award in Wines","Italian Wine Scholar","French Wine Scholar"],"sameAs":["https://www.instagram.com/thewijnguy/"]}]}</script>
 
 
+
+
 <style id="roadcss">
 #map.road path.u{fill-opacity:.62;stroke:#fff;stroke-opacity:.9;stroke-width:.8}
 #map.road path.u:hover{fill-opacity:.4;stroke-width:1.6}
@@ -395,12 +397,21 @@ function roadToggle(){roadOn=$('road').checked;
  roadLayers();
  $('map').classList.toggle('road',roadOn);$('roadCredit').hidden=!roadOn;if(roadOn){$('roadCredit').classList.add('busy');roadLoad()}else{roadSeq++;roadG.innerHTML='';$('roadCredit').classList.remove('busy')}}
 {const _al=aerLoad;aerLoad=function(){_al();roadLoad()}}
-let contG=null,contOn=false,contD=null;
+let contG=null,contF=null,contOn=false,contD=null,contT={},contTm;
+function contPaths(rows,g,ix){rows.forEach(([z,p])=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',p);if(z%ix===0)e.setAttribute('class','ix');const t=document.createElementNS(NS,'title');t.textContent=z+' m';e.appendChild(t);g.appendChild(e)})}
+function contNote(fine){const d=contD,iv=fine?d.fine.iv:d.iv,ix=fine?d.fine.ix:(d.ix||d.iv*5);$('contCredit').querySelector('span').textContent=`Contours every ${iv} m, bold every ${ix} m`+(d.fine&&!fine?' (zoom in for every '+d.fine.iv+' m)':'')}
+function contFine(){if(!contOn||!contD||!contD.fine||!vb)return;clearTimeout(contTm);contTm=setTimeout(()=>{const F=contD.fine,on=vb[2]<=F.ts*4;
+ contG.style.display=on?'none':'';contF.style.display=on?'':'none';contNote(on);if(!on)return;
+ const i0=Math.floor(vb[0]/F.ts),i1=Math.floor((vb[0]+vb[2])/F.ts),j0=Math.floor(vb[1]/F.ts),j1=Math.floor((vb[1]+vb[3])/F.ts),have=new Set(F.t);
+ for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const k=i+'_'+j;if(!have.has(k)||contT[k])continue;contT[k]=1;
+  fetch('ct/'+k+'.json').then(r=>r.json()).then(rows=>{const g=document.createElementNS(NS,'g');contPaths(rows,g,F.ix);contF.appendChild(g)}).catch(()=>{delete contT[k]})}},150)}
 function contToggle(){contOn=$('cont').checked;roadLayers();
- if(!contG){contG=document.createElementNS(NS,'g');contG.setAttribute('class','cont');(roadV||roadG).parentNode.insertBefore(contG,(roadV||roadG).nextSibling)}
- const cr=$('contCredit');cr.hidden=!contOn;contG.style.display=contOn?'':'none';if(!contOn||contD)return;cr.classList.add('busy');
- fetch('contours.json').then(r=>r.json()).then(d=>{contD=d;const ix=d.ix||d.iv*5;d.c.forEach(([z,p])=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',p);if(z%ix===0)e.setAttribute('class','ix');const t=document.createElementNS(NS,'title');t.textContent=z+' m';e.appendChild(t);contG.appendChild(e)});
-  cr.querySelector('span').textContent=`Contours every ${d.iv} m, bold every ${ix} m`;cr.classList.remove('busy')}).catch(()=>cr.classList.remove('busy'))}
+ if(!contG){contG=document.createElementNS(NS,'g');contG.setAttribute('class','cont');(roadV||roadG).parentNode.insertBefore(contG,(roadV||roadG).nextSibling);
+  contF=document.createElementNS(NS,'g');contF.setAttribute('class','cont');contF.style.display='none';contG.parentNode.insertBefore(contF,contG.nextSibling)}
+ const cr=$('contCredit');cr.hidden=!contOn;if(!contOn){contG.style.display='none';contF.style.display='none';return}
+ if(contD){contG.style.display='';contNote(false);contFine();return}cr.classList.add('busy');
+ fetch('contours.json').then(r=>r.json()).then(d=>{contD=d;contPaths(d.c,contG,d.ix||d.iv*5);contNote(false);cr.classList.remove('busy');contFine()}).catch(()=>cr.classList.remove('busy'))}
+{const _al2=aerLoad;aerLoad=function(){_al2();contFine()}}
 $('road').addEventListener('change',roadToggle);
 if($('cont'))$('cont').addEventListener('change',contToggle);
 $('aer').addEventListener('change',()=>{roadLayers();if($('aer').checked&&roadOn){$('road').checked=false;roadToggle()}});
