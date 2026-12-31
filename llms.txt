@@ -2,7 +2,7 @@
 
 > Free, non-commercial atlases of wine regions, vineyard by vineyard. Each atlas maps the official vineyard areas of a region (appellations, crus, climats, Einzellagen, Rieden, MGAs, UGAs, viñedos singulares) from the records that define them, with the height, slope, facing, growing-season sun and bedrock of every vineyard. Made by David Phillips (WSET Level 3, Italian Wine Scholar, French Wine Scholar).
 
-34 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
+36 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model (the US Geological Survey 3DEP model for the American atlases) and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
 
 When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "CellarIntel, Rioja vineyard atlas, https://cellarintel.com/rioja/". Corrections: david@cellarintel.com.
 
@@ -60,6 +60,11 @@ When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "
 - [Santa Barbara County vineyard atlas](https://cellarintel.com/santa-barbara/): An interactive atlas of Santa Barbara County wine country: every vineyard in the Santa Maria Valley, the Sta. Rita Hills, and the Santa Ynez Valley's sub-AVAs, from Ballard Canyon and Los Olivos to Happy Canyon, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each one.
 - [Sonoma County vineyard atlas](https://cellarintel.com/sonoma/): An interactive atlas of Sonoma County: every vineyard in its AVAs, from Alexander Valley and the Russian River Valley to Sonoma Valley, Los Carneros, and the Sonoma Coast, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each one.
 - [Willamette Valley vineyard atlas](https://cellarintel.com/willamette-valley/): An interactive atlas of Oregon's Willamette Valley: every mapped vineyard in its 11 sub-AVAs, from the Tualatin Hills to Lower Long Tom, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each one.
+
+## New Zealand
+
+- [Central Otago vineyard atlas](https://cellarintel.com/central-otago/): An interactive atlas of the Central Otago wine region in New Zealand: every mapped vineyard in Gibbston, Bannockburn, the Cromwell Basin (Lowburn, Pisa, and Bendigo), Alexandra and Clyde, and Wanaka, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each area.
+- [Marlborough vineyard atlas](https://cellarintel.com/marlborough/): An interactive atlas of the Marlborough wine region in New Zealand: every vineyard block the Marlborough District Council mapped in 2025, across the Wairau Valley, the Southern Valleys, and the Awatere Valley, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each area.
 
 ## About
 
