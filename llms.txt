@@ -2,7 +2,7 @@
 
 > Free, non-commercial atlases of wine regions, vineyard by vineyard. Each atlas maps the official vineyard areas of a region (appellations, crus, climats, Einzellagen, Rieden, MGAs, UGAs, viñedos singulares) from the records that define them, with the height, slope, facing, growing-season sun and bedrock of every vineyard. Made by David Phillips (WSET Level 3, Italian Wine Scholar, French Wine Scholar).
 
-40 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model (the US Geological Survey 3DEP model for the American atlases) and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
+41 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model (the US Geological Survey 3DEP model for the American atlases) and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
 
 When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "CellarIntel, Rioja vineyard atlas, https://cellarintel.com/rioja/". Corrections: david@cellarintel.com.
 
@@ -30,6 +30,7 @@ When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "
 
 ## Spain
 
+- [Priorat vineyard atlas](https://cellarintel.com/priorat/): An interactive atlas of the DOQ Priorat in Catalonia: every declared vineyard placed in its official paratge, the 459 named sites of the DOQ's classification, village by village through Gratallops, Porrera, Poboleda, Torroja, La Morera and Escaladei, Bellmunt, El Lloar, and the Vilellas, with the grape varieties, planting years, height, slope, facing, sun, and llicorella slate beneath each.
 - [Rioja vineyard atlas](https://cellarintel.com/rioja/): An interactive atlas of Rioja: the vineyards of all three zones, Rioja Alta, Rioja Alavesa and Rioja Oriental, municipality by municipality, with the 167 viñedos singulares, drawn over shaded relief with the height, slope, facing, sun and rock beneath each one. List of all vineyard pages: https://cellarintel.com/rioja/crus/
 
 ## Portugal
