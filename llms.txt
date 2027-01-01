@@ -2,7 +2,7 @@
 
 > Free, non-commercial atlases of wine regions, vineyard by vineyard. Each atlas maps the official vineyard areas of a region (appellations, crus, climats, Einzellagen, Rieden, MGAs, UGAs, viñedos singulares) from the records that define them, with the height, slope, facing, growing-season sun and bedrock of every vineyard. Made by David Phillips (WSET Level 3, Italian Wine Scholar, French Wine Scholar).
 
-38 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model (the US Geological Survey 3DEP model for the American atlases) and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
+39 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model (the US Geological Survey 3DEP model for the American atlases) and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
 
 When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "CellarIntel, Rioja vineyard atlas, https://cellarintel.com/rioja/". Corrections: david@cellarintel.com.
 
@@ -68,6 +68,7 @@ When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "
 ## Australia
 
 - [Barossa vineyard atlas](https://cellarintel.com/barossa/): An interactive atlas of the Barossa in South Australia: the vineyards of the Barossa Valley, Eden Valley, and High Eden, grouped by locality from Tanunda, Marananga, and Seppeltsfield to Springton and Pewsey Vale, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each area.
+- [McLaren Vale vineyard atlas](https://cellarintel.com/mclaren-vale/): An interactive atlas of McLaren Vale in South Australia: every mapped vineyard in the region, grouped by locality from McLaren Vale, McLaren Flat, and Blewitt Springs to Willunga, Aldinga, Sellicks, Kangarilla, and Clarendon, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each area.
 
 ## New Zealand
 
