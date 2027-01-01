@@ -2,7 +2,7 @@
 
 > Free, non-commercial atlases of wine regions, vineyard by vineyard. Each atlas maps the official vineyard areas of a region (appellations, crus, climats, Einzellagen, Rieden, MGAs, UGAs, viñedos singulares) from the records that define them, with the height, slope, facing, growing-season sun and bedrock of every vineyard. Made by David Phillips (WSET Level 3, Italian Wine Scholar, French Wine Scholar).
 
-39 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model (the US Geological Survey 3DEP model for the American atlases) and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
+40 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model (the US Geological Survey 3DEP model for the American atlases) and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
 
 When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "CellarIntel, Rioja vineyard atlas, https://cellarintel.com/rioja/". Corrections: david@cellarintel.com.
 
@@ -74,6 +74,10 @@ When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "
 
 - [Central Otago vineyard atlas](https://cellarintel.com/central-otago/): An interactive atlas of the Central Otago wine region in New Zealand: every mapped vineyard in Gibbston, Bannockburn, the Cromwell Basin (Lowburn, Pisa, and Bendigo), Alexandra and Clyde, and Wanaka, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each area.
 - [Marlborough vineyard atlas](https://cellarintel.com/marlborough/): An interactive atlas of the Marlborough wine region in New Zealand: every vineyard block the Marlborough District Council mapped in 2025, across the Wairau Valley, the Southern Valleys, and the Awatere Valley, drawn over shaded relief with the height, slope, facing, sun, and rock beneath each area.
+
+## Japan
+
+- [Yamanashi vineyard atlas](https://cellarintel.com/yamanashi/): An interactive atlas of the vineyards of the Kofu Basin in Yamanashi, Japan, home of the Koshu grape: every vineyard mapped in OpenStreetMap, district by district through Katsunuma, Enzan, Ichinomiya, Misaka, Yatsushiro, Isawa, Makioka, Yamanashi City, and Kofu, drawn over 5 m relief with the height, slope, facing, sun, and ground beneath each district.
 
 ## About
 
