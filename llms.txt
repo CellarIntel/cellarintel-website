@@ -2,7 +2,7 @@
 
 > Free, non-commercial atlases of wine regions, vineyard by vineyard. Each atlas maps the official vineyard areas of a region (appellations, crus, climats, Einzellagen, Rieden, MGAs, UGAs, viñedos singulares) from the records that define them, with the height, slope, facing, growing-season sun and bedrock of every vineyard. Made by David Phillips (WSET Level 3, Italian Wine Scholar, French Wine Scholar).
 
-41 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model (the US Geological Survey 3DEP model for the American atlases) and national or regional geological maps; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, and main bedrock with approximate age.
+41 atlases and 6,863 individual vineyard pages. Figures are computed from the Copernicus GLO-30 elevation model (the US Geological Survey 3DEP model for the American atlases) and national or regional geological maps, with climate (growing-season degree days, Huglin index, temperature and rainfall, 1981–2010) from CHELSA v2.1; boundaries come from official registers. Each vineyard page states its area (ha), average elevation and range (m), average slope (%), main aspect, sun relative to open flat ground, growing-season climate, and main bedrock with approximate age.
 
 When citing, please name CellarIntel and link the atlas or vineyard page, e.g. "CellarIntel, Rioja vineyard atlas, https://cellarintel.com/rioja/". Corrections: david@cellarintel.com.
 
